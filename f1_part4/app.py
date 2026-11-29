@@ -32,9 +32,11 @@ if state.goto_view:
 with st.sidebar:
     st.title("F1 assistant")
     view = st.radio("View", ["Chat", "Prediction"], key="view", horizontal=True)
-    approach = st.selectbox("Intent classifier", ["rule", "embedding", "llm"],
-                            index=["rule", "embedding", "llm"].index(os.environ.get("F1_INTENT_APPROACH", "rule")),
-                            help="The deployed approach is chosen in Part 1's evaluation. Both can be tried here.")
+    _all = ["rule", "embedding"]
+    approach = st.selectbox("Intent classifier", _all,
+                            index=_all.index(os.environ.get("F1_INTENT_APPROACH", "rule")) if os.environ.get("F1_INTENT_APPROACH", "rule") in _all else 0,
+                            help="The deployed approach is chosen in Part 1's evaluation. Both can be tried here; "
+                                 "if the embedding model cannot be loaded the rule classifier is used and the trace says so.")
     be = get_backends(approach)
     models = be.models
     default_b = 1 if len(models) > 1 else 0

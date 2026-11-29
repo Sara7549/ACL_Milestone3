@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import turn_logger
 from backends import Backends
 from contracts import (API_ERROR_TEXT, NO_DATA_TEXT, OUT_OF_SCOPE, OUT_OF_SCOPE_TEXT, PODIUM_PREDICTION, SLOT_LABELS,
-                       LLMResult, RetrievalResult)
+                       IntentResult, LLMResult, RetrievalResult)
 from feature_spec import prefill_from_chat, to_model_row, validate
 from global_shap_findings import GLOBAL_SHAP_FINDINGS
 from session_state import Pending, SessionState, looks_like_followup, merge_entities, slot_text
@@ -44,15 +44,18 @@ class TurnResult:
 
 
 # ---------------------------------------------------------------------------------------------
+def _alt_ok(alt: str, ents: Dict[str, Any]) -> bool:
+    if alt == "year_range":
+        return "year_from" in ents and "year_to" in ents
+    if alt == "year_any":                       # a single year OR any range bound
+        return any(k in ents for k in ("year", "year_from", "year_to"))
+    return all(_alt_ok(a, ents) if a in ("year_range", "year_any") else a in ents for a in alt.split("+"))
+
+
 def _slot_ok(req: str, ents: Dict[str, Any]) -> bool:
-    """A requirement is a slot name, or alternatives 'a|b'. 'year_range' means year_from AND year_to."""
-    for alt in req.split("|"):
-        if alt == "year_range":
-            if "year_from" in ents and "year_to" in ents:
-                return True
-        elif alt in ents:
-            return True
-    return False
+    """A requirement is a slot name, alternatives 'a|b', or a combination 'a+b' (all needed).
+    Examples: 'driver', 'gp+year|circuit+year', 'year_any'. 'year_range' = year_from AND year_to."""
+    return any(_alt_ok(alt, ents) for alt in req.split("|"))
 
 
 def missing_slots(intent: str, required: Dict[str, List[str]], ents: Dict[str, Any]) -> List[str]:
@@ -61,8 +64,8 @@ def missing_slots(intent: str, required: Dict[str, List[str]], ents: Dict[str, A
 
 def ask_for(req: str) -> Tuple[str, str]:
     """(slot to fill, question text) for a missing requirement."""
-    first = req.split("|")[0]
-    if first in ("year", "year_range", "year_from"):
+    first = req.split("|")[0].split("+")[0]
+    if first in ("year", "year_range", "year_from", "year_any"):
         return "year", "Which season (year) do you mean?"
     if first == "gp":
         return "gp", "Which Grand Prix do you mean (for example, the German Grand Prix)?"
@@ -87,8 +90,11 @@ def _pick_option(reply: str, options: List[Any]) -> Optional[Any]:
     return hits[0] if len(hits) == 1 else None
 
 
-def _direct_reading(be: Backends, rows: List[Dict[str, Any]]) -> str:
-    return be.direct_reading(rows)
+def _direct_reading(be: Backends, rows: List[Dict[str, Any]], scope: str = "") -> str:
+    try:
+        return be.direct_reading(rows, scope=scope)
+    except TypeError:                       # a direct_reading(rows) without the scope argument
+        return be.direct_reading(rows)
 
 
 def _call_models(be: Backends, models: List[str], question: str, intent: str, ents: Dict[str, Any],
@@ -100,7 +106,7 @@ def _call_models(be: Backends, models: List[str], question: str, intent: str, en
         except Exception as e:  # any provider / key / network failure
             r = LLMResult(m, error=f"{type(e).__name__}: {e}", latency_s=time.time() - t0)
         if r.error or not (r.text or "").strip():
-            return ModelAnswer(m, _direct_reading(be, ret.rows), True, r.prompt, r.latency_s or (time.time() - t0),
+            return ModelAnswer(m, _direct_reading(be, ret.rows, ret.scope_note), True, r.prompt, r.latency_s or (time.time() - t0),
                                r.input_tokens, r.output_tokens)
         return ModelAnswer(m, r.text.strip(), False, r.prompt, r.latency_s, r.input_tokens, r.output_tokens)
 
@@ -149,13 +155,12 @@ def _handle(message: str, state: SessionState, be: Backends, models: List[str],
                 intent, source = p.intent, "clarification"
                 merged = merge_entities(p.base_entities, {p.slot: choice}).entities
                 new_ents = {p.slot: choice}
-        else:  # missing
-            named = {k: v for k, v in ex_reply.entities.items()}
-            if p.slot in named or ("year" == p.slot and any(k in named for k in ("year", "year_from"))):
+        else:  # missing: any entity in the reply resumes the question (it is re-checked for further gaps)
+            named = dict(ex_reply.entities)
+            if named and not ex_reply.ambiguous:
                 merged = merge_entities(p.base_entities, named).entities
                 new_ents, intent, source = named, p.intent, "clarification"
-            elif ex_reply.ambiguous:
-                pass  # falls through to normal handling (reply names an ambiguous entity)
+            # a reply naming nothing (or an ambiguous name) falls through to normal handling
         if intent is None:
             p.attempts += 1
             if p.attempts < 2 and p.kind == "ambiguous":
@@ -164,13 +169,28 @@ def _handle(message: str, state: SessionState, be: Backends, models: List[str],
             state.pending = None           # give up on the pending question: treat the reply as a new message
         else:
             state.pending = None
+            if p.queue:                      # another unclear name in the same message: ask it next
+                slot2 = next(iter(p.queue))
+                q2 = _ambiguity_question(slot2, p.queue[slot2])
+                rest = {k: v for k, v in p.queue.items() if k != slot2}
+                state.pending = Pending("ambiguous", slot2, p.intent, q2, p.queue[slot2], merged, p.original_message, 0, rest)
+                return TurnResult("clarification", q2), {**base_log, "intent": p.intent, "entities": merged, "note": f"ambiguous {slot2}"}
             return _execute(message, state, be, models, intent, merged, new_ents, source, base_log, cache_before,
                             numeric, score, approach)
 
     # ---- 2. a fresh message: extract + classify ------------------------------------------
     ex = be.extract(message)
     numeric = ex.numeric
-    ir = be.classify(message, approach)
+    # Follow-up shape ("And in 2020?", "What about Norris?", "2021?", "...did he...?"): the message adds entities
+    # or a pronoun but no content words of its own -> keep the cached intent WITHOUT classifying (a bare entity
+    # would otherwise be pulled toward some default intent by the classifier's entity hints).
+    followup_form = bool(state.last_intent and state.cache and ex.n_content == 0
+                         and (ex.entities or ex.ambiguous or ex.pronoun))
+    if followup_form:
+        ir = IntentResult(state.last_intent, True, None, approach, "follow-up: cached intent kept")
+        source = "cache"
+    else:
+        ir = be.classify(message, approach)
     score, approach = ir.score, ir.approach or approach
     base_log.update(intent_approach=approach, intent_score=score, intent_note=ir.note, new_entities=ex.entities)
 
@@ -180,7 +200,11 @@ def _handle(message: str, state: SessionState, be: Backends, models: List[str],
 
     if ir.confident and ir.label:
         intent = ir.label
-    elif state.last_intent and looks_like_followup(message, bool(ex.entities or ex.ambiguous)):
+        if followup_form:
+            source = "cache"
+    elif state.last_intent and state.cache and (
+            (ex.n_content is not None and ex.n_content <= 3 and (ex.entities or ex.ambiguous or ex.pronoun))
+            or looks_like_followup(message, bool(ex.entities or ex.ambiguous))):
         intent, source = state.last_intent, "cache"          # follow-up keeps the cached intent
     else:
         txt = ("I'm not sure what you want to know. Could you rephrase the question? For example: "
@@ -189,14 +213,17 @@ def _handle(message: str, state: SessionState, be: Backends, models: List[str],
                                                   "note": "rephrase requested (low confidence)"}
 
     # ---- 3. ambiguous entity (e.g. "Schumacher") -> ask, never guess -------------------------
-    unresolved = [s for s in ex.ambiguous if s not in ex.entities]
+    unresolved = list(ex.ambiguous)      # an unclear name is always asked, even if another driver was clear
     named = dict(ex.entities)
     if unresolved:
         slot = unresolved[0]
         base = merge_entities(state.cache, named, intent).entities
         base.pop(slot, None)
         q = _ambiguity_question(slot, ex.ambiguous[slot])
-        state.pending = Pending("ambiguous", slot, intent, q, ex.ambiguous[slot], base, message)
+        queue = {k: ex.ambiguous[k] for k in unresolved[1:]}
+        for k in queue:
+            base.pop(k, None)
+        state.pending = Pending("ambiguous", slot, intent, q, ex.ambiguous[slot], base, message, 0, queue)
         return TurnResult("clarification", q), {**base_log, "intent": intent, "entities": base, "note": f"ambiguous {slot}"}
 
     merged = merge_entities(state.cache, named, intent).entities
@@ -209,13 +236,14 @@ def _execute(message, state: SessionState, be: Backends, models, intent, merged,
     reused = [s for s in merged if s not in replaced]                        # slots that came from the cache
     log = {**base_log, "intent": intent, "entities": merged, "new_entities": new_ents, "intent_source": source}
 
-    # ---- required entities ---------------------------------------------------------------
+    # ---- required entities: Part 1's own rules/wording (hook) + the structural REQUIRED_SLOTS ----------
+    q = be.missing_check(intent, merged) if getattr(be, "missing_check", None) else None
     required = {**be.required_slots, PODIUM_PREDICTION: ["driver"]}
     miss = missing_slots(intent, required, merged)
-    if miss:
-        slot, q = ask_for(miss[0])
-        state.pending = Pending("missing", slot, intent, q, [], merged, message)
-        return TurnResult("clarification", q), {**log, "note": f"missing {miss}"}
+    if q or miss:
+        slot, structural_q = ask_for(miss[0]) if miss else ("", "")
+        state.pending = Pending("missing", slot, intent, q or structural_q, [], merged, message)
+        return TurnResult("clarification", q or structural_q), {**log, "note": f"missing {miss or q}"}
 
     # ---- podium-prediction path -----------------------------------------------------------
     if intent == PODIUM_PREDICTION:
@@ -231,6 +259,9 @@ def _execute(message, state: SessionState, be: Backends, models, intent, merged,
     # ---- retrieval ------------------------------------------------------------------------
     try:
         ret: RetrievalResult = be.retrieve(intent, merged)
+    except NotImplementedError as e:
+        return TurnResult("error", f"I recognised this as '{intent}', but there is no retrieval template for it yet ({e})."), {
+            **log, "error": f"NotImplementedError: {e}"}
     except Exception as e:
         return TurnResult("error", f"The knowledge graph could not be queried ({type(e).__name__}). Please try again."), {
             **log, "error": f"{type(e).__name__}: {e}"}

@@ -5,35 +5,50 @@ log + retrieval trace, chat view, prediction view, and validation of the manual 
 
 ## Run
 ```
-pip install -r requirements.txt
-streamlit run app.py          # chat + prediction views
-pytest -q tests               # 38 tests (pipeline, follow-ups, validation, UI smoke tests)
+pip install -r f1_part4/requirements.txt
+export F1_DATA_DIR=<folder with the Ergast CSVs>     # default: ./f1 (git-ignored) or next to the app
+export GROQ_API_KEY=...                              # or a git-ignored .env file containing GROQ_API_KEY=...
+streamlit run f1_part4/app.py                        # chat + prediction views
+python -m pytest -q f1_part4/tests                   # 59 offline tests (LLM calls are stubbed)
 ```
-Keys never go in the repo: put them in environment variables or a git-ignored `.env` / `config.txt`
-(append `.gitignore.part4` to your `.gitignore`). Neo4j credentials: `config.txt` as in Milestone 2.
-Until teammates' modules exist the app uses `demo_backend.py` (pandas on the CSVs; set `F1_DATA_DIR` if the CSVs are elsewhere).
-A sidebar warning lists which parts are still placeholders.
+Keys never go in the repo (`.env`, `config.txt`, `logs/turns.jsonl` are git-ignored). Without a key every model call is
+reported as "API connection error" and the answer falls back to a direct reading of the retrieved rows.
+
+## What is wired to what
+| Part | Source | Status in the app |
+|---|---|---|
+| 1 Intent + entities | `src/nlu/` through `nlu_adapter.py` | **real** (rule classifier; embedding classifier if `sentence-transformers` can load the model, otherwise the trace says the rule classifier was used) |
+| 3 LLM layer | `llm_layer.py`, taken from `ACL_Milestone3_Member3_LLM_Layer.ipynb` (same prompts / Groq call / fallback) | **real** (3 Groq models; `F1_PROMPT_IMPROVED`, `F1_FEW_SHOT`, `F1_LLM_MODELS` switch the prompt variant / models). If the notebook prompts change, copy them into `llm_layer.py`. |
+| 2 Retrieval | `retrieval.py` (not in the repo yet) | **placeholder** `demo_backend.py`: pandas implementations of 3 intents (`driver_season_career`, `driver_circuit_record`, `race_circuit_facts` with a Race/Result/Driver subgraph). Other intents answer "no retrieval template yet". |
+| 2 Prediction | `prediction.py` (not in the repo yet) | **placeholder** heuristic predictor, clearly labelled in the UI |
+A sidebar warning lists whatever is still a placeholder.
 
 ## Files (mine)
 | File | Role |
 |---|---|
-| `session_state.py` | entity cache, follow-up merge rules, pending clarification, history, prefill |
-| `pipeline.py` | `handle()` = one chat turn; `run_prediction()` = validate → score → facts → explain → log |
+| `session_state.py` | entity cache, follow-up merge rules, pending clarification (with a queue for several unclear names), history, prefill |
+| `pipeline.py` | `handle()` = one chat turn; `run_prediction()` = validate -> score -> facts -> explain -> log |
+| `nlu_adapter.py`, `hints.py` | Part 1 -> Part 4 contract (Entities <-> slots, Part 1's own "what is missing" questions); numeric hints for the prediction form |
 | `feature_spec.py` | manual input: 30 fields (type, range, unit, help), cross-field checks, derived features |
-| `turn_logger.py` | one JSON line per turn → `logs/turns.jsonl` |
+| `turn_logger.py` | one JSON line per turn -> `logs/turns.jsonl` |
 | `graph_view.py` | subgraph drawing, node table, edge table, relationship statements |
 | `ui_chat.py`, `ui_prediction.py`, `app.py` | Streamlit views |
-| `contracts.py`, `backends.py` | interfaces to Parts 1–3 + loader (real module if present, demo otherwise) |
+| `contracts.py`, `backends.py` | interfaces + loader (real module if present, demo otherwise) |
 | `global_shap_findings.py` | M1 global SHAP findings passed to the explanation prompt |
 
-## What teammates must provide (the contract)
+## What Part 2 still has to provide
 | Module | Names | Notes |
 |---|---|---|
-| `intent_classifier.py` (P1) | `classify(message, approach) -> IntentResult` | `confident=False`/`label=None` when below min score or margin, **never** OOS by similarity alone. Labels include `out_of_scope` and `podium_prediction`. |
-| `entity_extractor.py` (P1) | `extract(message) -> ExtractionResult` | Entities **of this message only** (no cache). Slots: `driver, driver2, constructor, circuit, gp, year, year_from, year_to`; driver/constructor/circuit = `{"id","name"}`. More than one match → `ambiguous[slot] = [candidates]`. Optional `numeric` hints (`grid, quali_position, round, driver_age`). |
-| `retrieval.py` (P2) | `REQUIRED_SLOTS`, `retrieve(intent, entities) -> RetrievalResult`, `actual_finish(context)`, `prerace_facts(context)` | `REQUIRED_SLOTS[intent]` e.g. `["driver","year|year_range"]`. `graph=None` for non-graphical results. `prerace_facts` must only use races strictly before the scored race. |
-| `llm_layer.py` (P3) | `MODELS`, `answer(model_id, question, intent, entities, retrieval) -> LLMResult`, `explain_prediction(model_id, payload) -> LLMResult`, optional `direct_reading(rows)` | Set `LLMResult.error` on any failure; the UI then shows only “API connection error” plus the direct reading of the rows. |
-| `prediction.py` (P2) | `load_predictor()` → object with `.predict(row: dict of 34 features) -> PredictionResult` | Loads the saved M1 model + preprocessing; computes SHAP/LIME live. `PredictionResult.figure` (matplotlib) is shown beside the LLM explanation. |
+| `retrieval.py` | `retrieve(intent, entities) -> RetrievalResult`, `actual_finish(context)`, `prerace_facts(context)`, optional `REQUIRED_SLOTS` | `entities` is the slot dict below (Ergast ids = graph ids). `graph=None` for non-graphical results. `prerace_facts` must use only races strictly before the scored race. Intent names are Part 1's (`src/nlu/intents.py`). |
+| `prediction.py` | `load_predictor()` -> object with `.predict(row: dict of the 34 features) -> PredictionResult` | Loads the saved M1 model + preprocessing and computes SHAP/LIME live; `PredictionResult.figure` is shown beside the LLM explanation. The M1 notebook does not save the model to a file yet. |
+
+Slot dict passed to retrieval: `driver`, `driver2`, `constructor`, `circuit` = `{"id": <Ergast id>, "name": str}`;
+`gp` = Grand Prix name; `year`, `year_from`, `year_to` = ints ("before 2020" -> `year_to = 2019`).
+
+## Known Part 1 issue worked around in the adapter
+A message whose only entities are ambiguous names ("Compare Hamilton and Schumacher") is refused as out-of-scope by Part 1's
+classifiers (`Entities.has_entity()` ignores `ambiguous`). The adapter counts ambiguous names as entities for the intent decision only.
+Suggested upstream fix: make `has_entity()` return True when `ambiguous` is non-empty.
 
 ## Session behaviour (brief 1.b)
 * Cache holds the last entities; a new message **replaces only the slots it names**.
@@ -41,8 +56,9 @@ A sidebar warning lists which parts are still placeholders.
   “2021?” / “How many points did he score in 2019?” reuse the cached driver.
 * A new single year clears a cached year range; a new circuit clears a cached GP (and vice versa).
 * Head-to-head (two cached drivers) + one new driver → the **second** driver is replaced.
-* Classifier unsure + follow-up shape (cached intent, entities found, “and/what about/he/she…”) → **cached intent is kept**.
-  Unsure and not a follow-up → asks to rephrase.
+* Follow-up shape = a cached intent exists and the message has no content words of its own (`n_content == 0`, from Part 1's
+  extractor) but names an entity or uses a pronoun -> the **cached intent is kept without classifying**. If the classifier is
+  merely unsure and the message is short with an entity/pronoun, the cached intent is kept too; otherwise it asks to rephrase.
 * Out-of-scope → refusal, no retrieval trace, **cache untouched**.
 * Ambiguous name (“Schumacher”) or missing required entity → clarification in the same thread; the next reply (number, name,
   or the missing value) resumes the original question. Nothing is guessed.

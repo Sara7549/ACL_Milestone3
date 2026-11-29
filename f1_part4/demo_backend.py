@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _data_dir() -> str:
-    for d in (os.environ.get("F1_DATA_DIR"), HERE, os.path.join(HERE, "formula1_dataset"), os.path.join(HERE, "..")):
+    for d in (os.environ.get("F1_DATA_DIR"), HERE, os.path.join(HERE, "formula1_dataset"), os.path.join(HERE, "..", "f1"), os.path.join(HERE, "..")):
         if d and os.path.exists(os.path.join(d, "drivers.csv")):
             return d
     raise FileNotFoundError("drivers.csv not found: put the Milestone 2 CSVs next to the app or set F1_DATA_DIR")
@@ -37,12 +37,7 @@ def tables() -> Dict[str, pd.DataFrame]:
     return t
 
 
-# ------------------------------------------------------------------ intents (DEMO rules)
-INTENTS = {
-    "driver_season_points": r"\b(points|wins|scored)\b",
-    "race_podium": r"\b(who won|winner|podium)\b",
-    "driver_circuit_wins": r"\b(wins?|won)\b.*\b(at|in)\b",
-}
+# ------------------------------------------------------------------ intents (DEMO rules; labels = Part 1's)
 OOS_RE = re.compile(r"\b(weather|football|recipe|capital|president|stock|bitcoin|movie|song)\b", re.I)
 PRED_RE = re.compile(r"\b(predict|prediction|chance of a podium|will .* (podium|finish on the podium))\b", re.I)
 
@@ -54,11 +49,11 @@ def classify(message: str, approach: str = "rule") -> IntentResult:
     if OOS_RE.search(m):
         return IntentResult(OUT_OF_SCOPE, True, 1.0, "demo-rule")
     if re.search(r"\b(who won|winner|podium)\b", m):
-        return IntentResult("race_podium", True, 1.0, "demo-rule")
-    if re.search(r"\b(wins?|won)\b", m) and re.search(r"\b(at|in)\b", m) and re.search(r"(circuit|silverstone|monza|spa|monaco|suzuka|hungaroring|interlagos|\bat\b)", m):
-        return IntentResult("driver_circuit_wins", True, 0.9, "demo-rule")
+        return IntentResult("race_circuit_facts", True, 1.0, "demo-rule")
+    if re.search(r"\b(wins?|won|podiums?)\b", m) and re.search(r"\b(at|in)\b", m) and re.search(r"(circuit|silverstone|monza|spa|monaco|suzuka|hungaroring|interlagos)", m):
+        return IntentResult("driver_circuit_record", True, 0.9, "demo-rule")
     if re.search(r"\b(points|wins|scored|podiums)\b", m):
-        return IntentResult("driver_season_points", True, 0.9, "demo-rule")
+        return IntentResult("driver_season_career", True, 0.9, "demo-rule")
     return IntentResult(None, False, 0.0, "demo-rule", "no keyword matched")
 
 
@@ -134,52 +129,71 @@ def extract(message: str) -> ExtractionResult:
         out["year"] = yrs[0]
     elif len(yrs) >= 2:
         out["year_from"], out["year_to"] = min(yrs), max(yrs)
-    num: Dict[str, float] = {}
-    for pat, key in ((r"(?:grid|start(?:ing|s)?(?: from)?|p)\s*(?:slot\s*)?#?(\d{1,2})\b", "grid"),
-                     (r"qualif\w*\s*(?:in\s*)?(?:p|position\s*)?(\d{1,2})\b", "quali_position"),
-                     (r"\bround\s*(\d{1,2})\b", "round"), (r"\bage\s*(\d{2})\b", "driver_age")):
-        mm = re.search(pat, message, re.I)
-        if mm:
-            num[key] = float(mm.group(1))
+    from hints import numeric_hints
+    num = numeric_hints(message)
     return ExtractionResult(out, amb, num)
 
 
 # ------------------------------------------------------------------ retrieval (DEMO)
-REQUIRED_SLOTS: Dict[str, List[str]] = {
-    "driver_season_points": ["driver", "year"],
-    "race_podium": ["gp", "year"],
-    "driver_circuit_wins": ["driver", "circuit"],
-}
+REQUIRED_SLOTS: Dict[str, List[str]] = {}   # Part 1's missing_check already covers the required entities
+
+
+def _period(e: Dict[str, Any]):
+    if "year" in e:
+        return int(e["year"]), int(e["year"]), f"the {int(e['year'])} season"
+    lo, hi = e.get("year_from"), e.get("year_to")
+    if lo is not None or hi is not None:
+        lo, hi = int(lo) if lo is not None else 1950, int(hi) if hi is not None else 2024
+        return lo, hi, f"{lo}-{hi}"
+    return 1950, 2024, "all seasons in the graph (1950-2024)"
+
 
 _C1 = """// DEMO equivalent of the template (executed with pandas in the demo backend)
-MATCH (res:Result)-[:FOR_RACE]->(r:Race {year: $year})
+MATCH (res:Result)-[:FOR_RACE]->(r:Race)
+WHERE r.year >= $yearFrom AND r.year <= $yearTo
 MATCH (res)-[:BY_DRIVER]->(d:Driver {driverId: $driverId})
-RETURN d.forename + ' ' + d.surname AS driver, $year AS season, sum(res.points) AS points,
-       sum(CASE WHEN res.positionOrder = 1 THEN 1 ELSE 0 END) AS wins LIMIT 1"""
+RETURN d.forename + ' ' + d.surname AS driver, count(res) AS starts, sum(res.points) AS points,
+       sum(CASE WHEN res.positionOrder = 1 THEN 1 ELSE 0 END) AS wins,
+       sum(CASE WHEN res.positionOrder <= 3 THEN 1 ELSE 0 END) AS podiums LIMIT 1"""
 _C2 = """// DEMO equivalent of the template (executed with pandas in the demo backend)
+MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuitId})
+WHERE r.year >= $yearFrom AND r.year <= $yearTo
+MATCH (res)-[:BY_DRIVER]->(d:Driver {driverId: $driverId})
+RETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit, count(res) AS starts,
+       sum(CASE WHEN res.positionOrder = 1 THEN 1 ELSE 0 END) AS wins,
+       sum(CASE WHEN res.positionOrder <= 3 THEN 1 ELSE 0 END) AS podiums, avg(res.positionOrder) AS avg_finish LIMIT 1"""
+_C3 = """// DEMO equivalent of the template (executed with pandas in the demo backend)
 MATCH (res:Result)-[:FOR_RACE]->(r:Race {name: $gp, year: $year})
 MATCH (res)-[:BY_DRIVER]->(d:Driver)
 WHERE res.positionOrder <= 3
 RETURN res.positionOrder AS position, d.forename + ' ' + d.surname AS driver
 ORDER BY position LIMIT 3"""
-_C3 = """// DEMO equivalent of the template (executed with pandas in the demo backend)
-MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuitId})
-MATCH (res)-[:BY_DRIVER]->(d:Driver {driverId: $driverId})
-RETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,
-       sum(CASE WHEN res.positionOrder = 1 THEN 1 ELSE 0 END) AS wins, count(res) AS starts LIMIT 1"""
 
 
 def retrieve(intent: str, e: Dict[str, Any]) -> RetrievalResult:
     t = tables()
     res = t["results"]
-    if intent == "driver_season_points":
-        d, y = e["driver"], int(e["year"])
-        s = res[(res.driverId == d["id"]) & (res.year == y)]
-        rows = [] if s.empty else [{"driver": d["name"], "season": y, "points": float(s.points.sum()),
-                                    "wins": int((s.positionOrder == 1).sum())}]
-        return RetrievalResult("driver_season_points", _C1, {"driverId": d["id"], "year": y}, rows, None,
-                               "Regular season results in the graph (sprint points included as stored).")
-    if intent == "race_podium":
+    if intent == "driver_season_career":
+        d = e["driver"]; lo, hi, label = _period(e)
+        s = res[(res.driverId == d["id"]) & (res.year >= lo) & (res.year <= hi)]
+        rows = [] if s.empty else [{"driver": d["name"], "period": label, "starts": int(len(s)), "points": float(s.points.sum()),
+                                    "wins": int((s.positionOrder == 1).sum()), "podiums": int((s.positionOrder <= 3).sum())}]
+        return RetrievalResult("driver_season_career", _C1, {"driverId": d["id"], "yearFrom": lo, "yearTo": hi}, rows, None,
+                               f"Results stored in the graph for {label}; sprint points are included as stored.")
+    if intent == "driver_circuit_record":
+        d = e["driver"]; lo, hi, label = _period(e)
+        if "circuit" in e:
+            c = e["circuit"]
+        else:   # a Grand Prix name was given: use the circuit of its races
+            rr = t["races"][t["races"].name == e["gp"]]
+            cid = int(rr.circuitId.mode().iloc[0]); c = {"id": cid, "name": t["circuits"].set_index("circuitId").loc[cid, "name"]}
+        s = res[(res.driverId == d["id"]) & (res.circuitId == c["id"]) & (res.year >= lo) & (res.year <= hi)]
+        rows = [] if s.empty else [{"driver": d["name"], "circuit": c["name"], "period": label, "starts": int(len(s)),
+                                    "wins": int((s.positionOrder == 1).sum()), "podiums": int((s.positionOrder <= 3).sum()),
+                                    "avg_finish": round(float(s.positionOrder.mean()), 2)}]
+        return RetrievalResult("driver_circuit_record", _C2, {"driverId": d["id"], "circuitId": c["id"], "yearFrom": lo, "yearTo": hi}, rows, None,
+                               f"Races at this circuit stored in the graph for {label}.")
+    if intent == "race_circuit_facts" and "gp" in e and "year" in e:
         gp, y = e["gp"], int(e["year"])
         s = res[(res.name == gp) & (res.year == y) & (res.positionOrder <= 3)].sort_values("positionOrder")
         drv = t["drivers"].set_index("driverId")
@@ -194,15 +208,9 @@ def retrieve(intent: str, e: Dict[str, Any]) -> RetrievalResult:
                       {"id": f"Driver:{int(r.driverId)}", "label": "Driver", "caption": nm, "props": {"driverId": int(r.driverId)}}]
             edges += [{"source": f"Result:{int(r.resultId)}", "target": f"Race:{rid}", "type": "FOR_RACE"},
                       {"source": f"Result:{int(r.resultId)}", "target": f"Driver:{int(r.driverId)}", "type": "BY_DRIVER"}]
-        return RetrievalResult("race_podium", _C2, {"gp": gp, "year": y}, rows, GraphPayload(nodes, edges) if rows else None,
+        return RetrievalResult("race_podium", _C3, {"gp": gp, "year": y}, rows, GraphPayload(nodes, edges) if rows else None,
                                "Top three classified positions of that race.")
-    if intent == "driver_circuit_wins":
-        d, c = e["driver"], e["circuit"]
-        s = res[(res.driverId == d["id"]) & (res.circuitId == c["id"])]
-        rows = [] if s.empty else [{"driver": d["name"], "circuit": c["name"], "wins": int((s.positionOrder == 1).sum()), "starts": int(len(s))}]
-        return RetrievalResult("driver_circuit_wins", _C3, {"driverId": d["id"], "circuitId": c["id"]}, rows, None,
-                               "All seasons in the graph (1950-2024).")
-    raise KeyError(f"no template for intent {intent!r}")
+    raise NotImplementedError(f"the demo backend has no template for '{intent}' (waiting for Part 2's retrieval.py)")
 
 
 def actual_finish(context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -236,7 +244,7 @@ def prerace_facts(context: Dict[str, Any]) -> List[str]:
 MODELS = ["demo-model-a", "demo-model-b", "demo-fail"]
 
 
-def direct_reading(rows: List[Dict[str, Any]], limit: int = 5) -> str:
+def direct_reading(rows: List[Dict[str, Any]], limit: int = 5, scope: str = "") -> str:
     out = []
     for r in rows[:limit]:
         out.append(", ".join(f"{k}: {v}" for k, v in r.items()))

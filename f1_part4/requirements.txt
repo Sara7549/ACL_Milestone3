@@ -1,8 +1,12 @@
-streamlit>=1.39
+streamlit>=1.50
 pandas
 numpy
 networkx
 matplotlib
+requests
+scikit-learn
 neo4j
 pytest
-# Part 2/3 add: shap, lime, scikit-learn, tensorflow (saved M1 model), provider SDKs
+# Part 1 embedding classifier (optional; the app falls back to the rule classifier if it cannot load):
+sentence-transformers
+# Part 2 will add: shap, lime, tensorflow (saved M1 model)

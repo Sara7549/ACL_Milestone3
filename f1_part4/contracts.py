@@ -4,12 +4,14 @@ Shared contracts between the four parts of Milestone 3.
 Part 4 (session state + integration) only depends on the small interfaces below, so the other
 parts can plug in without touching the app:
 
-  Part 1  intent_classifier.py : classify(message, approach)  -> IntentResult
-          entity_extractor.py  : extract(message)             -> ExtractionResult
+  Part 1  src/nlu/ (via nlu_adapter.py): classify(message, approach) -> IntentResult
+                                         extract(message)            -> ExtractionResult
+                                         REQUIRED_SLOTS, missing_question(intent, entities)
   Part 2  retrieval.py         : REQUIRED_SLOTS, retrieve(intent, entities) -> RetrievalResult
           prediction.py        : PodiumPredictor (see below), pre-race graph facts
   Part 3  llm_layer.py         : MODELS, answer(model_id, question, intent, entities, retrieval) -> LLMResult
                                  explain_prediction(model_id, payload) -> LLMResult
+                                 (built from the Part 3 notebook: same prompts, Groq call and fallback)
 
 `backends.load_backends()` imports those modules when they exist and falls back to
 `demo_backend.py` (pandas on the Milestone 2 CSVs, no Neo4j / API key needed) when they do not.
@@ -58,6 +60,8 @@ class ExtractionResult:
     entities: Dict[str, Any] = field(default_factory=dict)       # slot -> value (see SLOTS)
     ambiguous: Dict[str, List[Any]] = field(default_factory=dict)  # slot -> candidate values (>1 match)
     numeric: Dict[str, float] = field(default_factory=dict)       # optional pre-race hints: grid, quali_position, round, driver_age...
+    n_content: Optional[int] = None   # tokens NOT explained by entities / stop words (0 => "And in 2020?" / "What about Norris?")
+    pronoun: bool = False             # message uses he/she/they/his/their...
 
 
 @dataclass
