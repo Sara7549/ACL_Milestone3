@@ -1,0 +1,6 @@
+config.txt
+.env
+secrets.toml
+logs/turns.jsonl
+__pycache__/
+.pytest_cache/

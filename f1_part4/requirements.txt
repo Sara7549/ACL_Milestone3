@@ -1,0 +1,8 @@
+streamlit>=1.39
+pandas
+numpy
+networkx
+matplotlib
+neo4j
+pytest
+# Part 2/3 add: shap, lime, scikit-learn, tensorflow (saved M1 model), provider SDKs
