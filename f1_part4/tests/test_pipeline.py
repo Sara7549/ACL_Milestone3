@@ -18,9 +18,14 @@ MODELS = ["demo-model-a", "demo-model-b"]
 DRV = lambda i, n: {"id": i, "name": n}
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def be():
-    return load_backends()
+    """Real Part 1 NLU (src/nlu) + demo retrieval/predictor; the LLM is stubbed so tests never touch the network."""
+    b = load_backends()
+    assert not any("Part 1" in p for p in b.demo_parts), b.demo_parts
+    b.answer, b.models, b.explain_prediction, b.direct_reading = (
+        demo_backend.answer, demo_backend.MODELS, demo_backend.explain_prediction, demo_backend.direct_reading)
+    return b
 
 
 @pytest.fixture
@@ -60,7 +65,7 @@ def test_followup_keeps_driver_replaces_season(st, be):
     assert r.kind == "answer" and r.trace["entities"]["year"] == 2019
     r = say("And in 2020?", st, be)                       # no new intent -> cached intent
     assert r.kind == "answer"
-    assert r.trace["intent"] == "driver_season_points" and r.trace["intent_source"] == "cache"
+    assert r.trace["intent"] == "driver_season_career" and r.trace["intent_source"] == "cache"
     assert r.trace["entities"]["driver"]["name"] == "Lewis Hamilton" and r.trace["entities"]["year"] == 2020
     assert r.trace["reused"] == ["driver"] and r.trace["new"] == ["year"]
 
@@ -103,19 +108,20 @@ def test_ambiguous_resolved_by_name(st, be):
 
 
 def test_missing_entity_is_asked_and_answer_fills_slot(st, be):
-    r = say("How many points did Hamilton score?", st, be)
-    assert r.kind == "clarification" and "season" in r.text.lower()
+    r = say("Who won the German Grand Prix?", st, be)                  # Part 1's own question wording
+    assert r.kind == "clarification" and "year" in r.text.lower() and st.pending is not None
     r = say("2019", st, be)
-    assert r.kind == "answer" and r.trace["entities"]["year"] == 2019
+    assert r.kind == "answer" and r.trace["entities"]["year"] == 2019 and r.trace["entities"]["gp"] == "German Grand Prix"
+    assert st.pending is None
 
 
 def test_unclear_message_asks_to_rephrase(st, be):
-    r = say("hmm interesting", st, be)
+    r = say("tell me something about the season", st, be)
     assert r.kind == "clarification" and "rephrase" in r.text.lower() and r.trace is None
 
 
 def test_empty_result_says_no_data_and_skips_llm(st, be):
-    r = say("How many points did Hamilton score in 1955?", st, be)
+    r = say("How many points did Lewis Hamilton score in 1955?", st, be)
     assert r.kind == "no_data" and r.text == NO_DATA_TEXT and r.answers == []
     assert r.trace["rows"] == []
 
@@ -126,6 +132,30 @@ def test_api_failure_shows_error_flag_and_fallback_reading(st, be):
     assert not ok.api_error and bad.api_error
     assert "points" in bad.text and "Lewis Hamilton" in bad.text     # direct reading of the rows
     assert bad.model == "demo-fail"
+
+
+def test_follow_up_shape_keeps_cached_intent_even_if_entity_hints_disagree(st, be):
+    say("Who won the 2019 German Grand Prix?", st, be)
+    r = say("What about 2018?", st, be)
+    assert r.trace["intent"] == "race_circuit_facts" and r.trace["intent_source"] == "cache"
+    assert r.trace["entities"]["gp"] == "German Grand Prix" and r.trace["entities"]["year"] == 2018
+
+
+def test_second_driver_ambiguity_is_never_dropped(st, be):
+    r = say("Compare Lewis Hamilton and Schumacher", st, be)
+    assert r.kind == "clarification" and "Schumacher" in r.text and st.pending.slot == "driver2"
+
+
+def test_two_ambiguous_names_are_asked_one_after_the_other(st, be):
+    r = say("Compare Hamilton and Schumacher", st, be)              # both names unclear (and not refused as out-of-scope)
+    assert r.kind == "clarification" and "Hamilton" in r.text and st.pending.queue
+    r = say("Lewis Hamilton", st, be)
+    assert r.kind == "clarification" and "Schumacher" in r.text
+    r = say("Michael", st, be)
+    assert st.pending is None
+    assert r.kind == "error" and "head_to_head" in r.text            # no demo template for it: Part 2 will provide one
+    ents = [json.loads(l) for l in open(turn_logger.LOG_PATH)][-1]["entities"]
+    assert ents["driver"]["name"] == "Lewis Hamilton" and ents["driver2"]["name"] == "Michael Schumacher"
 
 
 def test_graphical_result_carries_subgraph(st, be):

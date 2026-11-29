@@ -17,7 +17,7 @@ def render_cache_panel(state: SessionState) -> None:
     st.markdown("**Entity cache**")
     rows = state.cache_view()
     if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
         st.caption("Empty. Ask a question and the entities found are kept here for follow-ups.")
     st.caption(f"Cached intent: `{state.last_intent or '-'}`")
@@ -47,8 +47,8 @@ def render_trace(trace, key: str) -> None:
             st.markdown("**Retrieved subgraph**")
             st.pyplot(graph_view.draw_subgraph(g), clear_figure=True)
             t1, t2, t3 = st.tabs(["Node table", "Edge table", "Relationship statements"])
-            t1.dataframe(graph_view.node_table(g), hide_index=True, use_container_width=True)
-            t2.dataframe(graph_view.edge_table(g), hide_index=True, use_container_width=True)
+            t1.dataframe(graph_view.node_table(g), hide_index=True, width="stretch")
+            t2.dataframe(graph_view.edge_table(g), hide_index=True, width="stretch")
             t3.code("\n".join(graph_view.relationship_statements(g)), language="text")
         else:
             st.markdown("**Result (not graphical, value only)**")
@@ -57,7 +57,7 @@ def render_trace(trace, key: str) -> None:
         st.markdown("**Parameters**")
         st.json(trace["params"])
         st.markdown("**Raw results**")
-        st.dataframe(pd.DataFrame(trace["rows"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(trace["rows"]), hide_index=True, width="stretch")
         with st.popover("Raw JSON"):
             st.code(json.dumps(trace["rows"], indent=2, default=str), language="json")
 

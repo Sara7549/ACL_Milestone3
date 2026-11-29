@@ -175,6 +175,6 @@ def prediction_view(state: SessionState, be, models) -> None:
         else:
             st.caption("No graph facts: give a driver, Grand Prix and year above.")
     with st.expander("Feature row sent to the model (34 features)"):
-        st.dataframe(pd.DataFrame({"value": out["row"]}), use_container_width=True)
+        st.dataframe(pd.DataFrame({"value": out["row"]}), width="stretch")
     for n in out["notes"]:
         st.caption(n)

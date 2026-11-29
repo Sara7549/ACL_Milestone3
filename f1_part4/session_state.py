@@ -81,6 +81,7 @@ class Pending:
     base_entities: Dict[str, Any] = field(default_factory=dict)  # merged entities so far
     original_message: str = ""
     attempts: int = 0
+    queue: Dict[str, List[Any]] = field(default_factory=dict)   # further ambiguous slots still to ask (slot -> options)
 
 
 @dataclass
