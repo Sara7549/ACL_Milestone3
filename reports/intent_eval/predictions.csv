@@ -1,0 +1,63 @@
+question,gold,rule,embedding,rule_ok,embedding_ok
+Leclerc's podium count for 2022?,driver_season_career,driver_season_career,driver_season_career,True,True
+Total wins for Lewis Hamilton in his career,driver_season_career,driver_season_career,driver_season_career,True,True
+What did Verstappen score points-wise in 2021?,driver_season_career,driver_season_career,driver_season_career,True,True
+Number of races Alonso won during 2005,driver_season_career,constructor_performance,driver_season_career,False,True
+How many victories does Sebastian Vettel have overall?,driver_season_career,driver_season_career,driver_season_career,True,True
+Give me Norris's points tally for 2023,driver_season_career,driver_season_career,driver_season_career,True,True
+How many times did Hamilton win at Silverstone before 2020?,driver_circuit_record,race_circuit_facts,driver_circuit_record,False,True
+Verstappen's average finish in Monza,driver_circuit_record,driver_circuit_record,driver_circuit_record,True,True
+Has Leclerc ever won in Monaco?,driver_circuit_record,driver_circuit_record,driver_circuit_record,True,True
+Alonso's record at Spa,driver_circuit_record,driver_circuit_record,driver_circuit_record,True,True
+Count the podiums Vettel took at Suzuka,driver_circuit_record,driver_circuit_record,driver_circuit_record,True,True
+How did Ricciardo usually do at Baku?,driver_circuit_record,driver_circuit_record,driver_circuit_record,True,True
+What was the reliability of Williams from 2014 to 2021?,constructor_performance,constructor_performance,constructor_performance,True,True
+Ferrari's points total in 2018,constructor_performance,constructor_performance,constructor_performance,True,True
+How often did Red Bull retire with mechanical problems in 2016?,constructor_performance,constructor_performance,constructor_performance,True,True
+Number of wins for McLaren in 2012,constructor_performance,constructor_performance,constructor_performance,True,True
+mercedes amg constructor points for 2020,constructor_performance,constructor_performance,constructor_performance,True,True
+Did Haas suffer many breakdowns in 2019?,constructor_performance,constructor_performance,constructor_performance,True,True
+"Norris vs Ricciardo as McLaren teammates, who came out on top?",head_to_head,head_to_head,head_to_head,True,True
+Hamilton against Rosberg: who beat the other more?,head_to_head,out_of_scope,out_of_scope,False,False
+Compare Leclerc with Sainz in their shared races,head_to_head,head_to_head,head_to_head,True,True
+Was Alonso ahead of Massa in most races for Ferrari?,head_to_head,head_to_head,head_to_head,True,True
+"Verstappen or Perez, who has the better record as teammates?",head_to_head,head_to_head,head_to_head,True,True
+Head to head: Button and Hamilton,head_to_head,head_to_head,head_to_head,True,True
+Winner of the 2019 German Grand Prix?,race_circuit_facts,race_circuit_facts,race_circuit_facts,True,True
+Who got on the podium in the 2018 Monaco GP?,race_circuit_facts,race_circuit_facts,race_circuit_facts,True,True
+List the Grands Prix hosted by Imola,race_circuit_facts,race_circuit_facts,race_circuit_facts,True,True
+In what city is the Suzuka circuit?,race_circuit_facts,race_circuit_facts,race_circuit_facts,True,True
+Which country is Albert Park in?,race_circuit_facts,race_circuit_facts,race_circuit_facts,True,True
+Who took the chequered flag at the 2021 Belgian Grand Prix?,race_circuit_facts,race_circuit_facts,rephrase,True,False
+Who started on pole for the 2022 Brazilian GP?,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+Biggest places gained from the grid at Monza in 2021?,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+Hamilton's total number of poles,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+How often did Russell make it into Q3 in 2023?,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+From which grid slot did Norris start the 2024 Miami Grand Prix?,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+Which driver climbed the most positions from the starting grid in Austria 2020?,qualifying_grid,qualifying_grid,qualifying_grid,True,True
+Quickest stop in the 2023 Qatar Grand Prix?,pit_stops,pit_stops,pit_stops,True,True
+How many times did Verstappen pit at the 2022 Hungarian GP?,pit_stops,pit_stops,pit_stops,True,True
+Mean number of pit stops per driver at Monaco 2019,pit_stops,pit_stops,pit_stops,True,True
+Which team had the fastest pit crew at the 2021 Abu Dhabi GP?,pit_stops,pit_stops,pit_stops,True,True
+What was the slowest pit stop in Spa 2018?,pit_stops,pit_stops,pit_stops,True,True
+Pit lane stop times at the 2020 Turkish Grand Prix,pit_stops,pit_stops,pit_stops,True,True
+Who topped the championship table in 2017?,season_history,season_history,season_history,True,True
+Which drivers switched teams between 2020 and 2021?,season_history,season_history,season_history,True,True
+List all drivers who raced in 2019,season_history,season_history,season_history,True,True
+Who won the drivers' title in 2008?,season_history,race_circuit_facts,driver_season_career,False,False
+Who drove for Ferrari in 2015?,season_history,season_history,rephrase,True,False
+How many different drivers took part in the 1995 season?,season_history,season_history,season_history,True,True
+Predict Norris at the 2024 Miami Grand Prix,podium_prediction,podium_prediction,podium_prediction,True,True
+Can you estimate whether Leclerc will finish top three in Monaco if he starts third?,podium_prediction,podium_prediction,podium_prediction,True,True
+What are Hamilton's odds of a podium at Silverstone?,podium_prediction,podium_prediction,podium_prediction,True,True
+Is Piastri likely to end up on the podium from grid position 5?,podium_prediction,podium_prediction,podium_prediction,True,True
+"Podium forecast for Verstappen, starting from pole",podium_prediction,podium_prediction,podium_prediction,True,True
+Run the podium model for Russell at Spa,podium_prediction,podium_prediction,driver_circuit_record,True,False
+What's the weather forecast for Silverstone on race day?,out_of_scope,out_of_scope,race_circuit_facts,True,False
+Who is the greatest driver ever?,out_of_scope,out_of_scope,out_of_scope,True,True
+What is Hamilton's net worth?,out_of_scope,out_of_scope,out_of_scope,True,True
+Can you recommend a good pasta recipe?,out_of_scope,out_of_scope,out_of_scope,True,True
+Who will win the 2026 championship?,out_of_scope,out_of_scope,out_of_scope,True,True
+Which tyre compound did Verstappen start on at Monza 2022?,out_of_scope,out_of_scope,out_of_scope,True,True
+Does Alonso have a girlfriend?,out_of_scope,out_of_scope,rephrase,True,False
+Translate 'good morning' into French.,out_of_scope,out_of_scope,out_of_scope,True,True
