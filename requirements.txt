@@ -4,9 +4,11 @@ numpy
 networkx
 matplotlib
 requests
-scikit-learn
+scikit-learn==1.6.1
 neo4j
 pytest
+joblib
+shap==0.52.0
 # Part 1 embedding classifier (optional; the app falls back to the rule classifier if it cannot load):
 sentence-transformers
 # Part 2 will add: shap, lime, tensorflow (saved M1 model)
