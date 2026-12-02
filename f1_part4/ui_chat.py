@@ -10,7 +10,7 @@ import graph_view
 from contracts import API_ERROR_TEXT, SLOT_LABELS
 from pipeline import handle
 from session_state import SessionState, slot_text
-
+from f1_loader import show_loader
 
 def render_cache_panel(state: SessionState) -> None:
     """Entity cache: visible so a follow-up is traceable (brief 1.b / 5.5)."""
@@ -105,6 +105,7 @@ def chat_view(state: SessionState, be, models) -> None:
     render_history(state)
     msg = st.chat_input("Ask a Formula 1 question")
     if msg:
-        with st.spinner("Retrieving from the knowledge graph..."):
-            handle(msg, state, be, models)
+        loader = show_loader("Retrieving from the knowledge graph...")
+        handle(msg, state, be, models)
+        loader.empty()
         st.rerun()
