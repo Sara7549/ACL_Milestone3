@@ -11,8 +11,8 @@ Files expected in the model folder (created by the save cell in the Milestone 1 
 Folder lookup: env F1_MODEL_DIR, else ./models, ./m3_models (here, one level up, or the working directory).
 Model choice:  env F1_PODIUM_MODEL = RF | NN. Default = the Milestone 1 validation-best model if it is RF or NN,
                otherwise RF.
-SHAP setup:    NN -> shap.Explainer(algorithm="permutation") on P(podium), Independent masker over the saved
-               background rows (identical to Milestone 1 Part 8). RF -> exact shap.TreeExplainer on the forest.
+SHAP setup:    RF -> shap.Explainer(algorithm="permutation") on P(podium), Independent masker over the saved
+               background rows. RF -> exact shap.TreeExplainer on the forest.
 Run `python prediction.py` for a smoke test on a real row of feature_table.csv.gz.
 """
 from __future__ import annotations
@@ -34,15 +34,19 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _CACHE: Dict[str, "PodiumPredictor"] = {}
 
 
+# def _find_model_dir() -> str:
+#     cands = [os.environ.get("F1_MODEL_DIR")]
+#     for base in (_HERE, os.path.dirname(_HERE), os.getcwd()):
+#         cands += [os.path.join(base, "models"), os.path.join(base, "m3_models")]
+#     for c in cands:
+#         if c and os.path.isfile(os.path.join(c, "model_meta.json")):
+#             return c
+#     raise FileNotFoundError("model_meta.json not found. Unzip m3_models.zip into ./models or set F1_MODEL_DIR.")
 def _find_model_dir() -> str:
-    cands = [os.environ.get("F1_MODEL_DIR")]
-    for base in (_HERE, os.path.dirname(_HERE), os.getcwd()):
-        cands += [os.path.join(base, "models"), os.path.join(base, "m3_models")]
-    for c in cands:
-        if c and os.path.isfile(os.path.join(c, "model_meta.json")):
-            return c
-    raise FileNotFoundError("model_meta.json not found. Unzip m3_models.zip into ./models or set F1_MODEL_DIR.")
-
+    d = os.environ.get("F1_MODEL_DIR") or os.path.join(os.path.dirname(_HERE), "models")
+    if not os.path.isfile(os.path.join(d, "model_meta.json")):
+        raise FileNotFoundError(f"model_meta.json not found in {d}. Put the model files in repo/models.")
+    return d
 
 def _unify(sv) -> np.ndarray:
     """Different shap versions return an array, a list [no-podium, podium] or a 3-D array: return (rows, features)."""
