@@ -36,7 +36,8 @@ _AMBIG_SLOT = {"driver": "driver", "constructor": "constructor", "circuit": "cir
 
 def data_dir() -> str:
     cands = [os.environ.get("F1_DATA_DIR"), os.path.join(HERE, "..", "f1"), os.path.join(HERE, "f1"), HERE,
-             os.path.join(HERE, ".."), os.path.join(HERE, "formula1_dataset")]
+             os.path.join(HERE, ".."), os.path.join(HERE, "formula1_dataset"),
+             os.path.join(HERE, "f1_dataset")]
     for d in cands:
         if d and os.path.exists(os.path.join(d, "drivers.csv")) and os.path.exists(os.path.join(d, "races.csv")):
             return os.path.abspath(d)
