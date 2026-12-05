@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _data_dir() -> str:
-    for d in (os.environ.get("F1_DATA_DIR"), HERE, os.path.join(HERE, "f1_dataset"), os.path.join(HERE, "..", "f1"), os.path.join(HERE, "..")):
+    for d in (os.environ.get("F1_DATA_DIR"), HERE, os.path.join(HERE, "f1_dataset"), os.path.join(HERE, "formula1_dataset"), os.path.join(HERE, "..", "f1"), os.path.join(HERE, "..")):
         if d and os.path.exists(os.path.join(d, "drivers.csv")):
             return d
     raise FileNotFoundError("drivers.csv not found: put the Milestone 2 CSVs next to the app or set F1_DATA_DIR")
@@ -221,7 +221,7 @@ def actual_finish(context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     s = s[(s.driverId == d["id"]) & (s.name == gp) & (s.year == int(y))]
     if s.empty:
         return None
-    return {"position": int(s.positionOrder.iloc[0]), "podium": bool(s.positionOrder.iloc[0] <= 3)}
+    return {"finish_position": int(s.positionOrder.iloc[0]), "podium": bool(s.positionOrder.iloc[0] <= 3)}
 
 
 def prerace_facts(context: Dict[str, Any]) -> List[str]:

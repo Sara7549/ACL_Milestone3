@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import turn_logger
 from backends import Backends
 from contracts import (API_ERROR_TEXT, NO_DATA_TEXT, OUT_OF_SCOPE, OUT_OF_SCOPE_TEXT, PODIUM_PREDICTION, SLOT_LABELS,
+                       NO_TEMPLATE_TEXT,
                        IntentResult, LLMResult, RetrievalResult)
 from feature_spec import prefill_from_chat, to_model_row, validate
 from global_shap_findings import GLOBAL_SHAP_FINDINGS
@@ -272,6 +273,9 @@ def _execute(message, state: SessionState, be: Backends, models, intent, merged,
              "graph": ret.graph if graphical else None, "scope_note": ret.scope_note}
     log.update(template=ret.template, cypher=ret.cypher, params=ret.params, results=ret.rows)
 
+    if ret.template.endswith(":no_template"):   # nothing was queried, so do not claim the graph has no data
+        return TurnResult("clarification", NO_TEMPLATE_TEXT, [], None), log
+
     if not ret.rows:       # empty result: say so, never let the LLM fill the gap
         state.update_cache(merged, intent)
         return TurnResult("no_data", NO_DATA_TEXT, [], trace), log
@@ -309,7 +313,8 @@ def run_prediction(values: Dict[str, Any], context: Dict[str, Any], be: Backends
     except Exception:
         pass
     try:
-        facts = list(be.prerace_facts(context))
+        # Part 2 returns dicts {name, text, cypher, params, rows}; the UI and the LLM only need the sentence
+        facts = [f["text"] if isinstance(f, dict) else f for f in be.prerace_facts(context)]
     except Exception:
         pass
 

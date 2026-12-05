@@ -19,7 +19,7 @@ prediction request (chat prefill or manual features)
 ## 1. Quick start
 
 ```bash
-pip install -r f1_part4/requirements.txt
+pip install -r requirements.txt
 pip install pandas scikit-learn matplotlib sentence-transformers pytest   # Part 1 extras, if not already in requirements
 
 export F1_DATA_DIR=<folder with the Ergast CSVs>     # default: ./f1 (git-ignored) or next to the app

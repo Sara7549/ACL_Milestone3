@@ -151,7 +151,7 @@ def prediction_view(state: SessionState, be, models) -> None:
     m2.metric("Predicted class", out["label"].capitalize(), help=f"Threshold {out['threshold']:.2f} (selected in Milestone 1)")
     m3.metric("Threshold", f"{out['threshold']:.2f}")
     a = out["actual"]
-    m4.metric("Actual finish", (f"P{a['position']}" + (" (podium)" if a["podium"] else " (no podium)")) if a else "not known",
+    m4.metric("Actual finish", (f"P{a['finish_position']}" + (" (podium)" if a["podium"] else " (no podium)")) if a else "not known",
               help="Shown only when the race is in the knowledge graph. It is never a model input.")
     left, right = st.columns(2)
     with left:

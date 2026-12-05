@@ -5,7 +5,7 @@ log + retrieval trace, chat view, prediction view, and validation of the manual 
 
 ## Run
 ```
-pip install -r f1_part4/requirements.txt
+pip install -r requirements.txt
 export F1_DATA_DIR=<folder with the Ergast CSVs>     # default: ./f1 (git-ignored) or next to the app
 export GROQ_API_KEY=...                              # or a git-ignored .env file containing GROQ_API_KEY=...
 streamlit run f1_part4/app.py                        # chat + prediction views

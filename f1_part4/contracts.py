@@ -109,6 +109,8 @@ class PredictionResult:
 
 API_ERROR_TEXT = "API connection error"
 NO_DATA_TEXT = "The knowledge graph has no data for that question."
+NO_TEMPLATE_TEXT = ("I can't look that up with those details. Try adding or changing the driver, team, "
+                    "Grand Prix or season.")
 OUT_OF_SCOPE_TEXT = ("I don't have the knowledge to answer that. I can answer Formula 1 questions that "
                      "the knowledge graph covers (drivers, constructors, races, circuits, qualifying, "
                      "pit stops and seasons) and run the podium predictor.")
