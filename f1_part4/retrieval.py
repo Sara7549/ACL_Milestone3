@@ -318,7 +318,7 @@ _t("pit_race", """
 MATCH (p:PitStop)-[:FOR_RACE]->(r:Race)-[:AT_CIRCUIT]->(c:Circuit), (p)-[:BY_DRIVER]->(d:Driver)
 WHERE @RACE@ AND @YEARS@ AND ($driver_id IS NULL OR d.driverId = $driver_id)
 RETURN r.name AS race, r.year AS year, d.forename + ' ' + d.surname AS driver, count(p) AS stops,
-       min(p.milliseconds) AS fastest_ms, avg(p.milliseconds) AS avg_ms
+       min(p.milliseconds) AS fastest_ms, percentileCont(p.milliseconds, 0.5) AS median_ms
 ORDER BY year, fastest_ms LIMIT 60
 """, _PIT_NOTE, graph="""
 MATCH p1 = (p:PitStop)-[:FOR_RACE]->(r:Race), p2 = (p)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:AT_CIRCUIT]->(c:Circuit)
@@ -330,7 +330,7 @@ MATCH (p:PitStop)-[:FOR_RACE]->(r:Race), (p)-[:BY_DRIVER]->(d:Driver),
       (res:Result)-[:FOR_RACE]->(r), (res)-[:BY_DRIVER]->(d), (res)-[:FOR_CONSTRUCTOR]->(k:Constructor)
 WHERE @YEARS@ AND ($constructor_id IS NULL OR k.constructorId = $constructor_id)
 RETURN k.constructor_name AS constructor, count(DISTINCT p) AS stops, count(DISTINCT r) AS races,
-       min(p.milliseconds) AS fastest_ms, avg(p.milliseconds) AS avg_ms
+       min(p.milliseconds) AS fastest_ms, percentileCont(p.milliseconds, 0.5) AS median_ms
 ORDER BY fastest_ms LIMIT 15
 """, _PIT_NOTE + " A stop is credited to the constructor the driver drove for in that race.")
 
@@ -338,7 +338,7 @@ _t("pit_driver", """
 MATCH (p:PitStop)-[:FOR_RACE]->(r:Race), (p)-[:BY_DRIVER]->(d:Driver {driverId: $driver_id})
 WHERE @YEARS@
 RETURN d.forename + ' ' + d.surname AS driver, count(p) AS stops, count(DISTINCT r) AS races,
-       min(p.milliseconds) AS fastest_ms, avg(p.milliseconds) AS avg_ms
+       min(p.milliseconds) AS fastest_ms, apercentileCont(p.milliseconds, 0.5) AS median_ms
 """, _PIT_NOTE, nonzero="stops")
 
 # ---- 8. season_history ----------------------------------------------------------------------------------------------
