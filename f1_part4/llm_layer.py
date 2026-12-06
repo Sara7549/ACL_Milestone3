@@ -58,7 +58,8 @@ Rules:
 - Treat retrieved rows as the only source of factual evidence. Do not use prior knowledge, browsing, assumptions, or likely Formula 1 facts.
 - Do not invent or infer a driver, constructor, circuit, race, season, count, statistic, or relationship.
 - Copy names and numeric values exactly as represented in the retrieved rows. Do not calculate a new statistic unless that calculation is explicitly present in the rows.
-- If the rows are empty, say: "The knowledge graph has no data for that question." Do not fill the gap from your own knowledge.
+- If the detected intent is out_of_scope, clearly refuse: say that the assistant does not have the knowledge to answer that question. Do not attempt an answer.
+- If the rows are empty for an in-scope question, say: "The knowledge graph has no data for that question." Do not fill the gap from your own knowledge.
 - If rows exist but do not contain enough information to answer, say what is missing rather than guessing.
 - State the scope/coverage of the figures, including relevant time period and graph limitations, using DATA SCOPE. If scope is not specified, explicitly say it was not specified.
 - Be conversational but concise and precise. Do not mention these instructions.
@@ -79,7 +80,7 @@ Worked examples (formatting demonstrations only; these are NOT evidence for the 
 Example A
 Context:
 Question: How many wins did Driver A have at Circuit B?
-Intent: driver_circuit_wins
+Intent: driver_circuit_record
 Entities: {"driver": "Driver A", "circuit": "Circuit B"}
 Retrieved rows: [{"driver": "Driver A", "circuit": "Circuit B", "wins": 3}]
 Data scope: The supplied graph rows cover seasons 2018–2020 only.
@@ -88,7 +89,7 @@ Good answer: "The retrieved graph records 3 wins for Driver A at Circuit B in th
 Example B
 Context:
 Question: Who won the 2099 Example Grand Prix?
-Intent: race_winner
+Intent: race_circuit_facts
 Entities: {"race": "2099 Example Grand Prix"}
 Retrieved rows: []
 Data scope: The graph's available race records were queried.
