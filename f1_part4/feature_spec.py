@@ -79,8 +79,7 @@ FIELDS: List[Field] = [
     F("drv_circuit_starts_prior", "Driver: starts at this circuit", "int", 0, 25, 4, "Driver history", "Times the driver has started a race at this circuit before (max 21 in the data).", "races", 1),
     F("drv_circuit_podiums_prior", "Driver: podiums at this circuit", "int", 0, 25, 0, "Driver history", "Podiums at this circuit before this race (cannot exceed starts here).", "podiums", 1),
     # ---- team form ----
-    F("tmlin_n_prior", "Team: earlier race entries on record", "int", 0, 1200, 124, "Team form (last 5 races)", "How many race entries the team has had before this one, counting both cars (median 124 in the data).", "entries", 1),
-    # F("tmlin_n_prior", "Races in team's form window", "int", 0, 5, 5, "Team form (last 5 races)", "How many of the last 5 races the team has data for.", "races", 1),
+    F("tmlin_n_prior", "Team: earlier races on record", "int", 0, 1200, 124, "Team form (last 5 races)", "How many races the team has entered before this one, counted once per race (median 124 in the data).", "races", 1),    # F("tmlin_n_prior", "Races in team's form window", "int", 0, 5, 5, "Team form (last 5 races)", "How many of the last 5 races the team has data for.", "races", 1),
     F("tmlin_podium_l5", "Team: podium share", "float", 0, 1, 0.2, "Team form (last 5 races)", "Share of the team's last 5 race entries that ended on the podium.", "0-1", 0.05),
     F("tmlin_pos_frac_l5", "Team: average finish (fraction of field)", "float", 0, 1, 0.4, "Team form (last 5 races)", "Average finishing position / field size. 0 = best, 1 = worst.", "0-1", 0.05),
     F("tmlin_points_share_l5", "Team: points share", "float", 0, 1, 0.2, "Team form (last 5 races)", "Team points divided by points available in those races.", "0-1", 0.05),

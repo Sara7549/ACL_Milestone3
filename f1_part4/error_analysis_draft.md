@@ -46,28 +46,27 @@
 
 ## Pipeline / session stage (qa_pipeline.csv)
 
-25 turns, 5 unexpected.
-- [follow-up: new driver] 'What about Verstappen?': got clarification (expected answer): 'Your message matches more than one driver:  1. Jos Verstappen 2. Max Verstappen  Which one do you me'
-- [head to head + new driver] 'Hamilton vs Bottas?': got clarification (expected answer): 'Your message matches more than one second driver:  1. Lewis Hamilton 2. Duncan Hamilton  Which one d'
-- [head to head + new driver] 'What about Rosberg?': got clarification (expected answer): 'I could not tell which one you mean. Your message matches more than one second driver:  1. Lewis Ham'
+26 turns, 2 unexpected.
 - [missing entity, then reply] 'Bottas': got clarification (expected answer): 'Compare Valtteri Bottas with which other driver?'
 - [out of scope 1] 'Who won the 2022 World Cup?': got clarification (expected refusal): 'Which Grand Prix (and year) or circuit do you mean?'
-LLM API errors during these turns: 0
+LLM API errors during these turns: 3
 
 ## Turn log (logs/turns.jsonl)
 
-71 logged events. By kind: {'answer': 30, 'prediction': 2, 'error': 2, 'clarification': 22, 'refusal': 11, 'prediction_redirect': 4}
-LLM answers that fell back to the direct reading (API connection error): 21
-Prediction explanations without text (API error): 1
-Answers containing numbers that are not in the retrieved rows (possible misread/hallucination; dates and percentages also show up here): 1
+52 logged events. By kind: {'answer': 26, 'clarification': 16, 'refusal': 6, 'no_data': 2, 'prediction_redirect': 2}
+LLM answers that fell back to the direct reading (API connection error): 3
+Prediction explanations without text (API error): 0
+Answers containing numbers that are not in the retrieved rows (possible misread/hallucination; dates and percentages also show up here): 3
+- 'What about Norris?' [qwen/qwen3.8-27b]: [1.0]
+- 'What about Norris?' [qwen/qwen3.8-27b]: [1.0]
 - '2012?' [qwen/qwen3.8-27b]: [1.0]
 
 ## Explanation cases (explanation_cases.json)
 
-- predicted_podium: P=0.9058 -> podium, graph facts 3, flags {'causal_words': ['caused']}
-- predicted_non_podium: P=0.0001 -> not podium, graph facts 3, flags {'causal_words': []}
-- borderline: P=0.3108 -> not podium, graph facts 3, flags {'causal_words': []}
-- no_graph_history: P=0.0745 -> not podium, graph facts 0, flags {'causal_words': [], 'history_words_to_check': []}
-- random_1: P=0.0074 -> not podium, graph facts 3, flags {'causal_words': []}
-- random_2: P=0.0533 -> not podium, graph facts 2, flags {'causal_words': []}
-- random_3: P=0.6197 -> podium, graph facts 3, flags {'causal_words': []}
+- predicted_podium: P=0.8294 -> podium, graph facts 3, flags {'causal_words': ['caused']}
+- predicted_non_podium: P=0.0001 -> not podium, graph facts 2, flags {'causal_words': ['caused']}
+- borderline: P=0.3489 -> podium, graph facts 3, flags {'causal_words': ['resulted in']}
+- no_graph_history: P=0.0003 -> not podium, graph facts 0, flags {'causal_words': ['because', 'caused'], 'history_words_to_check': ['past ', 'earlier', 'history', 'record']}
+- random_1: P=0.2164 -> not podium, graph facts 2, flags {'causal_words': ['caused']}
+- random_2: P=0.157 -> not podium, graph facts 2, flags {'causal_words': []}
+- random_3: P=0.0867 -> not podium, graph facts 3, flags {'causal_words': ['caused']}

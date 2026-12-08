@@ -8,8 +8,8 @@ GLOBAL_SHAP_FINDINGS = [
     "team_best_grid 0.015, drv_points_share_l5 0.015.",
     "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's "
     "podium probability up; a poor grid slot pushes it down.",
-    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data "
-    "and uses only information known after qualifying.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 1950-2017 data "
+    "(validated on 2018-2020, tested on 2021-2024) and uses only information known after qualifying.",
 ]
 
 # """SHAP / permutation findings of the Milestone 1 notebook (Part 8.2 / 8.4), passed to the explanation
