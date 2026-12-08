@@ -126,9 +126,9 @@ def prediction_view(state: SessionState, be, models) -> None:
                 with cols[i % 3]:
                     _field_widget(f)
 
-    b1, b2, _ = st.columns([1, 1, 4])
+    b1, b2, _ = st.columns([1, 1.5, 4])
     go = b1.button("Predict", type="primary")
-    b2.button("Reset to defaults", on_click=reset_form)
+    b2.button("Reset to defaults", on_click=reset_form, width="stretch")
     llm_model = st.selectbox("Language model for the explanation", models, index=0)
 
     if go:

@@ -26,7 +26,7 @@ from contracts import LLMResult
 from session_state import slot_text
 
 GROQ_API_BASE = "https://api.groq.com/openai/v1"
-DEFAULT_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]
+DEFAULT_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]
 MODELS: List[str] = [m.strip() for m in os.environ.get("F1_LLM_MODELS", "").split(",") if m.strip()] or DEFAULT_MODELS
 IMPROVED = os.environ.get("F1_PROMPT_IMPROVED", "1") != "0"
 FEW_SHOT = os.environ.get("F1_FEW_SHOT", "0") == "1"
@@ -183,6 +183,17 @@ def answer(model_id: str, question: str, intent: str, entities: Dict[str, Any], 
     messages = build_messages(ctx, few_shot=FEW_SHOT, improved=IMPROVED)
     return _wrap(model_id, messages, call_groq(model_id, messages))
 
+FEATURE_GLOSSARY = {
+    "grid_clean": "starting grid position (1 = pole)",
+    "quali_filled": "qualifying position",
+    "grid_frac": "starting grid slot divided by the number of cars in the race (small = near the front)",
+    "grid_minus_quali": "grid slot minus qualifying position (positive = starting behind the qualifying position)",
+    "grid_penalised": "1 if the grid slot is behind the qualifying position, otherwise 0",
+    "field_size": "number of cars in the race",
+    "tmlin_n_prior": "number of earlier race entries the team has had before this one, counting both cars",
+    "drv_career_starts_prior": "Grands Prix the driver started before this one",
+    "drv_n_prior": "Grands Prix the driver started before this one",
+}
 
 def build_prediction_explanation_messages(prediction_context: Dict[str, Any], few_shot: bool = False) -> List[Dict[str, str]]:
     system = (
@@ -196,6 +207,10 @@ def build_prediction_explanation_messages(prediction_context: Dict[str, Any], fe
         "Do not use causal language.\n"
         "Graph facts are usable only as supporting context and are already filtered to "
         "races strictly before the scored race. Do not claim they caused the prediction.\n"
+        "If pre_race_graph_facts is empty, say that no pre-race history was available "
+        "from the knowledge graph and do not mention any past results, records or earlier races.\n"
+        "Use feature_glossary to say what a feature means. For a feature that is not in feature_glossary, "
+        "use its name as supplied and do not guess what it measures.\n"
         "If any evidence is missing, say so."
     )
     if few_shot:
@@ -216,6 +231,7 @@ def explain_prediction(model_id: str, payload: Dict[str, Any]) -> LLMResult:
         "driver": slot_text("driver", ctx["driver"]) if ctx.get("driver") else "not specified",
         "scored_race": race,
         "feature_values": payload["features"],
+        "feature_glossary": {f: FEATURE_GLOSSARY[f] for f in payload["features"] if f in FEATURE_GLOSSARY},
         "prediction_probability": round(float(payload["probability"]), 4),
         "predicted_class": payload["label"],
         "top_positive_contributions": [{"feature": f, "contribution": v} for f, v in payload["top_positive"]],
@@ -224,4 +240,4 @@ def explain_prediction(model_id: str, payload: Dict[str, Any]) -> LLMResult:
         "pre_race_graph_facts": payload.get("graph_facts", []),
     }
     messages = build_prediction_explanation_messages(pc, few_shot=FEW_SHOT)
-    return _wrap(model_id, messages, call_groq(model_id, messages, max_tokens=650))
+    return _wrap(model_id, messages, call_groq(model_id, messages, max_tokens=1000))

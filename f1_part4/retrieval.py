@@ -338,7 +338,7 @@ _t("pit_driver", """
 MATCH (p:PitStop)-[:FOR_RACE]->(r:Race), (p)-[:BY_DRIVER]->(d:Driver {driverId: $driver_id})
 WHERE @YEARS@
 RETURN d.forename + ' ' + d.surname AS driver, count(p) AS stops, count(DISTINCT r) AS races,
-       min(p.milliseconds) AS fastest_ms, apercentileCont(p.milliseconds, 0.5) AS median_ms
+       min(p.milliseconds) AS fastest_ms, percentileCont(p.milliseconds, 0.5) AS median_ms
 """, _PIT_NOTE, nonzero="stops")
 
 # ---- 8. season_history ----------------------------------------------------------------------------------------------

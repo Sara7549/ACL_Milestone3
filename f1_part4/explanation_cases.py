@@ -7,6 +7,8 @@ Output: explanation_cases.json (+ a printed summary). READ every explanation: it
 """
 import json
 
+import time
+
 import pandas as pd
 
 import llm_layer as L
@@ -22,7 +24,7 @@ pr = P.load_predictor()
 ft = pd.read_csv(pr.dir + "/feature_table.csv.gz")
 assert {"raceId", "driverId", "year"} <= set(ft.columns), "feature_table.csv.gz needs raceId, driverId, year"
 
-pool = ft[(ft.year >= 2015) & ft.grid_clean.notna()].sample(60, random_state=1).copy()
+pool = ft[(ft.year >= 2018) & ft.grid_clean.notna()].sample(60, random_state=1).copy()
 pool["p"] = [pr.predict(r.to_dict()).probability for _, r in pool.iterrows()]
 ordered = pool.sort_values("p")
 picks = {
@@ -31,7 +33,7 @@ picks = {
     "borderline": pool.iloc[(pool.p - pr.threshold).abs().argsort().iloc[0]],
 }
 # no graph history: a debut in the first rounds of a season (nothing before it for the driver, few team entries)
-cand = ft[(ft.year >= 2015) & (ft.drv_career_starts_prior == 0)].sort_values(["round", "year"])
+cand = ft[(ft.year >= 2018) & (ft.drv_career_starts_prior == 0)].sort_values(["round", "year"])
 for _, r in cand.head(80).iterrows():
     if not R.prerace_facts({"driver_id": int(r.driverId), "race_id": int(r.raceId)}):
         picks["no_graph_history"] = r
@@ -60,7 +62,18 @@ for name, row in picks.items():
                "top_positive": pos, "top_negative": neg, "global_findings": GLOBAL_SHAP_FINDINGS,
                "graph_facts": [f["text"] for f in facts]}
     for m in MODELS_TO_RUN:
+        # llm = L.explain_prediction(m, payload)
+        # time.sleep(25)
+        # if llm.error:
+        #     print("DEBUG LLM error detail:", llm)
         llm = L.explain_prediction(m, payload)
+        for wait in (30, 60):
+            if not llm.error:
+                break
+            print(f"LLM error ({llm.error}), retrying in {wait}s")
+            time.sleep(wait)
+            llm = L.explain_prediction(m, payload)
+        time.sleep(25)
         text = llm.text if not llm.error else "(LLM error)"
         low = text.lower()
         print("=" * 100)

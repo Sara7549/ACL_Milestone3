@@ -1,0 +1,787 @@
+[
+ {
+  "case": "predicted_podium",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Max Verstappen",
+  "race": "2021 São Paulo Grand Prix",
+  "probability": 0.8294,
+  "label": "podium",
+  "graph_facts": 3,
+  "actual": {
+   "grid": 2,
+   "finish_position": 2,
+   "points": 18.0,
+   "status": "Finished",
+   "constructor": "Red Bull",
+   "race": "São Paulo Grand Prix",
+   "year": 2021,
+   "date": "2021-11-14",
+   "podium": true
+  },
+  "flags": {
+   "causal_words": [
+    "caused"
+   ]
+  },
+  "explanation": "Here is an explanation of the model's prediction for Max Verstappen at the São Paulo Grand Prix 2021, based strictly on the supplied data.\n\n**Prediction Outcome**\nThe model predicted that Max Verstappen would finish on the podium with a probability of **0.8294**.\n\n**Key Factors Pushing the Score Up**\nThe model relied most heavily on Verstappen’s starting position to increase the podium probability. The top features that pushed the score up were:\n\n1.  **grid_clean** (Starting grid position): Contribution of **0.0822**.\n    *   *Meaning:* This represents the starting grid position, where 1 is pole position. Verstappen started from **2nd place**.\n2.  **quali_filled** (Qualifying position): Contribution of **0.0783**.\n    *   *Meaning:* This represents the qualifying position. Verstappen qualified in **2nd place**.\n3.  **grid_frac** (Starting grid slot divided by number of cars): Contribution of **0.0769**.\n    *   *Meaning:* This measures how close the start is to the front of the field relative to the total number of cars. A value of **0.1** indicates a very front-row start.\n\n**Key Factors Pushing the Score Down**\nThe following features slightly reduced the model's score, though the contributions were very small:\n\n1.  **round** (Race number in the season): Contribution of **-0.0005**.\n    *   *Meaning:* This feature is not defined in the provided glossary, but the value supplied is **19.0**, indicating this was the 19th race of the season.\n2.  **is_home_race** (Home race indicator): Contribution of **-0.0001**.\n    *   *Meaning:* This feature is not defined in the provided glossary, but the value supplied is **0.0**, indicating this was not a home race for the driver.\n3.  **grid_minus_quali** (Grid slot minus qualifying position): Contribution of **-0.0001**.\n    *   *Meaning:* This measures if the driver started behind their qualifying position. The value is **0.0**, meaning Verstappen started exactly where he qualified.\n\n**Supporting Context from Pre-Race History**\nThe following facts from the knowledge graph provide context for the prediction but are not claimed to have caused it:\n*   **Circuit History:** Before this race, Max Verstappen had 5 starts at the Autódromo José Carlos Pace, with 1 win, 3 podiums, a best finish of 1st, and an average finish of 4.0.\n*   **Recent Form:** In the last 5 races prior to this one, Verstappen finished P1 in Mexico City, P1 in the United States, P2 in Turkey, P2 in Russia, and P18 in Italy.\n*   **Team Reliability:** Red Bull had 32 classified finishes in 36 race entries earlier in 2021 (89%).\n\n**Model Reliance Note**\nAccording to the global importance data, the model relies primarily on starting grid and qualifying positions, followed by recent team and driver form. These features describe what the model uses to make its prediction; they are not stated as the causes of the podium finish.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "gp": "São Paulo Grand Prix",
+    "year": 2021
+   },
+   "features": {
+    "grid_clean": 2.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.1,
+    "team_best_grid": 2.0,
+    "team_mean_grid": 3.0,
+    "quali_filled": 2.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.8,
+    "drv_pos_frac_l5": 0.24,
+    "drv_points_share_l5": 0.1691127936323044,
+    "drv_dnf_l5": 0.2,
+    "drv_n_prior": 137.0,
+    "drv_career_starts_prior": 137.0,
+    "drv_circuit_starts_prior": 5.0,
+    "drv_circuit_podiums_prior": 3.0,
+    "tmlin_podium_l5": 0.7,
+    "tmlin_pos_frac_l5": 0.2349999999999999,
+    "tmlin_points_share_l5": 0.1405843525529024,
+    "tmlin_dnf_l5": 0.1,
+    "tmlin_n_prior": 456.0,
+    "ds_points_before": 312.5,
+    "ds_pos_before": 1.0,
+    "ds_wins_before": 9.0,
+    "ds_points_frac": 1.0,
+    "cs_points_before": 477.5,
+    "cs_pos_before": 2.0,
+    "cs_wins_before": 10.0,
+    "cs_points_frac": 0.9979101358411704,
+    "field_size": 20.0,
+    "round": 19.0,
+    "is_home_race": 0.0,
+    "driver_age": 24.123203285420946
+   },
+   "probability": 0.8294460866579205,
+   "label": "podium",
+   "top_positive": [
+    [
+     "grid_clean",
+     0.0822
+    ],
+    [
+     "quali_filled",
+     0.0783
+    ],
+    [
+     "grid_frac",
+     0.0769
+    ]
+   ],
+   "top_negative": [
+    [
+     "round",
+     -0.0005
+    ],
+    [
+     "is_home_race",
+     -0.0001
+    ],
+    [
+     "grid_minus_quali",
+     -0.0001
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Before this race, Max Verstappen had 5 start(s) at Autódromo José Carlos Pace: 1 win(s), 3 podium(s), best finish 1, average finish 4.0.",
+    "Last 5 race(s) before this one, newest first: 2021 Mexico City Grand Prix: P1 (grid 3), 2021 United States Grand Prix: P1 (grid 1), 2021 Turkish Grand Prix: P2 (grid 2), 2021 Russian Grand Prix: P2 (grid 20), 2021 Italian Grand Prix: P18 (grid 1).",
+    "Red Bull had 32 classified finishes in 36 race entries earlier in 2021 (89%)."
+   ]
+  }
+ },
+ {
+  "case": "predicted_non_podium",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Nicholas Latifi",
+  "race": "2020 Emilia Romagna Grand Prix",
+  "probability": 0.0001,
+  "label": "not podium",
+  "graph_facts": 2,
+  "actual": {
+   "grid": 19,
+   "finish_position": 11,
+   "points": 0.0,
+   "status": "Finished",
+   "constructor": "Williams",
+   "race": "Emilia Romagna Grand Prix",
+   "year": 2020,
+   "date": "2020-11-01",
+   "podium": false
+  },
+  "flags": {
+   "causal_words": [
+    "caused"
+   ]
+  },
+  "explanation": "Based on the supplied prediction context, here is an explanation of the model's output for Nicholas Latifi at the Emilia Romagna Grand Prix 2020.\n\n**Prediction Outcome**\nThe model predicted a **\"not podium\"** outcome with a very low probability of **0.0001**. This indicates the model was highly confident that Latifi would not finish in the top three positions.\n\n**Key Factors Pushing the Score Down (Negative Contributions)**\nThe model relied heavily on starting position features to lower the podium probability. These features indicate that starting near the back of the grid is associated with a lower likelihood of a podium finish in the model's training data.\n\n*   **grid_clean (-0.0218):** This feature represents the starting grid position, where 1 is pole position. Latifi started from **19.0**, which is near the very back of the field. This was the single largest factor pushing the model's score down.\n*   **quali_filled (-0.0215):** This feature represents the qualifying position. Latifi qualified in **19.0**. Like the grid position, this late qualifying result contributed significantly to lowering the predicted probability.\n*   **grid_frac (-0.0207):** This feature is the starting grid slot divided by the number of cars in the race (smaller values mean closer to the front). With a value of **0.95**, this confirms Latifi was starting in the last few positions out of 20 cars, further reducing the model's score.\n\n**Key Factors Pushing the Score Up (Positive Contributions)**\nSeveral features slightly increased the model's score, though not enough to overcome the negative impact of the starting position.\n\n*   **tmlin_n_prior (0.0059):** This feature represents the number of earlier race entries the team (Williams) had before this race. The value was **746.0**. The model relied on this high number of prior team entries to slightly increase the score.\n*   **cs_points_before (0.0014):** This feature is not defined in the provided glossary. Its value was **0.0**. Despite the zero value, the model assigned a small positive contribution to this feature.\n*   **driver_age (0.0014):** This feature represents the driver's age, which was **25.34**. The model assigned a small positive contribution to this age value.\n\n**Supporting Context from Pre-Race History**\nThe following facts from the knowledge graph provide context about the driver and team's recent performance leading up to this race. These facts are not claimed to have caused the prediction but are provided as background information:\n\n*   **Recent Driver Results:** In the five races prior to this one, Nicholas Latifi finished in positions 18, 14, 16, 15, and 11. He started from grid positions 20, 18, 20, 19, and 20 in those respective races.\n*   **Team Reliability:** Williams had 20 classified finishes in 24 race entries earlier in 2020, representing an 83% reliability rate.\n\n**General Model Behavior**\nThe global SHAP importance notes indicate that for this model, starting grid and qualifying position are the most important features overall. A poor grid slot generally pushes the podium probability down, while a front-row grid slot and strong recent form push it up. This aligns with the specific contributions seen for Latifi, where his late grid and qualifying positions were the dominant factors in the \"not podium\" prediction.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 849,
+     "name": "Nicholas Latifi"
+    },
+    "gp": "Emilia Romagna Grand Prix",
+    "year": 2020
+   },
+   "features": {
+    "grid_clean": 19.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.95,
+    "team_best_grid": 13.0,
+    "team_mean_grid": 16.0,
+    "quali_filled": 19.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.0,
+    "drv_pos_frac_l5": 0.74,
+    "drv_points_share_l5": 0.0,
+    "drv_dnf_l5": 0.2,
+    "drv_n_prior": 12.0,
+    "drv_career_starts_prior": 12.0,
+    "drv_circuit_starts_prior": 0.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.0,
+    "tmlin_pos_frac_l5": 0.7550000000000001,
+    "tmlin_points_share_l5": 0.0,
+    "tmlin_dnf_l5": 0.2,
+    "tmlin_n_prior": 746.0,
+    "ds_points_before": 0.0,
+    "ds_pos_before": 20.0,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.0,
+    "cs_points_before": 0.0,
+    "cs_pos_before": 10.0,
+    "cs_wins_before": 0.0,
+    "cs_points_frac": 0.0,
+    "field_size": 20.0,
+    "round": 13.0,
+    "is_home_race": 0.0,
+    "driver_age": 25.34428473648186
+   },
+   "probability": 0.00010057514587120373,
+   "label": "not podium",
+   "top_positive": [
+    [
+     "tmlin_n_prior",
+     0.0059
+    ],
+    [
+     "cs_points_before",
+     0.0014
+    ],
+    [
+     "driver_age",
+     0.0014
+    ]
+   ],
+   "top_negative": [
+    [
+     "grid_clean",
+     -0.0218
+    ],
+    [
+     "quali_filled",
+     -0.0215
+    ],
+    [
+     "grid_frac",
+     -0.0207
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Last 5 race(s) before this one, newest first: 2020 Portuguese Grand Prix: P18 (grid 20), 2020 Eifel Grand Prix: P14 (grid 18), 2020 Russian Grand Prix: P16 (grid 20), 2020 Tuscan Grand Prix: P15 (grid 19), 2020 Italian Grand Prix: P11 (grid 20).",
+    "Williams had 20 classified finishes in 24 race entries earlier in 2020 (83%)."
+   ]
+  }
+ },
+ {
+  "case": "borderline",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Sergio Pérez",
+  "race": "2022 Spanish Grand Prix",
+  "probability": 0.3489,
+  "label": "podium",
+  "graph_facts": 3,
+  "actual": {
+   "grid": 5,
+   "finish_position": 2,
+   "points": 19.0,
+   "status": "Finished",
+   "constructor": "Red Bull",
+   "race": "Spanish Grand Prix",
+   "year": 2022,
+   "date": "2022-05-22",
+   "podium": true
+  },
+  "flags": {
+   "causal_words": [
+    "caused"
+   ]
+  },
+  "explanation": "Here is an explanation of the model’s prediction for Sergio Pérez at the Spanish Grand Prix 2022, based strictly on the supplied data.\n\n**Overall Prediction**\nThe model assigned a **34.89%** probability that Sergio Pérez would finish on the podium. The predicted class was \"podium.\"\n\n**What Pushed the Score Up**\nThe following features contributed positively to the model's score, meaning the model relied on these inputs to increase the likelihood of a podium finish:\n\n*   **team_mean_grid (Contribution: +0.0362):** This feature is not defined in the provided glossary, so I am using the name as supplied. It was the single largest positive factor in this prediction.\n*   **quali_filled (Contribution: +0.0323):** According to the glossary, this is the \"qualifying position.\" Pérez qualified 5th. The model used this relatively high qualifying position to push the score up.\n*   **team_best_grid (Contribution: +0.0277):** This feature is not defined in the provided glossary, so I am using the name as supplied. It was the third-largest positive factor.\n\n**What Pushed the Score Down**\nThe following features contributed negatively to the model's score, meaning the model relied on these inputs to decrease the likelihood of a podium finish:\n\n*   **grid_frac (Contribution: -0.0304):** According to the glossary, this is the \"starting grid slot divided by the number of cars in the race (small = near the front).\" Pérez started 5th out of 20 cars, resulting in a value of 0.25. The model used this value to lower the score.\n*   **drv_circuit_podiums_prior (Contribution: -0.0057):** This feature is not defined in the provided glossary, so I am using the name as supplied. The supplied value for this feature is 0.0.\n*   **ds_wins_before (Contribution: -0.0041):** This feature is not defined in the provided glossary, so I am using the name as supplied. The supplied value for this feature is 0.0.\n\n**Supporting Context from Pre-Race History**\nThe following facts from the knowledge graph describe the situation before the race. These are provided as context only and are not claimed to have caused the model's prediction:\n\n*   **Circuit History:** Before this race, Sergio Pérez had 11 starts at Circuit de Barcelona-Catalunya. He had 0 wins, 0 podiums, a best finish of 4th, and an average finish of 9.5.\n*   **Recent Form:** In the last 5 races before this one, Pérez finished:\n    *   4th at the 2022 Miami Grand Prix (starting 4th)\n    *   2nd at the 2022 Emilia Romagna Grand Prix (starting 3rd)\n    *   2nd at the 2022 Australian Grand Prix (starting 3rd)\n    *   4th at the 2022 Saudi Arabian Grand Prix (starting 1st)\n    *   18th at the 2022 Bahrain Grand Prix (starting 4th)\n*   **Team Reliability:** Red Bull had 7 classified finishes in 10 race entries earlier in 2022 (a 70% rate).\n\n**Model Reliance Notes**\nThe global importance notes indicate that for this model, starting grid and qualifying position are the most important features overall, followed by recent team and driver form. The model was trained on 2018-2020 data and uses only information known after qualifying. These notes describe what the model relies on, not what causes a podium.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 815,
+     "name": "Sergio Pérez"
+    },
+    "gp": "Spanish Grand Prix",
+    "year": 2022
+   },
+   "features": {
+    "grid_clean": 5.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.25,
+    "team_best_grid": 2.0,
+    "team_mean_grid": 3.5,
+    "quali_filled": 5.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.4,
+    "drv_pos_frac_l5": 0.3,
+    "drv_points_share_l5": 0.1176470588235294,
+    "drv_dnf_l5": 0.2,
+    "drv_n_prior": 220.0,
+    "drv_career_starts_prior": 220.0,
+    "drv_circuit_starts_prior": 11.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.5,
+    "tmlin_pos_frac_l5": 0.35,
+    "tmlin_points_share_l5": 0.1343137254901961,
+    "tmlin_dnf_l5": 0.3,
+    "tmlin_n_prior": 465.0,
+    "ds_points_before": 66.0,
+    "ds_pos_before": 3.0,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.6346153846153846,
+    "cs_points_before": 151.0,
+    "cs_pos_before": 2.0,
+    "cs_wins_before": 3.0,
+    "cs_points_frac": 0.961783439490446,
+    "field_size": 20.0,
+    "round": 6.0,
+    "is_home_race": 0.0,
+    "driver_age": 32.31759069130732
+   },
+   "probability": 0.3488675178422435,
+   "label": "podium",
+   "top_positive": [
+    [
+     "team_mean_grid",
+     0.0362
+    ],
+    [
+     "quali_filled",
+     0.0323
+    ],
+    [
+     "team_best_grid",
+     0.0277
+    ]
+   ],
+   "top_negative": [
+    [
+     "grid_frac",
+     -0.0304
+    ],
+    [
+     "drv_circuit_podiums_prior",
+     -0.0057
+    ],
+    [
+     "ds_wins_before",
+     -0.0041
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Before this race, Sergio Pérez had 11 start(s) at Circuit de Barcelona-Catalunya: 0 win(s), 0 podium(s), best finish 4, average finish 9.5.",
+    "Last 5 race(s) before this one, newest first: 2022 Miami Grand Prix: P4 (grid 4), 2022 Emilia Romagna Grand Prix: P2 (grid 3), 2022 Australian Grand Prix: P2 (grid 3), 2022 Saudi Arabian Grand Prix: P4 (grid 1), 2022 Bahrain Grand Prix: P18 (grid 4).",
+    "Red Bull had 7 classified finishes in 10 race entries earlier in 2022 (70%)."
+   ]
+  }
+ },
+ {
+  "case": "no_graph_history",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Charles Leclerc",
+  "race": "2018 Australian Grand Prix",
+  "probability": 0.0003,
+  "label": "not podium",
+  "graph_facts": 0,
+  "actual": {
+   "grid": 18,
+   "finish_position": 13,
+   "points": 0.0,
+   "status": "Finished",
+   "constructor": "Sauber",
+   "race": "Australian Grand Prix",
+   "year": 2018,
+   "date": "2018-03-25",
+   "podium": false
+  },
+  "flags": {
+   "causal_words": [],
+   "history_words_to_check": [
+    "past ",
+    "earlier",
+    "history",
+    "before this",
+    "record"
+   ]
+  },
+  "explanation": "Here is an explanation of the model's prediction for Charles Leclerc at the 2018 Australian Grand Prix, based strictly on the supplied data.\n\n**Prediction Outcome**\nThe model predicted that Charles Leclerc would **not** finish on the podium, with a very low probability of **0.0003**.\n\n**Key Factors Pushing the Score Down**\nThe model’s low score was primarily driven by features related to his starting position. These features had negative contributions, meaning they reduced the likelihood of a podium finish in the model's calculation:\n\n*   **Starting Grid Position (`grid_clean`):** Leclerc started from **18th** place. This feature had a contribution of **-0.0247**. According to the glossary, this is the starting grid position where 1 is pole.\n*   **Qualifying Position (`quali_filled`):** Leclerc qualified in **18th** place. This feature had a contribution of **-0.0241**.\n*   **Grid Fraction (`grid_frac`):** This value was **0.9**. The glossary defines this as the starting grid slot divided by the number of cars in the race, where a smaller number indicates a position near the front. A high value like 0.9 indicates a position near the back of the field. This feature had a contribution of **-0.0226**.\n\n**Key Factors Pushing the Score Up**\nThe following features had positive contributions, meaning they slightly increased the model's score, though not enough to overcome the negative impact of the starting position:\n\n*   **Driver Age (`driver_age`):** Leclerc was approximately **20.44** years old. This feature had a contribution of **0.005**.\n*   **Race Round (`round`):** This was **Round 1** of the season. This feature had a contribution of **0.0025**.\n*   **Team Prior Entries (`tmlin_n_prior`):** The team had **428** earlier race entries before this one. This feature had a contribution of **0.0019**.\n\n**Context and Limitations**\n*   **No Historical Data:** The `pre_race_graph_facts` list is empty. Therefore, no pre-race history from the knowledge graph was available, and no past results or records were used in this explanation.\n*   **Missing Driver Form:** Several features related to the driver's recent form (such as `drv_podium_l5` and `drv_points_share_l5`) are listed as `NaN` (Not a Number) in the supplied data. This indicates that this specific evidence was missing for this prediction.\n*   **Model Reliance:** The global importance notes state that starting grid and qualifying position are the most important features for this model. It is important to note that these contributions describe what the model relies on for its calculation; they are not causal factors that determine whether a driver actually achieves a podium.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 844,
+     "name": "Charles Leclerc"
+    },
+    "gp": "Australian Grand Prix",
+    "year": 2018
+   },
+   "features": {
+    "grid_clean": 18.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.9,
+    "team_best_grid": 17.0,
+    "team_mean_grid": 17.5,
+    "quali_filled": 18.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": NaN,
+    "drv_pos_frac_l5": NaN,
+    "drv_points_share_l5": NaN,
+    "drv_dnf_l5": NaN,
+    "drv_n_prior": 0.0,
+    "drv_career_starts_prior": 0.0,
+    "drv_circuit_starts_prior": 0.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.0,
+    "tmlin_pos_frac_l5": 0.78,
+    "tmlin_points_share_l5": 0.0,
+    "tmlin_dnf_l5": 0.3,
+    "tmlin_n_prior": 428.0,
+    "ds_points_before": 0.0,
+    "ds_pos_before": NaN,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.0,
+    "cs_points_before": 0.0,
+    "cs_pos_before": NaN,
+    "cs_wins_before": 0.0,
+    "cs_points_frac": 0.0,
+    "field_size": 20.0,
+    "round": 1.0,
+    "is_home_race": 0.0,
+    "driver_age": 20.438056125941134
+   },
+   "probability": 0.00032450077343255636,
+   "label": "not podium",
+   "top_positive": [
+    [
+     "driver_age",
+     0.005
+    ],
+    [
+     "round",
+     0.0025
+    ],
+    [
+     "tmlin_n_prior",
+     0.0019
+    ]
+   ],
+   "top_negative": [
+    [
+     "grid_clean",
+     -0.0247
+    ],
+    [
+     "quali_filled",
+     -0.0241
+    ],
+    [
+     "grid_frac",
+     -0.0226
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": []
+  }
+ },
+ {
+  "case": "random_1",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Alexander Albon",
+  "race": "2020 Portuguese Grand Prix",
+  "probability": 0.2164,
+  "label": "not podium",
+  "graph_facts": 2,
+  "actual": {
+   "grid": 6,
+   "finish_position": 12,
+   "points": 0.0,
+   "status": "+1 Lap",
+   "constructor": "Red Bull",
+   "race": "Portuguese Grand Prix",
+   "year": 2020,
+   "date": "2020-10-25",
+   "podium": false
+  },
+  "flags": {
+   "causal_words": []
+  },
+  "explanation": "Here is an explanation of the model's prediction for Alexander Albon at the Portuguese Grand Prix 2020, based strictly on the supplied data.\n\n**Prediction Outcome**\nThe model predicted that Alexander Albon would **not** finish on the podium, with a probability of **0.2164** (21.64%).\n\n**Factors Pushing the Score Up**\nThe following features contributed positively to the podium probability, meaning the model relied on these aspects to increase the score:\n*   **team_mean_grid**: Contribution of **0.0296**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **tmlin_podium_l5**: Contribution of **0.0204**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **team_best_grid**: Contribution of **0.0202**. This feature is not defined in the provided glossary, so it is used as supplied.\n\n**Factors Pushing the Score Down**\nThe following features contributed negatively to the podium probability, meaning the model relied on these aspects to decrease the score:\n*   **ds_pos_before**: Contribution of **-0.0094**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **round**: Contribution of **-0.0074**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **ds_points_frac**: Contribution of **-0.0071**. This feature is not defined in the provided glossary, so it is used as supplied.\n\n**Supporting Context from Pre-Race History**\nThe following facts from the knowledge graph were available as supporting context for races strictly before the scored race. These facts did not cause the prediction but provide background:\n*   In the last five races before this one, Albon finished P17 at the 2020 Eifel Grand Prix (starting from grid 5), P10 at the 2020 Russian Grand Prix (starting from grid 15), P3 at the 2020 Tuscan Grand Prix (starting from grid 4), P15 at the 2020 Italian Grand Prix (starting from grid 9), and P6 at the 2020 Belgian Grand Prix (starting from grid 5).\n*   Red Bull had 17 classified finishes in 22 race entries earlier in 2020 (77%).\n\n**General Model Behavior**\nAccording to the global importance notes, the model generally relies most heavily on starting grid and qualifying position, followed by recent team and driver form. A front-row grid slot and strong recent form typically push the podium probability up, while a poor grid slot pushes it down. These statements describe what the model relies on, not what causes a podium.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 848,
+     "name": "Alexander Albon"
+    },
+    "gp": "Portuguese Grand Prix",
+    "year": 2020
+   },
+   "features": {
+    "grid_clean": 6.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.3,
+    "team_best_grid": 3.0,
+    "team_mean_grid": 4.5,
+    "quali_filled": 6.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.2,
+    "drv_pos_frac_l5": 0.51,
+    "drv_points_share_l5": 0.0470588235294117,
+    "drv_dnf_l5": 0.2,
+    "drv_n_prior": 32.0,
+    "drv_career_starts_prior": 32.0,
+    "drv_circuit_starts_prior": 0.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.4,
+    "tmlin_pos_frac_l5": 0.47,
+    "tmlin_points_share_l5": 0.0745098039215686,
+    "tmlin_dnf_l5": 0.3,
+    "tmlin_n_prior": 432.0,
+    "ds_points_before": 64.0,
+    "ds_pos_before": 7.0,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.2782608695652174,
+    "cs_points_before": 211.0,
+    "cs_pos_before": 2.0,
+    "cs_wins_before": 1.0,
+    "cs_points_frac": 0.5396419437340153,
+    "field_size": 20.0,
+    "round": 12.0,
+    "is_home_race": 0.0,
+    "driver_age": 24.591375770020534
+   },
+   "probability": 0.216364441827307,
+   "label": "not podium",
+   "top_positive": [
+    [
+     "team_mean_grid",
+     0.0296
+    ],
+    [
+     "tmlin_podium_l5",
+     0.0204
+    ],
+    [
+     "team_best_grid",
+     0.0202
+    ]
+   ],
+   "top_negative": [
+    [
+     "ds_pos_before",
+     -0.0094
+    ],
+    [
+     "round",
+     -0.0074
+    ],
+    [
+     "ds_points_frac",
+     -0.0071
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Last 5 race(s) before this one, newest first: 2020 Eifel Grand Prix: P17 (grid 5), 2020 Russian Grand Prix: P10 (grid 15), 2020 Tuscan Grand Prix: P3 (grid 4), 2020 Italian Grand Prix: P15 (grid 9), 2020 Belgian Grand Prix: P6 (grid 5).",
+    "Red Bull had 17 classified finishes in 22 race entries earlier in 2020 (77%)."
+   ]
+  }
+ },
+ {
+  "case": "random_2",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "Alexander Albon",
+  "race": "2019 Singapore Grand Prix",
+  "probability": 0.157,
+  "label": "not podium",
+  "graph_facts": 2,
+  "actual": {
+   "grid": 6,
+   "finish_position": 6,
+   "points": 8.0,
+   "status": "Finished",
+   "constructor": "Red Bull",
+   "race": "Singapore Grand Prix",
+   "year": 2019,
+   "date": "2019-09-22",
+   "podium": false
+  },
+  "flags": {
+   "causal_words": [
+    "caused"
+   ]
+  },
+  "explanation": "Here is an explanation of the model's prediction for Alexander Albon at the 2019 Singapore Grand Prix, based strictly on the supplied data.\n\n**Prediction Outcome**\nThe model predicted that Alexander Albon would **not** finish on the podium, with a probability of **0.157** (15.7%).\n\n**Features That Pushed the Score Up**\nThe following supplied features contributed positively to the podium probability, meaning the model relied on these values to increase the score:\n*   **team_mean_grid**: Contribution of **0.0215**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **driver_age**: Contribution of **0.0122**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **tmlin_points_share_l5**: Contribution of **0.0121**. This feature is not defined in the provided glossary, so it is used as supplied.\n\n**Features That Pushed the Score Down**\nThe following supplied features contributed negatively to the podium probability, meaning the model relied on these values to decrease the score:\n*   **drv_podium_l5**: Contribution of **-0.0118**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **ds_pos_before**: Contribution of **-0.0102**. This feature is not defined in the provided glossary, so it is used as supplied.\n*   **ds_points_frac**: Contribution of **-0.0083**. This feature is not defined in the provided glossary, so it is used as supplied.\n\n**Context from Pre-Race History**\nThe supplied pre-race graph facts provide supporting context from races strictly before the Singapore Grand Prix:\n*   In the last five races, Albon finished P6 at the Italian GP, P5 at the Belgian GP, P10 at the Hungarian GP, P6 at the German GP, and P12 at the British GP.\n*   Red Bull had 25 classified finishes in 28 race entries earlier in 2019 (89%).\n\nThese historical results are context only and are not claimed to have caused the prediction.\n\n**Model Reliance Context**\nAccording to the global SHAP importance supplied, the model generally relies most heavily on starting grid and qualifying positions, followed by recent team and driver form. Specifically, `quali_filled` and `grid_clean` are listed as the most important features by mean |SHAP|. The model was trained on 2018-2020 data and uses only information known after qualifying.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 848,
+     "name": "Alexander Albon"
+    },
+    "gp": "Singapore Grand Prix",
+    "year": 2019
+   },
+   "features": {
+    "grid_clean": 6.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.3,
+    "team_best_grid": 4.0,
+    "team_mean_grid": 5.0,
+    "quali_filled": 6.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.0,
+    "drv_pos_frac_l5": 0.3899999999999999,
+    "drv_points_share_l5": 0.0529411764705882,
+    "drv_dnf_l5": 0.0,
+    "drv_n_prior": 14.0,
+    "drv_career_starts_prior": 14.0,
+    "drv_circuit_starts_prior": 0.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.2,
+    "tmlin_pos_frac_l5": 0.355,
+    "tmlin_points_share_l5": 0.0950980392156863,
+    "tmlin_dnf_l5": 0.2,
+    "tmlin_n_prior": 414.0,
+    "ds_points_before": 34.0,
+    "ds_pos_before": 9.0,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.1197183098591549,
+    "cs_points_before": 266.0,
+    "cs_pos_before": 3.0,
+    "cs_wins_before": 2.0,
+    "cs_points_frac": 0.5267326732673268,
+    "field_size": 20.0,
+    "round": 15.0,
+    "is_home_race": 0.0,
+    "driver_age": 23.498973305954827
+   },
+   "probability": 0.15701760459689246,
+   "label": "not podium",
+   "top_positive": [
+    [
+     "team_mean_grid",
+     0.0215
+    ],
+    [
+     "driver_age",
+     0.0122
+    ],
+    [
+     "tmlin_points_share_l5",
+     0.0121
+    ]
+   ],
+   "top_negative": [
+    [
+     "drv_podium_l5",
+     -0.0118
+    ],
+    [
+     "ds_pos_before",
+     -0.0102
+    ],
+    [
+     "ds_points_frac",
+     -0.0083
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Last 5 race(s) before this one, newest first: 2019 Italian Grand Prix: P6 (grid 8), 2019 Belgian Grand Prix: P5 (grid 17), 2019 Hungarian Grand Prix: P10 (grid 12), 2019 German Grand Prix: P6 (grid 16), 2019 British Grand Prix: P12 (grid 9).",
+    "Red Bull had 25 classified finishes in 28 race entries earlier in 2019 (89%)."
+   ]
+  }
+ },
+ {
+  "case": "random_3",
+  "model": "qwen/qwen3.8-27b",
+  "driver": "George Russell",
+  "race": "2023 Monaco Grand Prix",
+  "probability": 0.0867,
+  "label": "not podium",
+  "graph_facts": 3,
+  "actual": {
+   "grid": 8,
+   "finish_position": 5,
+   "points": 10.0,
+   "status": "Finished",
+   "constructor": "Mercedes",
+   "race": "Monaco Grand Prix",
+   "year": 2023,
+   "date": "2023-05-28",
+   "podium": false
+  },
+  "flags": {
+   "causal_words": []
+  },
+  "explanation": "Based on the supplied prediction context, here is an explanation of the model's output for George Russell at the 2023 Monaco Grand Prix.\n\n**Prediction Outcome**\nThe model predicted that George Russell would **not** finish on the podium, with a probability of **0.0867** (approximately 8.7%).\n\n**Factors That Pushed the Score Up**\nThe following features contributed positively to the podium probability, meaning the model relied on these aspects to increase the score:\n*   **tmlin_points_share_l5**: This feature is not defined in the provided glossary. Its contribution was **+0.013**.\n*   **driver_age**: The driver's age was 25.28 years. This feature contributed **+0.0066** to the score.\n*   **drv_n_prior**: This represents the number of Grands Prix the driver started before this one (87 starts). This feature contributed **+0.0058** to the score.\n\n**Factors That Pushed the Score Down**\nThe following features contributed negatively to the podium probability, meaning the model relied on these aspects to decrease the score:\n*   **grid_frac**: This is the starting grid slot divided by the number of cars in the race (0.4). A smaller value indicates a position near the front, but in this specific model output, this feature contributed **-0.0156** to the score.\n*   **grid_clean**: This is the starting grid position (8th place). This feature contributed **-0.0129** to the score.\n*   **quali_filled**: This is the qualifying position (8th place). This feature contributed **-0.0099** to the score.\n\n**Supporting Context from Pre-Race History**\nThe following facts from the knowledge graph provide context about the driver's history prior to this race. These facts did not directly cause the prediction but are part of the available historical data:\n*   George Russell had 3 previous starts at Circuit de Monaco, with 0 wins, 0 podiums, a best finish of 5th, and an average finish of 11.3.\n*   His last five race results before this one were: 4th in Miami, 8th in Azerbaijan, 18th in Australia, 4th in Saudi Arabia, and 7th in Bahrain.\n*   Mercedes had 9 classified finishes in 10 race entries earlier in 2023 (90%).\n\n**Model Reliance Note**\nAccording to the global importance data, the model generally relies most heavily on starting grid and qualifying positions, followed by recent team and driver form. The negative contributions from `grid_clean`, `grid_frac`, and `quali_filled` in this specific prediction align with the model's general reliance on grid position, where a lower (worse) grid slot typically reduces the predicted probability of a podium.",
+  "payload": {
+   "context": {
+    "driver": {
+     "id": 847,
+     "name": "George Russell"
+    },
+    "gp": "Monaco Grand Prix",
+    "year": 2023
+   },
+   "features": {
+    "grid_clean": 8.0,
+    "grid_zero_flag": 0.0,
+    "grid_frac": 0.4,
+    "team_best_grid": 5.0,
+    "team_mean_grid": 6.5,
+    "quali_filled": 8.0,
+    "quali_missing": 0.0,
+    "grid_minus_quali": 0.0,
+    "grid_penalised": 0.0,
+    "drv_podium_l5": 0.0,
+    "drv_pos_frac_l5": 0.41,
+    "drv_points_share_l5": 0.0687439332168511,
+    "drv_dnf_l5": 0.2,
+    "drv_n_prior": 87.0,
+    "drv_career_starts_prior": 87.0,
+    "drv_circuit_starts_prior": 3.0,
+    "drv_circuit_podiums_prior": 0.0,
+    "tmlin_podium_l5": 0.1,
+    "tmlin_pos_frac_l5": 0.325,
+    "tmlin_points_share_l5": 0.0874102116093962,
+    "tmlin_dnf_l5": 0.1,
+    "tmlin_n_prior": 534.0,
+    "ds_points_before": 40.0,
+    "ds_pos_before": 6.0,
+    "ds_wins_before": 0.0,
+    "ds_points_frac": 0.3361344537815126,
+    "cs_points_before": 96.0,
+    "cs_pos_before": 3.0,
+    "cs_wins_before": 0.0,
+    "cs_points_frac": 0.4285714285714285,
+    "field_size": 20.0,
+    "round": 6.0,
+    "is_home_race": 0.0,
+    "driver_age": 25.27857631759069
+   },
+   "probability": 0.08669171826963722,
+   "label": "not podium",
+   "top_positive": [
+    [
+     "tmlin_points_share_l5",
+     0.013
+    ],
+    [
+     "driver_age",
+     0.0066
+    ],
+    [
+     "drv_n_prior",
+     0.0058
+    ]
+   ],
+   "top_negative": [
+    [
+     "grid_frac",
+     -0.0156
+    ],
+    [
+     "grid_clean",
+     -0.0129
+    ],
+    [
+     "quali_filled",
+     -0.0099
+    ]
+   ],
+   "global_findings": [
+    "For the random forest the starting grid and qualifying position are by far the most important features, followed by recent team and driver form.",
+    "Top features by mean |SHAP| (probability scale): quali_filled 0.029, grid_clean 0.029, grid_frac 0.028, team_best_grid 0.015, drv_points_share_l5 0.015.",
+    "A front-row grid slot, a team with good recent grid positions and strong recent driver form push the model's podium probability up; a poor grid slot pushes it down.",
+    "These describe what the model relies on, not what causes a podium. The model was trained on 2018-2020 data and uses only information known after qualifying."
+   ],
+   "graph_facts": [
+    "Before this race, George Russell had 3 start(s) at Circuit de Monaco: 0 win(s), 0 podium(s), best finish 5, average finish 11.3.",
+    "Last 5 race(s) before this one, newest first: 2023 Miami Grand Prix: P4 (grid 6), 2023 Azerbaijan Grand Prix: P8 (grid 11), 2023 Australian Grand Prix: P18 (grid 2), 2023 Saudi Arabian Grand Prix: P4 (grid 3), 2023 Bahrain Grand Prix: P7 (grid 6).",
+    "Mercedes had 9 classified finishes in 10 race entries earlier in 2023 (90%)."
+   ]
+  }
+ }
+]

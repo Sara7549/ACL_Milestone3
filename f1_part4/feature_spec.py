@@ -17,7 +17,7 @@ Valid ranges (justified from the Milestone 2 CSVs, results.csv / races.csv / dri
   * driver_age: 17-60 (CSV: youngest 17.5, oldest 58.8 on race day).
   * career starts <= 450 (CSV max 404); circuit starts <= 25 (CSV max 21); wins before a race <= 24.
   * driver season points <= 700 (CSV max 530 in a season); constructor points <= 1200.
-  * 5-race window features: shares in [0, 1], n_prior in 0-5 (N_FORM = 5 in M1).
+  * 5-race window features: shares in [0, 1]; drv_n_prior is derived from career starts; tmlin_n_prior = earlier team entries (up to about 1100)".
 Cross-field rules (consistency) are in `validate`.
 A missing value or an out-of-range value is refused with a message and NO probability is returned.
 """
@@ -70,7 +70,7 @@ FIELDS: List[Field] = [
     F("team_best_grid", "Team's best grid slot", "int", 1, 27, 3, "Grid & qualifying", "Best starting slot of the two cars of this team in this race (<= own slot).", "", 1),
     F("team_mean_grid", "Team's average grid slot", "float", 1, 27, 6, "Grid & qualifying", "Average starting slot of the team's cars in this race.", "", 0.5),
     # ---- driver form (last 5 races before this one) ----
-    F("drv_n_prior", "Races in driver's form window", "int", 0, 5, 5, "Driver form (last 5 races)", "How many of the last 5 races the driver has data for (fewer early in a career).", "races", 1),
+    # F("drv_n_prior", "Races in driver's form window", "int", 0, 5, 5, "Driver form (last 5 races)", "How many of the last 5 races the driver has data for (fewer early in a career).", "races", 1),
     F("drv_podium_l5", "Driver: podium share", "float", 0, 1, 0.2, "Driver form (last 5 races)", "Share of the last 5 races finished on the podium (0.4 = 2 of 5).", "0-1", 0.05),
     F("drv_pos_frac_l5", "Driver: average finish (fraction of field)", "float", 0, 1, 0.4, "Driver form (last 5 races)", "Average finishing position divided by field size. 0 = always first, 1 = always last.", "0-1", 0.05),
     F("drv_points_share_l5", "Driver: points share", "float", 0, 1, 0.2, "Driver form (last 5 races)", "Points scored divided by the points available in those races.", "0-1", 0.05),
@@ -79,7 +79,8 @@ FIELDS: List[Field] = [
     F("drv_circuit_starts_prior", "Driver: starts at this circuit", "int", 0, 25, 4, "Driver history", "Times the driver has started a race at this circuit before (max 21 in the data).", "races", 1),
     F("drv_circuit_podiums_prior", "Driver: podiums at this circuit", "int", 0, 25, 0, "Driver history", "Podiums at this circuit before this race (cannot exceed starts here).", "podiums", 1),
     # ---- team form ----
-    F("tmlin_n_prior", "Races in team's form window", "int", 0, 5, 5, "Team form (last 5 races)", "How many of the last 5 races the team has data for.", "races", 1),
+    F("tmlin_n_prior", "Team: earlier race entries on record", "int", 0, 1200, 124, "Team form (last 5 races)", "How many race entries the team has had before this one, counting both cars (median 124 in the data).", "entries", 1),
+    # F("tmlin_n_prior", "Races in team's form window", "int", 0, 5, 5, "Team form (last 5 races)", "How many of the last 5 races the team has data for.", "races", 1),
     F("tmlin_podium_l5", "Team: podium share", "float", 0, 1, 0.2, "Team form (last 5 races)", "Share of the team's last 5 race entries that ended on the podium.", "0-1", 0.05),
     F("tmlin_pos_frac_l5", "Team: average finish (fraction of field)", "float", 0, 1, 0.4, "Team form (last 5 races)", "Average finishing position / field size. 0 = best, 1 = worst.", "0-1", 0.05),
     F("tmlin_points_share_l5", "Team: points share", "float", 0, 1, 0.2, "Team form (last 5 races)", "Team points divided by points available in those races.", "0-1", 0.05),
@@ -153,8 +154,8 @@ def validate(values: Dict[str, Any]) -> Tuple[Dict[str, float], List[str]]:
         errors.append("Podiums at this circuit cannot exceed starts at this circuit.")
     if c["drv_circuit_starts_prior"] > c["drv_career_starts_prior"]:
         errors.append("Starts at this circuit cannot exceed career starts.")
-    if c["drv_n_prior"] > c["drv_career_starts_prior"]:
-        errors.append("Races in the driver's form window cannot exceed career starts.")
+    # if c["drv_n_prior"] > c["drv_career_starts_prior"]:
+    #     errors.append("Races in the driver's form window cannot exceed career starts.")
     for pre, label in (("ds", "Driver"), ("cs", "Constructor")):
         if c[f"{pre}_wins_before"] > c["round"] - 1:
             errors.append(f"{label} wins this season ({c[f'{pre}_wins_before']:g}) cannot exceed the races already run (round - 1 = {c['round'] - 1:g}).")
@@ -176,6 +177,7 @@ def validate(values: Dict[str, Any]) -> Tuple[Dict[str, float], List[str]]:
 def to_model_row(clean: Dict[str, float]) -> Dict[str, float]:
     """Raw validated inputs -> the 34 model features (derived fields as in Milestone 1)."""
     row = dict(clean)
+    row["drv_n_prior"] = row["drv_career_starts_prior"]
     q = row.pop("quali_position")
     row["quali_filled"] = q
     row["quali_missing"] = 0.0
