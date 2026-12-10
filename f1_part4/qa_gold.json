@@ -1,0 +1,1163 @@
+[
+ {
+  "id": 1,
+  "intent": "driver_season_career",
+  "question": "How many points did Hamilton score in 2019?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "year": 2019
+  },
+  "template": "driver_season_career",
+  "scope_note": "Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. 'starts_from_pole' = races started from grid position 1.",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "first_season": 2019,
+    "last_season": 2019,
+    "races": 21,
+    "points": 413.0,
+    "wins": 11,
+    "podiums": 17,
+    "starts_from_pole": 5
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "intent": "driver_season_career",
+  "question": "How many wins did Verstappen have in 2021?",
+  "entities": {
+   "driver": {
+    "id": 830,
+    "name": "Max Verstappen"
+   },
+   "year": 2021
+  },
+  "template": "driver_season_career",
+  "scope_note": "Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. 'starts_from_pole' = races started from grid position 1.",
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "first_season": 2021,
+    "last_season": 2021,
+    "races": 22,
+    "points": 388.5,
+    "wins": 10,
+    "podiums": 18,
+    "starts_from_pole": 10
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "intent": "driver_season_career",
+  "question": "How many podiums did Vettel have from 2010 to 2013?",
+  "entities": {
+   "driver": {
+    "id": 20,
+    "name": "Sebastian Vettel"
+   },
+   "year_from": 2010,
+   "year_to": 2013
+  },
+  "template": "driver_season_career",
+  "scope_note": "Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. 'starts_from_pole' = races started from grid position 1.",
+  "rows": [
+   {
+    "driver": "Sebastian Vettel",
+    "first_season": 2010,
+    "last_season": 2013,
+    "races": 77,
+    "points": 1326.0,
+    "wins": 34,
+    "podiums": 53,
+    "starts_from_pole": 40
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "intent": "driver_season_career",
+  "question": "What is Alonso's career record?",
+  "entities": {
+   "driver": {
+    "id": 4,
+    "name": "Fernando Alonso"
+   }
+  },
+  "template": "driver_season_career",
+  "scope_note": "Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. 'starts_from_pole' = races started from grid position 1.",
+  "rows": [
+   {
+    "driver": "Fernando Alonso",
+    "first_season": 2001,
+    "last_season": 2024,
+    "races": 404,
+    "points": 2329.0,
+    "wins": 32,
+    "podiums": 106,
+    "starts_from_pole": 22
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "intent": "driver_circuit_record",
+  "question": "How many wins did Hamilton have at Monaco before 2020?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year_to": 2019
+  },
+  "template": "driver_circuit_record",
+  "scope_note": "Starts exclude 'Did not qualify', 'Did not prequalify' and 'Withdrew'. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. 'before year X' means seasons up to X-1.",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "circuit": "Circuit de Monaco",
+    "starts": 13,
+    "avg_finish": 4.0,
+    "best_finish": 1,
+    "wins": 3,
+    "podiums": 7
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "intent": "driver_circuit_record",
+  "question": "What is Vettel's record at Monza?",
+  "entities": {
+   "driver": {
+    "id": 20,
+    "name": "Sebastian Vettel"
+   },
+   "circuit": {
+    "id": 14,
+    "name": "Autodromo Nazionale di Monza"
+   }
+  },
+  "template": "driver_circuit_record",
+  "scope_note": "Starts exclude 'Did not qualify', 'Did not prequalify' and 'Withdrew'. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. 'before year X' means seasons up to X-1.",
+  "rows": [
+   {
+    "driver": "Sebastian Vettel",
+    "circuit": "Autodromo Nazionale di Monza",
+    "starts": 16,
+    "avg_finish": 8.625,
+    "best_finish": 1,
+    "wins": 3,
+    "podiums": 6
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "intent": "driver_circuit_record",
+  "question": "How did Verstappen do at Spa-Francorchamps since 2018?",
+  "entities": {
+   "driver": {
+    "id": 830,
+    "name": "Max Verstappen"
+   },
+   "circuit": {
+    "id": 13,
+    "name": "Circuit de Spa-Francorchamps"
+   },
+   "year_from": 2018
+  },
+  "template": "driver_circuit_record",
+  "scope_note": "Starts exclude 'Did not qualify', 'Did not prequalify' and 'Withdrew'. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. 'before year X' means seasons up to X-1.",
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "circuit": "Circuit de Spa-Francorchamps",
+    "starts": 7,
+    "avg_finish": 4.7143,
+    "best_finish": 1,
+    "wins": 3,
+    "podiums": 5
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "intent": "driver_circuit_record",
+  "question": "Alonso's results at Silverstone until 2010?",
+  "entities": {
+   "driver": {
+    "id": 4,
+    "name": "Fernando Alonso"
+   },
+   "circuit": {
+    "id": 9,
+    "name": "Silverstone Circuit"
+   },
+   "year_to": 2010
+  },
+  "template": "driver_circuit_record",
+  "scope_note": "Starts exclude 'Did not qualify', 'Did not prequalify' and 'Withdrew'. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. 'before year X' means seasons up to X-1.",
+  "rows": [
+   {
+    "driver": "Fernando Alonso",
+    "circuit": "Silverstone Circuit",
+    "starts": 9,
+    "avg_finish": 9.2222,
+    "best_finish": 1,
+    "wins": 1,
+    "podiums": 3
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "intent": "constructor_performance",
+  "question": "How did McLaren do from 2014 to 2021?",
+  "entities": {
+   "constructor": {
+    "id": 1,
+    "name": "McLaren"
+   },
+   "year_from": 2014,
+   "year_to": 2021
+  },
+  "template": "constructor_performance",
+  "scope_note": "An entry is classified when its status is 'Finished' or starts with '+' (lapped). 'not_classified' covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",
+  "rows": [
+   {
+    "constructor": "McLaren",
+    "races": 160,
+    "entries": 320,
+    "classified": 248,
+    "not_classified": 72,
+    "reliability": 0.775,
+    "points": 997.0,
+    "wins": 1
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "intent": "constructor_performance",
+  "question": "How reliable was Ferrari in 2004?",
+  "entities": {
+   "constructor": {
+    "id": 6,
+    "name": "Ferrari"
+   },
+   "year": 2004
+  },
+  "template": "constructor_performance",
+  "scope_note": "An entry is classified when its status is 'Finished' or starts with '+' (lapped). 'not_classified' covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",
+  "rows": [
+   {
+    "constructor": "Ferrari",
+    "races": 18,
+    "entries": 36,
+    "classified": 34,
+    "not_classified": 2,
+    "reliability": 0.9444,
+    "points": 262.0,
+    "wins": 15
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "intent": "constructor_performance",
+  "question": "Red Bull's record from 2010 to 2013?",
+  "entities": {
+   "constructor": {
+    "id": 9,
+    "name": "Red Bull"
+   },
+   "year_from": 2010,
+   "year_to": 2013
+  },
+  "template": "constructor_performance",
+  "scope_note": "An entry is classified when its status is 'Finished' or starts with '+' (lapped). 'not_classified' covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",
+  "rows": [
+   {
+    "constructor": "Red Bull",
+    "races": 77,
+    "entries": 154,
+    "classified": 137,
+    "not_classified": 17,
+    "reliability": 0.8896,
+    "points": 2204.0,
+    "wins": 41
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "intent": "constructor_performance",
+  "question": "How many wins did Williams have up to 1990?",
+  "entities": {
+   "constructor": {
+    "id": 3,
+    "name": "Williams"
+   },
+   "year_to": 1990
+  },
+  "template": "constructor_performance",
+  "scope_note": "An entry is classified when its status is 'Finished' or starts with '+' (lapped). 'not_classified' covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",
+  "rows": [
+   {
+    "constructor": "Williams",
+    "races": 218,
+    "entries": 428,
+    "classified": 246,
+    "not_classified": 182,
+    "reliability": 0.5748,
+    "points": 931.5,
+    "wins": 44
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "intent": "head_to_head",
+  "question": "Hamilton vs Bottas?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "driver2": {
+    "id": 822,
+    "name": "Valtteri Bottas"
+   }
+  },
+  "template": "head_to_head",
+  "scope_note": "Only races where both drivers drove for the SAME constructor. 'Ahead' compares the finishing order (positionOrder). Points are Grand Prix points in those shared races.",
+  "rows": [
+   {
+    "driver1": "Lewis Hamilton",
+    "driver2": "Valtteri Bottas",
+    "constructor": "Mercedes",
+    "shared_races": 100,
+    "driver1_ahead": 75,
+    "driver2_ahead": 25,
+    "driver1_points": 1916.5,
+    "driver2_points": 1316.0
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "intent": "head_to_head",
+  "question": "Hamilton vs Rosberg?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "driver2": {
+    "id": 3,
+    "name": "Nico Rosberg"
+   }
+  },
+  "template": "head_to_head",
+  "scope_note": "Only races where both drivers drove for the SAME constructor. 'Ahead' compares the finishing order (positionOrder). Points are Grand Prix points in those shared races.",
+  "rows": [
+   {
+    "driver1": "Lewis Hamilton",
+    "driver2": "Nico Rosberg",
+    "constructor": "Mercedes",
+    "shared_races": 78,
+    "driver1_ahead": 45,
+    "driver2_ahead": 33,
+    "driver1_points": 1334.0,
+    "driver2_points": 1195.0
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "intent": "head_to_head",
+  "question": "Verstappen vs Pérez in 2022?",
+  "entities": {
+   "driver": {
+    "id": 830,
+    "name": "Max Verstappen"
+   },
+   "driver2": {
+    "id": 815,
+    "name": "Sergio Pérez"
+   },
+   "year": 2022
+  },
+  "template": "head_to_head",
+  "scope_note": "Only races where both drivers drove for the SAME constructor. 'Ahead' compares the finishing order (positionOrder). Points are Grand Prix points in those shared races.",
+  "rows": [
+   {
+    "driver1": "Max Verstappen",
+    "driver2": "Sergio Pérez",
+    "constructor": "Red Bull",
+    "shared_races": 22,
+    "driver1_ahead": 17,
+    "driver2_ahead": 5,
+    "driver1_points": 433.0,
+    "driver2_points": 291.0
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "intent": "head_to_head",
+  "question": "Alonso vs Hamilton in 2007?",
+  "entities": {
+   "driver": {
+    "id": 4,
+    "name": "Fernando Alonso"
+   },
+   "driver2": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "year": 2007
+  },
+  "template": "head_to_head",
+  "scope_note": "Only races where both drivers drove for the SAME constructor. 'Ahead' compares the finishing order (positionOrder). Points are Grand Prix points in those shared races.",
+  "rows": [
+   {
+    "driver1": "Fernando Alonso",
+    "driver2": "Lewis Hamilton",
+    "constructor": "McLaren",
+    "shared_races": 17,
+    "driver1_ahead": 10,
+    "driver2_ahead": 7,
+    "driver1_points": 109.0,
+    "driver2_points": 109.0
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "intent": "race_circuit_facts",
+  "question": "Who was on the podium at Monaco in 2019?",
+  "entities": {
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year": 2019
+  },
+  "template": "race_podium",
+  "scope_note": "Positions are the finishing order (positionOrder); position 1 is the winner.",
+  "rows": [
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "date": "2019-05-26",
+    "circuit": "Circuit de Monaco",
+    "location": "Monte-Carlo",
+    "country": "Monaco",
+    "position": 1,
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes"
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "date": "2019-05-26",
+    "circuit": "Circuit de Monaco",
+    "location": "Monte-Carlo",
+    "country": "Monaco",
+    "position": 2,
+    "driver": "Sebastian Vettel",
+    "constructor": "Ferrari"
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "date": "2019-05-26",
+    "circuit": "Circuit de Monaco",
+    "location": "Monte-Carlo",
+    "country": "Monaco",
+    "position": 3,
+    "driver": "Valtteri Bottas",
+    "constructor": "Mercedes"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "intent": "race_circuit_facts",
+  "question": "List the German Grand Prix races.",
+  "entities": {
+   "gp": "German Grand Prix"
+  },
+  "template": "race_list",
+  "scope_note": "Races held at the circuit / under the Grand Prix name (newest first, at most 80), with location and winner.",
+  "rows": [
+   {
+    "race": "German Grand Prix",
+    "year": 2019,
+    "date": "2019-07-28",
+    "circuit": "Hockenheimring",
+    "location": "Hockenheim",
+    "country": "Germany",
+    "winner": "Max Verstappen"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2018,
+    "date": "2018-07-22",
+    "circuit": "Hockenheimring",
+    "location": "Hockenheim",
+    "country": "Germany",
+    "winner": "Lewis Hamilton"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2016,
+    "date": "2016-07-31",
+    "circuit": "Hockenheimring",
+    "location": "Hockenheim",
+    "country": "Germany",
+    "winner": "Lewis Hamilton"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2014,
+    "date": "2014-07-20",
+    "circuit": "Hockenheimring",
+    "location": "Hockenheim",
+    "country": "Germany",
+    "winner": "Nico Rosberg"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2013,
+    "date": "2013-07-07",
+    "circuit": "Nürburgring",
+    "location": "Nürburg",
+    "country": "Germany",
+    "winner": "Sebastian Vettel"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "intent": "race_circuit_facts",
+  "question": "Who won at Silverstone in 2008?",
+  "entities": {
+   "circuit": {
+    "id": 9,
+    "name": "Silverstone Circuit"
+   },
+   "year": 2008
+  },
+  "template": "race_podium",
+  "scope_note": "Positions are the finishing order (positionOrder); position 1 is the winner.",
+  "rows": [
+   {
+    "race": "British Grand Prix",
+    "year": 2008,
+    "date": "2008-07-06",
+    "circuit": "Silverstone Circuit",
+    "location": "Silverstone",
+    "country": "UK",
+    "position": 1,
+    "driver": "Lewis Hamilton",
+    "constructor": "McLaren"
+   },
+   {
+    "race": "British Grand Prix",
+    "year": 2008,
+    "date": "2008-07-06",
+    "circuit": "Silverstone Circuit",
+    "location": "Silverstone",
+    "country": "UK",
+    "position": 2,
+    "driver": "Nick Heidfeld",
+    "constructor": "BMW Sauber"
+   },
+   {
+    "race": "British Grand Prix",
+    "year": 2008,
+    "date": "2008-07-06",
+    "circuit": "Silverstone Circuit",
+    "location": "Silverstone",
+    "country": "UK",
+    "position": 3,
+    "driver": "Rubens Barrichello",
+    "constructor": "Honda"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "intent": "race_circuit_facts",
+  "question": "Italian Grand Prix 2018 podium?",
+  "entities": {
+   "gp": "Italian Grand Prix",
+   "year": 2018
+  },
+  "template": "race_podium",
+  "scope_note": "Positions are the finishing order (positionOrder); position 1 is the winner.",
+  "rows": [
+   {
+    "race": "Italian Grand Prix",
+    "year": 2018,
+    "date": "2018-09-02",
+    "circuit": "Autodromo Nazionale di Monza",
+    "location": "Monza",
+    "country": "Italy",
+    "position": 1,
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes"
+   },
+   {
+    "race": "Italian Grand Prix",
+    "year": 2018,
+    "date": "2018-09-02",
+    "circuit": "Autodromo Nazionale di Monza",
+    "location": "Monza",
+    "country": "Italy",
+    "position": 2,
+    "driver": "Kimi Räikkönen",
+    "constructor": "Ferrari"
+   },
+   {
+    "race": "Italian Grand Prix",
+    "year": 2018,
+    "date": "2018-09-02",
+    "circuit": "Autodromo Nazionale di Monza",
+    "location": "Monza",
+    "country": "Italy",
+    "position": 3,
+    "driver": "Valtteri Bottas",
+    "constructor": "Mercedes"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "intent": "qualifying_grid",
+  "question": "How many poles did Hamilton get?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   }
+  },
+  "template": "driver_quali_summary",
+  "scope_note": "Poles = qualifying position 1; 'starts_from_pole' = grid position 1 (can differ after penalties). Qualifying records exist only for seasons where the dataset has them (about 1994 onward), so older Q3 counts are 0.",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "races": 356,
+    "poles_qualifying": 107,
+    "starts_from_pole": 104,
+    "q3_appearances": 322
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "intent": "qualifying_grid",
+  "question": "Verstappen's poles and Q3 appearances?",
+  "entities": {
+   "driver": {
+    "id": 830,
+    "name": "Max Verstappen"
+   }
+  },
+  "template": "driver_quali_summary",
+  "scope_note": "Poles = qualifying position 1; 'starts_from_pole' = grid position 1 (can differ after penalties). Qualifying records exist only for seasons where the dataset has them (about 1994 onward), so older Q3 counts are 0.",
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "races": 209,
+    "poles_qualifying": 43,
+    "starts_from_pole": 40,
+    "q3_appearances": 185
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "intent": "qualifying_grid",
+  "question": "Grid vs finish at Monaco 2019?",
+  "entities": {
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year": 2019
+  },
+  "template": "race_grid_vs_finish",
+  "scope_note": "grid = starting position (pit-lane starts, grid 0, are excluded); places_gained = grid - finishing order. 2019 Monaco Grand Prix: pole (grid 1) = Lewis Hamilton; most places gained = Sergio Pérez (+4).",
+  "rows": [
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "grid": 1,
+    "quali_position": 1,
+    "finish": 1,
+    "places_gained": 0
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Valtteri Bottas",
+    "constructor": "Mercedes",
+    "grid": 2,
+    "quali_position": 2,
+    "finish": 3,
+    "places_gained": -1
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "grid": 3,
+    "quali_position": 3,
+    "finish": 4,
+    "places_gained": -1
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Sebastian Vettel",
+    "constructor": "Ferrari",
+    "grid": 4,
+    "quali_position": 4,
+    "finish": 2,
+    "places_gained": 2
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Kevin Magnussen",
+    "constructor": "Haas F1 Team",
+    "grid": 5,
+    "quali_position": 6,
+    "finish": 14,
+    "places_gained": -9
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "intent": "qualifying_grid",
+  "question": "Vettel's grid vs finish at Monza 2018?",
+  "entities": {
+   "driver": {
+    "id": 20,
+    "name": "Sebastian Vettel"
+   },
+   "circuit": {
+    "id": 14,
+    "name": "Autodromo Nazionale di Monza"
+   },
+   "year": 2018
+  },
+  "template": "race_grid_vs_finish",
+  "scope_note": "grid = starting position (pit-lane starts, grid 0, are excluded); places_gained = grid - finishing order. 2018 Italian Grand Prix: pole (grid 1) = n/a; most places gained = Sebastian Vettel (-2).",
+  "rows": [
+   {
+    "race": "Italian Grand Prix",
+    "year": 2018,
+    "driver": "Sebastian Vettel",
+    "constructor": "Ferrari",
+    "grid": 2,
+    "quali_position": 2,
+    "finish": 4,
+    "places_gained": -2
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "intent": "pit_stops",
+  "question": "Pit stops at Monaco 2019?",
+  "entities": {
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year": 2019
+  },
+  "template": "pit_race",
+  "scope_note": "Pit-stop data exists only for races where it was recorded (about 2011 onward). Durations in milliseconds. 2019 Monaco Grand Prix: fastest stop = Carlos Sainz 23.795 s; 23 stops by 20 drivers = 1.15 stops per driver on average.",
+  "rows": [
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Carlos Sainz",
+    "stops": 1,
+    "fastest_ms": 23795,
+    "median_ms": 23795
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Pierre Gasly",
+    "stops": 2,
+    "fastest_ms": 23858,
+    "median_ms": 24009.5
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Robert Kubica",
+    "stops": 1,
+    "fastest_ms": 23946,
+    "median_ms": 23946
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Max Verstappen",
+    "stops": 1,
+    "fastest_ms": 24011,
+    "median_ms": 24011
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2019,
+    "driver": "Daniil Kvyat",
+    "stops": 1,
+    "fastest_ms": 24023,
+    "median_ms": 24023
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "intent": "pit_stops",
+  "question": "Which team had the fastest pit stops in 2019?",
+  "entities": {
+   "year": 2019
+  },
+  "template": "pit_team",
+  "scope_note": "Pit-stop data exists only for races where it was recorded (about 2011 onward). Durations in milliseconds. A stop is credited to the constructor the driver drove for in that race.",
+  "rows": [
+   {
+    "constructor": "Williams",
+    "stops": 74,
+    "races": 21,
+    "fastest_ms": 15069,
+    "median_ms": 23565.5
+   },
+   {
+    "constructor": "Haas F1 Team",
+    "stops": 66,
+    "races": 21,
+    "fastest_ms": 16224,
+    "median_ms": 23478.5
+   },
+   {
+    "constructor": "Toro Rosso",
+    "stops": 62,
+    "races": 21,
+    "fastest_ms": 17257,
+    "median_ms": 23750.5
+   },
+   {
+    "constructor": "Racing Point",
+    "stops": 62,
+    "races": 21,
+    "fastest_ms": 18838,
+    "median_ms": 23490.5
+   },
+   {
+    "constructor": "Red Bull",
+    "stops": 65,
+    "races": 21,
+    "fastest_ms": 19062,
+    "median_ms": 23071
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "intent": "pit_stops",
+  "question": "How many pit stops did Hamilton make?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   }
+  },
+  "template": "pit_driver",
+  "scope_note": "Pit-stop data exists only for races where it was recorded (about 2011 onward). Durations in milliseconds.",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "stops": 557,
+    "races": 276,
+    "fastest_ms": 13173,
+    "median_ms": 23026
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "intent": "pit_stops",
+  "question": "Verstappen's pit stops?",
+  "entities": {
+   "driver": {
+    "id": 830,
+    "name": "Max Verstappen"
+   }
+  },
+  "template": "pit_driver",
+  "scope_note": "Pit-stop data exists only for races where it was recorded (about 2011 onward). Durations in milliseconds.",
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "stops": 380,
+    "races": 193,
+    "fastest_ms": 14113,
+    "median_ms": 23548.5
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "intent": "season_history",
+  "question": "Who led the 2019 season?",
+  "entities": {
+   "year": 2019
+  },
+  "template": "season_table",
+  "scope_note": "There is no standings table in the graph: the leader/champion is the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 20 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (413.0 points).",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "points": 413.0,
+    "wins": 11,
+    "races": 21
+   },
+   {
+    "driver": "Valtteri Bottas",
+    "points": 326.0,
+    "wins": 4,
+    "races": 21
+   },
+   {
+    "driver": "Max Verstappen",
+    "points": 278.0,
+    "wins": 3,
+    "races": 21
+   },
+   {
+    "driver": "Charles Leclerc",
+    "points": 264.0,
+    "wins": 2,
+    "races": 21
+   },
+   {
+    "driver": "Sebastian Vettel",
+    "points": 240.0,
+    "wins": 1,
+    "races": 21
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "intent": "season_history",
+  "question": "Who led the 2008 season?",
+  "entities": {
+   "year": 2008
+  },
+  "template": "season_table",
+  "scope_note": "There is no standings table in the graph: the leader/champion is the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 22 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (98.0 points).",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "points": 98.0,
+    "wins": 5,
+    "races": 18
+   },
+   {
+    "driver": "Felipe Massa",
+    "points": 97.0,
+    "wins": 6,
+    "races": 18
+   },
+   {
+    "driver": "Kimi Räikkönen",
+    "points": 75.0,
+    "wins": 2,
+    "races": 18
+   },
+   {
+    "driver": "Robert Kubica",
+    "points": 75.0,
+    "wins": 1,
+    "races": 18
+   },
+   {
+    "driver": "Fernando Alonso",
+    "points": 61.0,
+    "wins": 2,
+    "races": 18
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "intent": "season_history",
+  "question": "Who changed team between 2020 and 2021?",
+  "entities": {
+   "year_from": 2020,
+   "year_to": 2021
+  },
+  "template": "season_team_changes",
+  "scope_note": "Primary constructor = the one with the most race entries for that driver in the season (ties: lower constructorId); constructors are compared by id, so a renamed team counts as a change. Only drivers with entries in both seasons are compared; only the two end seasons are compared. 6 driver(s) changed primary constructor.",
+  "rows": [
+   {
+    "driver": "Carlos Sainz",
+    "from_constructor": "McLaren",
+    "to_constructor": "Ferrari"
+   },
+   {
+    "driver": "Daniel Ricciardo",
+    "from_constructor": "Renault",
+    "to_constructor": "McLaren"
+   },
+   {
+    "driver": "Esteban Ocon",
+    "from_constructor": "Renault",
+    "to_constructor": "Alpine F1 Team"
+   },
+   {
+    "driver": "Lance Stroll",
+    "from_constructor": "Racing Point",
+    "to_constructor": "Aston Martin"
+   },
+   {
+    "driver": "Sebastian Vettel",
+    "from_constructor": "Ferrari",
+    "to_constructor": "Aston Martin"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "intent": "season_history",
+  "question": "Who drove for Ferrari in 2004?",
+  "entities": {
+   "constructor": {
+    "id": 6,
+    "name": "Ferrari"
+   },
+   "year": 2004
+  },
+  "template": "season_team_drivers",
+  "scope_note": "Drivers with at least one race entry for the constructor in the season; Grand Prix points only.",
+  "rows": [
+   {
+    "constructor": "Ferrari",
+    "year": 2004,
+    "driver": "Michael Schumacher",
+    "races": 18,
+    "points": 148.0
+   },
+   {
+    "constructor": "Ferrari",
+    "year": 2004,
+    "driver": "Rubens Barrichello",
+    "races": 18,
+    "points": 114.0
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "intent": "driver_circuit_record",
+  "question": "Hamilton at Monaco in 1900?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year": 1900
+  },
+  "template": "driver_circuit_record",
+  "scope_note": "Starts exclude 'Did not qualify', 'Did not prequalify' and 'Withdrew'. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. 'before year X' means seasons up to X-1.",
+  "rows": []
+ },
+ {
+  "id": 34,
+  "intent": "constructor_performance",
+  "question": "McLaren in 1900?",
+  "entities": {
+   "constructor": {
+    "id": 1,
+    "name": "McLaren"
+   },
+   "year": 1900
+  },
+  "template": "constructor_performance",
+  "scope_note": "An entry is classified when its status is 'Finished' or starts with '+' (lapped). 'not_classified' covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",
+  "rows": []
+ },
+ {
+  "id": 35,
+  "intent": "race_circuit_facts",
+  "question": "Monaco podium in 1900?",
+  "entities": {
+   "circuit": {
+    "id": 6,
+    "name": "Circuit de Monaco"
+   },
+   "year": 1900
+  },
+  "template": "race_podium",
+  "scope_note": "Positions are the finishing order (positionOrder); position 1 is the winner.",
+  "rows": []
+ },
+ {
+  "id": 36,
+  "intent": "driver_season_career",
+  "question": "Hamilton in 1900?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   },
+   "year": 1900
+  },
+  "template": "driver_season_career",
+  "scope_note": "Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. 'starts_from_pole' = races started from grid position 1.",
+  "rows": []
+ },
+ {
+  "id": 37,
+  "intent": "head_to_head",
+  "question": "Hamilton head to head?",
+  "entities": {
+   "driver": {
+    "id": 1,
+    "name": "Lewis Hamilton"
+   }
+  },
+  "template": "head_to_head:no_template",
+  "scope_note": "No retrieval template covers this combination of entities.",
+  "rows": []
+ }
+]

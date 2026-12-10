@@ -1,0 +1,75 @@
+approach,asked_approach,question,expected_intent,got_intent,intent_ok,wrong_or_missing_entities,got_entities,note
+rule,rule,How many points did Hamilton score in 2019?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 1, ""name"": ""Lewis Hamilton""}, ""year"": 2019}",patterns
+rule,rule,How many wins did Verstappen have in 2021?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""year"": 2021}",patterns
+rule,rule,How many podiums did Vettel have from 2010 to 2013?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""year_from"": 2010, ""year_to"": 2013}",patterns
+rule,rule,What is Alonso's career record?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}}",patterns
+rule,rule,How many wins did Hamilton have at Monaco before 2020?,driver_circuit_record,driver_circuit_record,True,driver,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year_to"": 2019}",patterns
+rule,rule,What is Vettel's record at Monza?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""circuit"": {""id"": 14, ""name"": ""Autodromo Nazionale di Monza""}}",patterns
+rule,rule,How did Verstappen do at Spa-Francorchamps since 2018?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""circuit"": {""id"": 13, ""name"": ""Circuit de Spa-Francorchamps""}, ""year_from"": 2018}",patterns
+rule,rule,Alonso's results at Silverstone until 2010?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}, ""circuit"": {""id"": 9, ""name"": ""Silverstone Circuit""}, ""year_to"": 2010}",patterns
+rule,rule,How did McLaren do from 2014 to 2021?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 1, ""name"": ""McLaren""}, ""year_from"": 2014, ""year_to"": 2021}",patterns
+rule,rule,How reliable was Ferrari in 2004?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 6, ""name"": ""Ferrari""}, ""year"": 2004}",patterns
+rule,rule,Red Bull's record from 2010 to 2013?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 9, ""name"": ""Red Bull""}, ""year_from"": 2010, ""year_to"": 2013}",patterns
+rule,rule,How many wins did Williams have up to 1990?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 3, ""name"": ""Williams""}, ""year_to"": 1990}",patterns
+rule,rule,Hamilton vs Bottas?,head_to_head,head_to_head,True,"driver,driver2","{""driver"": {""id"": 822, ""name"": ""Valtteri Bottas""}}",patterns
+rule,rule,Hamilton vs Rosberg?,head_to_head,head_to_head,True,"driver,driver2",{},patterns
+rule,rule,Verstappen vs Pérez in 2022?,head_to_head,head_to_head,True,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""driver2"": {""id"": 815, ""name"": ""Sergio Pérez""}, ""year"": 2022}",patterns
+rule,rule,Alonso vs Hamilton in 2007?,head_to_head,head_to_head,True,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}, ""driver2"": {""id"": 1, ""name"": ""Lewis Hamilton""}, ""year"": 2007}",patterns
+rule,rule,Who was on the podium at Monaco in 2019?,race_circuit_facts,race_circuit_facts,True,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",patterns
+rule,rule,List the German Grand Prix races.,race_circuit_facts,race_circuit_facts,True,,"{""gp"": ""German Grand Prix""}",patterns
+rule,rule,Who won at Silverstone in 2008?,race_circuit_facts,race_circuit_facts,True,,"{""circuit"": {""id"": 9, ""name"": ""Silverstone Circuit""}, ""year"": 2008}",patterns
+rule,rule,Italian Grand Prix 2018 podium?,race_circuit_facts,race_circuit_facts,True,,"{""gp"": ""Italian Grand Prix"", ""year"": 2018}",patterns
+rule,rule,How many poles did Hamilton get?,qualifying_grid,qualifying_grid,True,driver,{},patterns
+rule,rule,Verstappen's poles and Q3 appearances?,qualifying_grid,qualifying_grid,True,driver,{},patterns
+rule,rule,Grid vs finish at Monaco 2019?,qualifying_grid,head_to_head,False,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",patterns
+rule,rule,Vettel's grid vs finish at Monza 2018?,qualifying_grid,driver_circuit_record,False,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""circuit"": {""id"": 14, ""name"": ""Autodromo Nazionale di Monza""}, ""year"": 2018}",patterns
+rule,rule,Pit stops at Monaco 2019?,pit_stops,pit_stops,True,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",patterns
+rule,rule,Which team had the fastest pit stops in 2019?,pit_stops,pit_stops,True,,"{""year"": 2019}",patterns
+rule,rule,How many pit stops did Hamilton make?,pit_stops,pit_stops,True,driver,{},patterns
+rule,rule,Verstappen's pit stops?,pit_stops,pit_stops,True,driver,{},patterns
+rule,rule,Who led the 2019 season?,season_history,season_history,True,,"{""year"": 2019}",patterns
+rule,rule,Who led the 2008 season?,season_history,season_history,True,,"{""year"": 2008}",patterns
+rule,rule,Who changed team between 2020 and 2021?,season_history,season_history,True,,"{""year_from"": 2020, ""year_to"": 2021}",patterns
+rule,rule,Who drove for Ferrari in 2004?,season_history,season_history,True,,"{""constructor"": {""id"": 6, ""name"": ""Ferrari""}, ""year"": 2004}",patterns
+rule,rule,Hamilton at Monaco in 1900?,driver_circuit_record,driver_circuit_record,True,"driver,year","{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}}",patterns
+rule,rule,McLaren in 1900?,constructor_performance,constructor_performance,True,year,"{""constructor"": {""id"": 1, ""name"": ""McLaren""}}",patterns
+rule,rule,Monaco podium in 1900?,race_circuit_facts,race_circuit_facts,True,year,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}}",patterns
+rule,rule,Hamilton in 1900?,driver_season_career,driver_season_career,True,"driver,year",{},patterns
+rule,rule,Hamilton head to head?,head_to_head,head_to_head,True,driver,{},patterns
+embedding,embedding,How many points did Hamilton score in 2019?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 1, ""name"": ""Lewis Hamilton""}, ""year"": 2019}",similarity
+embedding,embedding,How many wins did Verstappen have in 2021?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""year"": 2021}",similarity
+embedding,embedding,How many podiums did Vettel have from 2010 to 2013?,driver_season_career,driver_season_career,True,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""year_from"": 2010, ""year_to"": 2013}",similarity
+embedding,embedding,What is Alonso's career record?,driver_season_career,,False,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}}",too close to second-best intent
+embedding,embedding,How many wins did Hamilton have at Monaco before 2020?,driver_circuit_record,driver_circuit_record,True,driver,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year_to"": 2019}",similarity
+embedding,embedding,What is Vettel's record at Monza?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""circuit"": {""id"": 14, ""name"": ""Autodromo Nazionale di Monza""}}",similarity
+embedding,embedding,How did Verstappen do at Spa-Francorchamps since 2018?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""circuit"": {""id"": 13, ""name"": ""Circuit de Spa-Francorchamps""}, ""year_from"": 2018}",similarity
+embedding,embedding,Alonso's results at Silverstone until 2010?,driver_circuit_record,driver_circuit_record,True,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}, ""circuit"": {""id"": 9, ""name"": ""Silverstone Circuit""}, ""year_to"": 2010}",similarity
+embedding,embedding,How did McLaren do from 2014 to 2021?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 1, ""name"": ""McLaren""}, ""year_from"": 2014, ""year_to"": 2021}",similarity
+embedding,embedding,How reliable was Ferrari in 2004?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 6, ""name"": ""Ferrari""}, ""year"": 2004}",similarity
+embedding,embedding,Red Bull's record from 2010 to 2013?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 9, ""name"": ""Red Bull""}, ""year_from"": 2010, ""year_to"": 2013}",similarity
+embedding,embedding,How many wins did Williams have up to 1990?,constructor_performance,constructor_performance,True,,"{""constructor"": {""id"": 3, ""name"": ""Williams""}, ""year_to"": 1990}",similarity
+embedding,embedding,Hamilton vs Bottas?,head_to_head,head_to_head,True,"driver,driver2","{""driver"": {""id"": 822, ""name"": ""Valtteri Bottas""}}",similarity
+embedding,embedding,Hamilton vs Rosberg?,head_to_head,head_to_head,True,"driver,driver2",{},similarity
+embedding,embedding,Verstappen vs Pérez in 2022?,head_to_head,,False,,"{""driver"": {""id"": 830, ""name"": ""Max Verstappen""}, ""driver2"": {""id"": 815, ""name"": ""Sergio Pérez""}, ""year"": 2022}",too close to second-best intent
+embedding,embedding,Alonso vs Hamilton in 2007?,head_to_head,,False,,"{""driver"": {""id"": 4, ""name"": ""Fernando Alonso""}, ""driver2"": {""id"": 1, ""name"": ""Lewis Hamilton""}, ""year"": 2007}",too close to second-best intent
+embedding,embedding,Who was on the podium at Monaco in 2019?,race_circuit_facts,driver_circuit_record,False,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",similarity
+embedding,embedding,List the German Grand Prix races.,race_circuit_facts,race_circuit_facts,True,,"{""gp"": ""German Grand Prix""}",similarity
+embedding,embedding,Who won at Silverstone in 2008?,race_circuit_facts,driver_circuit_record,False,,"{""circuit"": {""id"": 9, ""name"": ""Silverstone Circuit""}, ""year"": 2008}",similarity
+embedding,embedding,Italian Grand Prix 2018 podium?,race_circuit_facts,race_circuit_facts,True,,"{""gp"": ""Italian Grand Prix"", ""year"": 2018}",similarity
+embedding,embedding,How many poles did Hamilton get?,qualifying_grid,qualifying_grid,True,driver,{},similarity
+embedding,embedding,Verstappen's poles and Q3 appearances?,qualifying_grid,qualifying_grid,True,driver,{},similarity
+embedding,embedding,Grid vs finish at Monaco 2019?,qualifying_grid,qualifying_grid,True,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",similarity
+embedding,embedding,Vettel's grid vs finish at Monza 2018?,qualifying_grid,qualifying_grid,True,,"{""driver"": {""id"": 20, ""name"": ""Sebastian Vettel""}, ""circuit"": {""id"": 14, ""name"": ""Autodromo Nazionale di Monza""}, ""year"": 2018}",similarity
+embedding,embedding,Pit stops at Monaco 2019?,pit_stops,pit_stops,True,,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}, ""year"": 2019}",similarity
+embedding,embedding,Which team had the fastest pit stops in 2019?,pit_stops,pit_stops,True,,"{""year"": 2019}",similarity
+embedding,embedding,How many pit stops did Hamilton make?,pit_stops,pit_stops,True,driver,{},similarity
+embedding,embedding,Verstappen's pit stops?,pit_stops,pit_stops,True,driver,{},similarity
+embedding,embedding,Who led the 2019 season?,season_history,season_history,True,,"{""year"": 2019}",similarity
+embedding,embedding,Who led the 2008 season?,season_history,season_history,True,,"{""year"": 2008}",similarity
+embedding,embedding,Who changed team between 2020 and 2021?,season_history,season_history,True,,"{""year_from"": 2020, ""year_to"": 2021}",similarity
+embedding,embedding,Who drove for Ferrari in 2004?,season_history,,False,,"{""constructor"": {""id"": 6, ""name"": ""Ferrari""}, ""year"": 2004}",too close to second-best intent
+embedding,embedding,Hamilton at Monaco in 1900?,driver_circuit_record,driver_circuit_record,True,"driver,year","{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}}",similarity
+embedding,embedding,McLaren in 1900?,constructor_performance,constructor_performance,True,year,"{""constructor"": {""id"": 1, ""name"": ""McLaren""}}",similarity
+embedding,embedding,Monaco podium in 1900?,race_circuit_facts,driver_circuit_record,False,year,"{""circuit"": {""id"": 6, ""name"": ""Circuit de Monaco""}}",similarity
+embedding,embedding,Hamilton in 1900?,driver_season_career,,False,"driver,year",{},too close to second-best intent
+embedding,embedding,Hamilton head to head?,head_to_head,head_to_head,True,driver,{},similarity
