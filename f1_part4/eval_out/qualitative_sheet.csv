@@ -1,4 +1,4 @@
-﻿sheet_no,intent,question,model,answer,auto_causal_flag,rater1_fluency_1to5,rater2_fluency_1to5,rater1_causal_YN,rater2_causal_YN
+sheet_no,intent,question,model,answer,auto_causal_flag,rater1_fluency_1to5,rater2_fluency_1to5,rater1_causal_YN,rater2_causal_YN
 1,constructor_performance,How did McLaren do from 2014 to 2021?,qwen/qwen3.8-27b,"Based on the retrieved data, McLaren's performance from 2014 to 2021 is summarized as follows:
 
 *   **Races:** 160
@@ -13,7 +13,7 @@
 *   **Reliability Calculation:** Reliability is defined as the ratio of classified entries to total entries (0 to 1).
 *   **Classification Definition:** An entry is considered ""classified"" if its status is 'Finished' or starts with '+' (lapped).
 *   **Not Classified Definition:** This category includes all other statuses, such as mechanical failures, accidents, and disqualifications. The knowledge graph does not distinguish between breakdowns and crashes.
-*   **Points:** The points figure represents Grand Prix points only.",N,,,,
+*   **Points:** The points figure represents Grand Prix points only.",N,4,4,N,N
 1,constructor_performance,How did McLaren do from 2014 to 2021?,openai/gpt-oss-20b,"McLaren’s performance from 2014 to 2021 can be summarised as follows:
 
 - **Races entered**: 160  
@@ -24,7 +24,7 @@
 - **Grand Prix points**: 997.0  
 - **Wins**: 1  
 
-**Data scope**: These figures cover McLaren’s results over the 2014‑2021 seasons. “Classified” includes races finished or lapped, while “not classified” covers all other statuses (mechanical failures, accidents, disqualifications). Reliability is calculated as classified ÷ entries, and the points total reflects only Grand Prix points.",N,,,,
+**Data scope**: These figures cover McLaren’s results over the 2014‑2021 seasons. “Classified” includes races finished or lapped, while “not classified” covers all other statuses (mechanical failures, accidents, disqualifications). Reliability is calculated as classified ÷ entries, and the points total reflects only Grand Prix points.",N,5,5,N,N
 1,constructor_performance,How did McLaren do from 2014 to 2021?,openai/gpt-oss-120b,"**McLaren’s performance (2014 – 2021)**  
 
 - **Races entered:** 160  
@@ -35,7 +35,7 @@
 - **Grand‑Prix points:** 997.0  
 - **Wins:** 1  
 
-**Scope / coverage** – These figures are aggregated for the period you asked about (2014‑2021). The reliability figure is calculated as classified / entries (0 to 1). “Classified” means the car finished the race or was lapped (“+”), while “not_classified” includes all other outcomes; the graph cannot separate mechanical breakdowns from crashes. Points shown are only Grand‑Prix points.",N,,,,
+**Scope / coverage** – These figures are aggregated for the period you asked about (2014‑2021). The reliability figure is calculated as classified / entries (0 to 1). “Classified” means the car finished the race or was lapped (“+”), while “not_classified” includes all other outcomes; the graph cannot separate mechanical breakdowns from crashes. Points shown are only Grand‑Prix points.",N,5,5,N,N
 2,constructor_performance,How reliable was Ferrari in 2004?,qwen/qwen3.8-27b,"Based on the retrieved data for the 2004 season, Ferrari had a reliability rating of **0.9444**.
 
 This figure is calculated as the number of classified entries divided by total entries. Specifically, Ferrari had **36** entries across **18** races, of which **34** were classified (finished or lapped) and **2** were not classified.
@@ -43,12 +43,12 @@ This figure is calculated as the number of classified entries divided by total e
 **Scope and Limitations:**
 *   **Definition:** ""Classified"" includes entries with a status of 'Finished' or starting with '+' (lapped). ""Not classified"" covers all other statuses, such as mechanical failures, accidents, or disqualifications. The data does not distinguish between breakdowns and crashes.
 *   **Metric:** Reliability is defined as `classified / entries` (a value between 0 and 1).
-*   **Context:** These figures are based on Grand Prix points only.",N,,,,
+*   **Context:** These figures are based on Grand Prix points only.",N,5,3,N,N
 2,constructor_performance,How reliable was Ferrari in 2004?,openai/gpt-oss-20b,"Ferrari’s reliability in 2004 was **0.9444** (94.44 %).  
-This figure comes from the graph’s definition of reliability as the ratio of classified races to total entries, where a classified race is one that finished or was lapped, and “not_classified” covers all other outcomes such as mechanical failures, crashes, or disqualifications. The data covers all 36 entries Ferrari made that season.",N,,,,
+This figure comes from the graph’s definition of reliability as the ratio of classified races to total entries, where a classified race is one that finished or was lapped, and “not_classified” covers all other outcomes such as mechanical failures, crashes, or disqualifications. The data covers all 36 entries Ferrari made that season.",N,5,5,N,N
 2,constructor_performance,How reliable was Ferrari in 2004?,openai/gpt-oss-120b,"Ferrari’s reliability in the 2004 season was **0.9444** (i.e., 94.44 %).  
 
-**Scope / coverage** – This figure comes from the knowledge‑graph row for 2004, which records 18 races, 36 entries, and 34 classified finishes for Ferrari. Reliability is defined in the data scope as *classified / entries* (a value between 0 and 1). The graph does not distinguish whether the two “not classified” entries were due to mechanical failures or accidents.",N,,,,
+**Scope / coverage** – This figure comes from the knowledge‑graph row for 2004, which records 18 races, 36 entries, and 34 classified finishes for Ferrari. Reliability is defined in the data scope as *classified / entries* (a value between 0 and 1). The graph does not distinguish whether the two “not classified” entries were due to mechanical failures or accidents.",N,4,5,N,N
 3,constructor_performance,Red Bull's record from 2010 to 2013?,qwen/qwen3.8-27b,"Based on the retrieved data, Red Bull's record from 2010 to 2013 is as follows:
 
 *   **Races:** 77
@@ -63,7 +63,7 @@ This figure comes from the graph’s definition of reliability as the ratio of c
 *   **Time Period:** The data covers the period from 2010 to 2013.
 *   **Classification:** An entry is considered ""classified"" if its status is 'Finished' or starts with '+' (lapped). ""Not classified"" includes all other statuses such as mechanical failures, accidents, and disqualifications; the graph does not distinguish between these specific causes.
 *   **Reliability:** Calculated as classified entries divided by total entries (0 to 1).
-*   **Points:** These figures represent Grand Prix points only.",N,,,,
+*   **Points:** These figures represent Grand Prix points only.",N,4,4,N,N
 3,constructor_performance,Red Bull's record from 2010 to 2013?,openai/gpt-oss-20b,"From the data available for Red Bull between 2010 and 2013:
 
 - **Races entered**: 77  
@@ -74,7 +74,7 @@ This figure comes from the graph’s definition of reliability as the ratio of c
 - **Grand Prix points**: 2204.0  
 - **Wins**: 41  
 
-**Data scope**: An entry is classified when its status is “Finished” or starts with “+” (lapped). “Not classified” covers every other status (mechanical failures, accidents, disqualifications); the graph cannot separate breakdowns from crashes. Reliability is calculated as classified ÷ entries (0 to 1). Grand Prix points only.",N,,,,
+**Data scope**: An entry is classified when its status is “Finished” or starts with “+” (lapped). “Not classified” covers every other status (mechanical failures, accidents, disqualifications); the graph cannot separate breakdowns from crashes. Reliability is calculated as classified ÷ entries (0 to 1). Grand Prix points only.",N,4,5,N,N
 3,constructor_performance,Red Bull's record from 2010 to 2013?,openai/gpt-oss-120b,"Red Bull’s record in the retrieved data shows:
 
 - **Races:** 77  
@@ -89,30 +89,30 @@ This figure comes from the graph’s definition of reliability as the ratio of c
 The graph defines a classified finish as a status of “Finished” or one that starts with “+” (lapped). “Not classified” covers all other statuses (mechanical failures, accidents, disqualifications). Reliability is calculated as classified ÷ entries (a value between 0 and 1). Points reflect only Grand Prix points.
 
 **Missing information:**  
-The retrieved row does **not** specify that these figures correspond to the period 2010 – 2013. Therefore, the answer cannot confirm that the numbers are limited to that time span.",N,,,,
+The retrieved row does **not** specify that these figures correspond to the period 2010 – 2013. Therefore, the answer cannot confirm that the numbers are limited to that time span.",N,3,4,N,N
 4,constructor_performance,How many wins did Williams have up to 1990?,qwen/qwen3.8-27b,"Based on the retrieved data, Williams had **44** wins.
 
 **Scope and Limitations:**
-The provided data scope does not specify a time period or year range for these statistics. Therefore, it is unclear if this figure represents the total wins up to 1990 or the all-time total within the knowledge graph. The data covers Grand Prix points only, where an entry is classified if its status is 'Finished' or starts with '+' (lapped).",N,,,,
+The provided data scope does not specify a time period or year range for these statistics. Therefore, it is unclear if this figure represents the total wins up to 1990 or the all-time total within the knowledge graph. The data covers Grand Prix points only, where an entry is classified if its status is 'Finished' or starts with '+' (lapped).",N,3,4,N,N
 4,constructor_performance,How many wins did Williams have up to 1990?,openai/gpt-oss-20b,"Williams had **44 wins**.  
-**Scope:** The data scope does not specify a particular time period, so this figure is the total wins recorded for Williams in the available dataset.",N,,,,
+**Scope:** The data scope does not specify a particular time period, so this figure is the total wins recorded for Williams in the available dataset.",N,3,5,N,N
 4,constructor_performance,How many wins did Williams have up to 1990?,openai/gpt-oss-120b,"The retrieved data shows that Williams has **44 wins** (see the “wins” field in the row for Williams).  
 
 However, the row does not indicate a time period, and the provided data‑scope does not specify that this win total is limited to any particular year range. Because the source does not state that the 44 wins are “up to 1990,” we cannot confirm that this figure represents Williams’ win count specifically up to that year.  
 
-**What’s missing:** a temporal qualifier (e.g., “wins up to 1990”) in the retrieved data. Without that, the answer cannot be definitively tied to the requested year.",Y,,,,
+**What’s missing:** a temporal qualifier (e.g., “wins up to 1990”) in the retrieved data. Without that, the answer cannot be definitively tied to the requested year.",Y,4,4,Y,N
 5,driver_circuit_record,How many wins did Hamilton have at Monaco before 2020?,qwen/qwen3.8-27b,"Based on the retrieved data, Lewis Hamilton had **3** wins at the Circuit de Monaco before 2020.
 
 **Scope and Coverage:**
 *   **Time Period:** The data covers seasons up to 2019 (as ""before 2020"" is defined as seasons up to X-1).
 *   **Statistics:** The record includes 13 starts, an average finish of 4.0, a best finish of 1, and 7 podiums.
-*   **Limitations:** Starts exclude instances where the driver did not qualify, did not prequalify, or withdrew. Average finish is based on finishing order, meaning retirements are counted at their classified position.",N,,,,
+*   **Limitations:** Starts exclude instances where the driver did not qualify, did not prequalify, or withdrew. Average finish is based on finishing order, meaning retirements are counted at their classified position.",N,3,4,N,N
 5,driver_circuit_record,How many wins did Hamilton have at Monaco before 2020?,openai/gpt-oss-20b,"Lewis Hamilton had **3 wins** at the Circuit de Monaco before 2020.  
 
-**Data scope:** The figure covers all starts up to the 2019 season (i.e., “before 2020” means seasons up to 2019).",N,,,,
+**Data scope:** The figure covers all starts up to the 2019 season (i.e., “before 2020” means seasons up to 2019).",N,5,5,N,N
 5,driver_circuit_record,How many wins did Hamilton have at Monaco before 2020?,openai/gpt-oss-120b,"Lewis Hamilton has recorded **3 wins** at the Circuit de Monaco for the seasons up to 2019 (i.e., before 2020).  
 
-**Scope:** The win count comes from the retrieved row, which aggregates Hamilton’s results at Monaco and, per the data‑scope note, “before year X” means seasons up to X‑1. No other seasons are included.",N,,,,
+**Scope:** The win count comes from the retrieved row, which aggregates Hamilton’s results at Monaco and, per the data‑scope note, “before year X” means seasons up to X‑1. No other seasons are included.",N,3,5,N,N
 6,driver_circuit_record,What is Vettel's record at Monza?,qwen/qwen3.8-27b,"Sebastian Vettel’s record at the Autodromo Nazionale di Monza is as follows:
 
 *   **Starts:** 16
@@ -122,7 +122,7 @@ However, the row does not indicate a time period, and the provided data‑scope 
 *   **Average Finish:** 8.625
 
 **Scope and Limitations:**
-These figures are based on the retrieved data, which excludes starts where the driver ""Did not qualify,"" ""Did not prequalify,"" or ""Withdrew."" The average finish is calculated using the finishing order (positionOrder), meaning retirements are counted at their classified position. The specific time period or season range for these statistics was not specified in the provided data scope.",N,,,,
+These figures are based on the retrieved data, which excludes starts where the driver ""Did not qualify,"" ""Did not prequalify,"" or ""Withdrew."" The average finish is calculated using the finishing order (positionOrder), meaning retirements are counted at their classified position. The specific time period or season range for these statistics was not specified in the provided data scope.",N,3,4,N,N
 6,driver_circuit_record,What is Vettel's record at Monza?,openai/gpt-oss-20b,"Sebastian Vettel’s record at the Autodromo Nazionale di Monza is:
 
 - **Starts:** 16  
@@ -131,7 +131,7 @@ These figures are based on the retrieved data, which excludes starts where the d
 - **Wins:** 3  
 - **Podiums:** 6  
 
-**Data scope:** Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “Before year X” means seasons up to X‑1.",N,,,,
+**Data scope:** Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “Before year X” means seasons up to X‑1.",N,4,3,N,N
 6,driver_circuit_record,What is Vettel's record at Monza?,openai/gpt-oss-120b,"Sebastian Vettel’s record at the Autodromo Nazionale di Monza (based on the data that was retrieved) is:
 
 - **Starts:** 16 (“Starts exclude ‘Did not qualify’, ‘Did not prequalify’ and ‘Withdrew’.”)  
@@ -140,7 +140,7 @@ These figures are based on the retrieved data, which excludes starts where the d
 - **Wins:** 3  
 - **Podiums:** 6  
 
-**Data scope:** The figures cover all recorded races at Monza for Vettel; the retrieval does not specify a particular time period, so the coverage is not limited to any specific years.",N,,,,
+**Data scope:** The figures cover all recorded races at Monza for Vettel; the retrieval does not specify a particular time period, so the coverage is not limited to any specific years.",N,5,4,N,N
 7,driver_circuit_record,How did Verstappen do at Spa-Francorchamps since 2018?,qwen/qwen3.8-27b,"Based on the retrieved data, Max Verstappen has competed at the Circuit de Spa-Francorchamps in 7 starts since 2018. His record at this circuit includes:
 
 *   **Wins:** 3
@@ -148,7 +148,7 @@ These figures are based on the retrieved data, which excludes starts where the d
 *   **Best Finish:** 1st place
 *   **Average Finish:** 4.7143
 
-According to the data scope, these starts exclude instances where the driver did not qualify, did not prequalify, or withdrew. The average finish is calculated using the finishing order, meaning retirements are counted at their classified position.",N,,,,
+According to the data scope, these starts exclude instances where the driver did not qualify, did not prequalify, or withdrew. The average finish is calculated using the finishing order, meaning retirements are counted at their classified position.",N,4,4,N,N
 7,driver_circuit_record,How did Verstappen do at Spa-Francorchamps since 2018?,openai/gpt-oss-20b,"Max Verstappen’s record at Circuit de Spa‑Francorchamps since 2018 is:
 
 - **Starts:** 7  
@@ -157,7 +157,7 @@ According to the data scope, these starts exclude instances where the driver did
 - **Wins:** 3  
 - **Podiums:** 5  
 
-**Data scope:** Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “Before year X” means seasons up to X‑1.",N,,,,
+**Data scope:** Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “Before year X” means seasons up to X‑1.",N,4,3,N,N
 7,driver_circuit_record,How did Verstappen do at Spa-Francorchamps since 2018?,openai/gpt-oss-120b,"Max Verstappen’s record at the Circuit de Spa‑Francorchamps (from 2018 onward) is:
 
 - **Starts:** 7  
@@ -166,7 +166,7 @@ According to the data scope, these starts exclude instances where the driver did
 - **Wins:** 3  
 - **Podiums (top‑3 finishes):** 5  
 
-**Scope / coverage:** These figures come from the knowledge‑graph data that counts only race starts (excluding “Did not qualify”, “Did not pre‑qualify” and “Withdrew”). The average finish is calculated from the finishing order, with retirements counted at their classified position. The data reflect Verstappen’s performances at Spa‑Francorchamps for the seasons beginning in 2018 up to the latest season included in the graph.",N,,,,
+**Scope / coverage:** These figures come from the knowledge‑graph data that counts only race starts (excluding “Did not qualify”, “Did not pre‑qualify” and “Withdrew”). The average finish is calculated from the finishing order, with retirements counted at their classified position. The data reflect Verstappen’s performances at Spa‑Francorchamps for the seasons beginning in 2018 up to the latest season included in the graph.",N,5,5,N,N
 8,driver_circuit_record,Alonso's results at Silverstone until 2010?,qwen/qwen3.8-27b,"Based on the retrieved data, here are Fernando Alonso's results at the Silverstone Circuit up to 2010:
 
 *   **Starts:** 9
@@ -178,13 +178,13 @@ According to the data scope, these starts exclude instances where the driver did
 **Scope and Definitions:**
 *   **Time Period:** The data covers seasons up to 2009 (as ""before year X"" is defined as seasons up to X-1).
 *   **Starts:** This count excludes instances where the driver did not qualify, did not prequalify, or withdrew.
-*   **Average Finish:** This is calculated using the finishing order (positionOrder), meaning retirements are counted at their classified position.",N,,,,
+*   **Average Finish:** This is calculated using the finishing order (positionOrder), meaning retirements are counted at their classified position.",N,4,4,N,N
 8,driver_circuit_record,Alonso's results at Silverstone until 2010?,openai/gpt-oss-20b,"Fernando Alonso had **9 starts** at Silverstone, with an **average finish of 9.2222**. His best result was **1st place**, giving him **1 win** and **3 podiums**.
 
 **Data scope**:  
 - Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”.  
 - Average finish uses the finishing order (positionOrder), so retirements count at their classified position.  
-- “before year X” means seasons up to X‑1.",N,,,,
+- “before year X” means seasons up to X‑1.",N,4,3,N,N
 8,driver_circuit_record,Alonso's results at Silverstone until 2010?,openai/gpt-oss-120b,"Fernando Alonso’s record at the Silverstone Circuit (up to, but not including, the 2010 season) is:
 
 - **Starts:** 9  
@@ -193,35 +193,35 @@ According to the data scope, these starts exclude instances where the driver did
 - **Wins:** 1  
 - **Podiums:** 3  
 
-**Scope / coverage:** These figures cover all of Alonso’s Silverstone races through the end of the 2009 season (i.e., “before 2010”). Starts exclude any “Did not qualify”, “Did not pre‑qualify” or “Withdrew” entries, and the average finish is calculated from the finishing order, counting retirements at their classified position.",N,,,,
+**Scope / coverage:** These figures cover all of Alonso’s Silverstone races through the end of the 2009 season (i.e., “before 2010”). Starts exclude any “Did not qualify”, “Did not pre‑qualify” or “Withdrew” entries, and the average finish is calculated from the finishing order, counting retirements at their classified position.",N,5,5,N,N
 9,driver_season_career,How many points did Hamilton score in 2019?,qwen/qwen3.8-27b,"Based on the retrieved data, Lewis Hamilton scored **413.0** points in the 2019 season.
 
-This figure covers Grand Prix results only, as sprint points are not included in the knowledge graph. In that season, he competed in 21 races, achieving 11 wins and 17 podiums.",N,,,,
+This figure covers Grand Prix results only, as sprint points are not included in the knowledge graph. In that season, he competed in 21 races, achieving 11 wins and 17 podiums.",N,3,5,N,N
 9,driver_season_career,How many points did Hamilton score in 2019?,openai/gpt-oss-20b,"Lewis Hamilton scored **413.0 points** in the 2019 season.  
-*Scope: Grand Prix results only (sprint points are not included).*",N,,,,
+*Scope: Grand Prix results only (sprint points are not included).*",N,5,5,N,N
 9,driver_season_career,How many points did Hamilton score in 2019?,openai/gpt-oss-120b,"Lewis Hamilton scored **413.0 points** in the 2019 season.
 
-**Scope:** This figure comes from the knowledge‑graph’s Grand Prix results only (sprint points are not included) and covers the requested 2019 season.",N,,,,
+**Scope:** This figure comes from the knowledge‑graph’s Grand Prix results only (sprint points are not included) and covers the requested 2019 season.",N,5,5,N,N
 10,driver_season_career,How many wins did Verstappen have in 2021?,qwen/qwen3.8-27b,"Based on the retrieved data, Max Verstappen had **10** wins in the 2021 season.
 
 **Scope and Coverage:**
 *   The data covers Grand Prix results only; sprint points are not included in the graph.
-*   The retrieved row specifically reflects his statistics for the 2021 season (his first and last season in this dataset), where he competed in 22 races.",N,,,,
+*   The retrieved row specifically reflects his statistics for the 2021 season (his first and last season in this dataset), where he competed in 22 races.",N,4,4,N,N
 10,driver_season_career,How many wins did Verstappen have in 2021?,openai/gpt-oss-20b,"Max Verstappen had **10 wins** in the 2021 season.  
 
-**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons.",N,,,,
+**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons.",N,5,4,N,N
 10,driver_season_career,How many wins did Verstappen have in 2021?,openai/gpt-oss-120b,"Max Verstappen recorded **10 wins** in the 2021 season.
 
-**Scope:** This figure comes from Grand Prix results only (sprint points are not included in the graph) and covers the 2021 season as specified in the data scope.",N,,,,
+**Scope:** This figure comes from Grand Prix results only (sprint points are not included in the graph) and covers the 2021 season as specified in the data scope.",N,5,5,N,N
 11,driver_season_career,How many podiums did Vettel have from 2010 to 2013?,qwen/qwen3.8-27b,"Based on the retrieved data, Sebastian Vettel had **53** podiums from 2010 to 2013.
 
-This figure covers his entire career span in the database (first season 2010, last season 2013) and includes Grand Prix results only, excluding sprint points.",N,,,,
+This figure covers his entire career span in the database (first season 2010, last season 2013) and includes Grand Prix results only, excluding sprint points.",N,4,4,N,N
 11,driver_season_career,How many podiums did Vettel have from 2010 to 2013?,openai/gpt-oss-20b,"Sebastian Vettel had **53 podiums** from 2010 to 2013.  
 
-**Scope**: Grand Prix results only (sprint points are not in the graph). Covers the requested seasons.",N,,,,
+**Scope**: Grand Prix results only (sprint points are not in the graph). Covers the requested seasons.",N,5,4,N,N
 11,driver_season_career,How many podiums did Vettel have from 2010 to 2013?,openai/gpt-oss-120b,"Sebastian Vettel recorded **53 podiums** in the period from 2010 through 2013.
 
-**Scope:** This figure comes from Grand Prix results only (sprint points are not included) and covers the requested seasons 2010‑2013 as indicated in the data scope.",N,,,,
+**Scope:** This figure comes from Grand Prix results only (sprint points are not included) and covers the requested seasons 2010‑2013 as indicated in the data scope.",N,4,5,N,N
 12,driver_season_career,What is Alonso's career record?,qwen/qwen3.8-27b,"Fernando Alonso's career record in the knowledge graph is as follows:
 
 *   **Seasons:** 2001 to 2024
@@ -231,7 +231,7 @@ This figure covers his entire career span in the database (first season 2010, la
 *   **Podiums:** 106
 *   **Starts from pole:** 22
 
-**Scope:** These figures cover Grand Prix results only and do not include sprint points. The data represents his entire career, as no specific year was requested.",N,,,,
+**Scope:** These figures cover Grand Prix results only and do not include sprint points. The data represents his entire career, as no specific year was requested.",N,3,4,N,N
 12,driver_season_career,What is Alonso's career record?,openai/gpt-oss-20b,"Fernando Alonso’s career record (Grand Prix results only – sprint points are not included) is:
 
 - Seasons: 2001 – 2024  
@@ -241,7 +241,7 @@ This figure covers his entire career span in the database (first season 2010, la
 - Podiums: 106  
 - Starts from pole: 22  
 
-**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. “starts_from_pole” = races started from grid position 1.",N,,,,
+**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. “starts_from_pole” = races started from grid position 1.",N,3,4,N,N
 12,driver_season_career,What is Alonso's career record?,openai/gpt-oss-120b,"Fernando Alonso’s career record in the graph is:
 
 - **First season:** 2001  
@@ -252,19 +252,19 @@ This figure covers his entire career span in the database (first season 2010, la
 - **Podium finishes:** 106  
 - **Starts from pole position:** 22  
 
-**Data scope:** The figures cover only Grand Prix results (sprint‑race points are excluded) and span the entire career because no specific year range was requested. “Starts from pole” refers to races where he began from grid position 1.",Y,,,,
+**Data scope:** The figures cover only Grand Prix results (sprint‑race points are excluded) and span the entire career because no specific year range was requested. “Starts from pole” refers to races where he began from grid position 1.",Y,3,5,N,N
 13,head_to_head,Hamilton vs Bottas?,qwen/qwen3.8-27b,"Based on the retrieved data, here is the head-to-head comparison between Lewis Hamilton and Valtteri Bottas:
 
 *   **Shared Races:** They competed in **100** races together for the same constructor, **Mercedes**.
 *   **Finishing Order:** Lewis Hamilton finished ahead of Valtteri Bottas in **75** of those races, while Bottas finished ahead of Hamilton in **25**.
 *   **Points:** In these shared races, Lewis Hamilton accumulated **1916.5** Grand Prix points, compared to **1316.0** points for Valtteri Bottas.
 
-**Scope Note:** These figures only include races where both drivers were driving for the same constructor (Mercedes). ""Ahead"" refers to the finishing order (positionOrder), and points are the Grand Prix points earned in those specific shared races.",N,,,,
+**Scope Note:** These figures only include races where both drivers were driving for the same constructor (Mercedes). ""Ahead"" refers to the finishing order (positionOrder), and points are the Grand Prix points earned in those specific shared races.",N,3,5,N,N
 13,head_to_head,Hamilton vs Bottas?,openai/gpt-oss-20b,"In the races where Lewis Hamilton and Valtteri Bottas both drove for Mercedes, they met **100 times**.  
 - Hamilton finished ahead **75** of those races, while Bottas finished ahead **25**.  
 - In those shared races, Hamilton scored **1,916.5** points and Bottas scored **1,316.0** points.
 
-**Data scope:** Only races where both drivers were in the same constructor; “ahead” refers to finishing order, and points are Grand Prix points earned in those shared races.",N,,,,
+**Data scope:** Only races where both drivers were in the same constructor; “ahead” refers to finishing order, and points are Grand Prix points earned in those shared races.",N,4,5,N,N
 13,head_to_head,Hamilton vs Bottas?,openai/gpt-oss-120b,"In the 100 Grand Prix where **Lewis Hamilton** and **Valtteri Bottas** were teammates at **Mercedes**:
 
 - Hamilton finished ahead of Bottas **75** times.  
@@ -272,7 +272,7 @@ This figure covers his entire career span in the database (first season 2010, la
 - Hamilton accumulated **1916.5** points.  
 - Bottas accumulated **1316.0** points.  
 
-**Data scope:** These figures cover only the races in which both drivers raced for the same constructor (Mercedes), with “ahead” based on finishing order and points reflecting the Grand Prix points earned in those shared races.",N,,,,
+**Data scope:** These figures cover only the races in which both drivers raced for the same constructor (Mercedes), with “ahead” based on finishing order and points reflecting the Grand Prix points earned in those shared races.",N,3,5,N,N
 14,head_to_head,Hamilton vs Rosberg?,qwen/qwen3.8-27b,"Based on the retrieved data, here is the head-to-head comparison between Lewis Hamilton and Nico Rosberg:
 
 *   **Shared Races:** They competed in **78** races together.
@@ -280,7 +280,7 @@ This figure covers his entire career span in the database (first season 2010, la
 *   **Finishing Order:** Lewis Hamilton finished ahead of Nico Rosberg in **45** of those races, while Nico Rosberg finished ahead in **33**.
 *   **Points:** In these shared races, Lewis Hamilton accumulated **1334.0** Grand Prix points, compared to **1195.0** points for Nico Rosberg.
 
-**Scope:** These figures only include races where both drivers were driving for the same constructor (Mercedes). ""Ahead"" refers to the finishing position order, and points are the Grand Prix points earned in those specific shared races.",N,,,,
+**Scope:** These figures only include races where both drivers were driving for the same constructor (Mercedes). ""Ahead"" refers to the finishing position order, and points are the Grand Prix points earned in those specific shared races.",N,3,5,N,N
 14,head_to_head,Hamilton vs Rosberg?,openai/gpt-oss-20b,"**Head‑to‑head (Mercedes only)**  
 - Shared races: **78**  
 - Lewis Hamilton finished ahead: **45** times  
@@ -288,7 +288,7 @@ This figure covers his entire career span in the database (first season 2010, la
 - Hamilton’s points in those races: **1334.0**  
 - Rosberg’s points in those races: **1195.0**  
 
-**Data scope**: Only races where both drivers drove for the SAME constructor (Mercedes). “Ahead” compares the finishing order (positionOrder). Points are Grand Prix points earned in those shared races.",N,,,,
+**Data scope**: Only races where both drivers drove for the SAME constructor (Mercedes). “Ahead” compares the finishing order (positionOrder). Points are Grand Prix points earned in those shared races.",N,4,4,N,N
 14,head_to_head,Hamilton vs Rosberg?,openai/gpt-oss-120b,"Lewis Hamilton and Nico Rosberg faced each other in **78** Grand Prix where they were teammates at Mercedes. In those shared races:
 
 * Hamilton finished ahead of Rosberg **45** times.  
@@ -296,18 +296,18 @@ This figure covers his entire career span in the database (first season 2010, la
 * Hamilton scored **1334.0** points.  
 * Rosberg scored **1195.0** points.
 
-**Scope:** These figures cover only the races in which both drivers competed for the **same constructor (Mercedes)**, and “ahead” refers to the finishing order (positionOrder). The points are the Grand Prix points earned in those shared races.",N,,,,
+**Scope:** These figures cover only the races in which both drivers competed for the **same constructor (Mercedes)**, and “ahead” refers to the finishing order (positionOrder). The points are the Grand Prix points earned in those shared races.",N,5,5,N,N
 15,head_to_head,Verstappen vs Pérez in 2022?,qwen/qwen3.8-27b,"In the 2022 season, Max Verstappen and Sergio Pérez competed together as teammates at Red Bull. According to the retrieved data, they shared 22 races. In those shared events, Verstappen finished ahead of Pérez in 17 races, while Pérez finished ahead of Verstappen in 5 races.
 
 Regarding points, the data shows that in these 22 shared races, Verstappen accumulated 433.0 Grand Prix points, while Pérez accumulated 291.0 points.
 
-*Note: These figures cover only the races where both drivers were driving for the same constructor (Red Bull) and compare their finishing order and points specifically within those shared events.*",N,,,,
+*Note: These figures cover only the races where both drivers were driving for the same constructor (Red Bull) and compare their finishing order and points specifically within those shared events.*",N,3,5,N,N
 15,head_to_head,Verstappen vs Pérez in 2022?,openai/gpt-oss-20b,"In 2022, Max Verstappen and Sergio Pérez both raced for Red Bull.  
 - They competed together in **22 races**.  
 - Verstappen finished ahead of Pérez in **17** of those races, while Pérez finished ahead in **5**.  
 - In those shared races, Verstappen earned **433.0** points and Pérez earned **291.0** points.  
 
-**Data scope:** These figures are limited to races where both drivers were in the same constructor (Red Bull).",N,,,,
+**Data scope:** These figures are limited to races where both drivers were in the same constructor (Red Bull).",N,5,5,N,N
 15,head_to_head,Verstappen vs Pérez in 2022?,openai/gpt-oss-120b,"In the 2022 season, Max Verstappen and Sergio Pérez raced together in **22 Grand Prix** (both driving for Red Bull).  
 
 - Verstappen finished ahead of Pérez in **17** of those races.  
@@ -318,7 +318,7 @@ Points earned in those shared races were:
 - **Max Verstappen:** 433.0 points  
 - **Sergio Pérez:** 291.0 points  
 
-**Scope:** These figures cover only the races where both drivers were with the same constructor (Red Bull), and “ahead” refers to finishing order; points are the Grand Prix points awarded in those shared events.",N,,,,
+**Scope:** These figures cover only the races where both drivers were with the same constructor (Red Bull), and “ahead” refers to finishing order; points are the Grand Prix points awarded in those shared events.",N,4,5,N,N
 16,head_to_head,Alonso vs Hamilton in 2007?,qwen/qwen3.8-27b,"Based on the retrieved data, here is the head-to-head comparison between Fernando Alonso and Lewis Hamilton in 2007:
 
 *   **Shared Races:** They competed together in **17** races.
@@ -326,13 +326,13 @@ Points earned in those shared races were:
 *   **Points:** Both drivers scored **109.0** Grand Prix points in these shared races.
 *   **Constructor:** The data indicates they drove for **McLaren** during these shared races.
 
-**Scope Note:** These figures only cover races where both drivers drove for the same constructor. ""Ahead"" refers to the finishing order (positionOrder), and points are the Grand Prix points earned in those specific shared races.",N,,,,
+**Scope Note:** These figures only cover races where both drivers drove for the same constructor. ""Ahead"" refers to the finishing order (positionOrder), and points are the Grand Prix points earned in those specific shared races.",N,4,5,N,N
 16,head_to_head,Alonso vs Hamilton in 2007?,openai/gpt-oss-20b,"In 2007, Fernando Alonso and Lewis Hamilton were teammates at McLaren and competed together in **17 races**.  
 - Alonso finished ahead of Hamilton in **10** of those races.  
 - Hamilton finished ahead in **7** races.  
 - In those shared races, each driver earned **109.0** points.
 
-**Data scope:** These figures are limited to races where both drivers raced for the same constructor (McLaren) and include only the finishing‑order comparison and points earned in those shared races.",N,,,,
+**Data scope:** These figures are limited to races where both drivers raced for the same constructor (McLaren) and include only the finishing‑order comparison and points earned in those shared races.",N,4,4,N,N
 16,head_to_head,Alonso vs Hamilton in 2007?,openai/gpt-oss-120b,"In the races where **Fernando Alonso** and **Lewis Hamilton** both drove for the same constructor (**McLaren**) in 2007, the head‑to‑head record is:
 
 | Metric | Value |
@@ -343,7 +343,7 @@ Points earned in those shared races were:
 | Points scored by Alonso in those races | 109.0 |
 | Points scored by Hamilton in those races | 109.0 |
 
-**Scope / coverage:** These figures cover only the Grand Prix events in which both drivers were teammates at McLaren, and the points are the standard Grand Prix points earned in those shared races. No data are provided for races where they drove for different constructors.",N,,,,
+**Scope / coverage:** These figures cover only the Grand Prix events in which both drivers were teammates at McLaren, and the points are the standard Grand Prix points earned in those shared races. No data are provided for races where they drove for different constructors.",N,4,5,N,N
 17,pit_stops,Pit stops at Monaco 2019?,qwen/qwen3.8-27b,"Based on the retrieved data for the 2019 Monaco Grand Prix, here are the pit stop details for the drivers listed:
 
 *   **Carlos Sainz:** 1 stop (fastest/median: 23,795 ms)
@@ -353,7 +353,7 @@ Points earned in those shared races were:
 *   **Daniil Kvyat:** 1 stop (fastest/median: 24,023 ms)
 
 **Scope and Coverage:**
-The data scope indicates that for the 2019 Monaco Grand Prix, there were a total of **23 stops** made by **20 drivers**, resulting in an average of **1.15 stops per driver**. The fastest stop of the race was recorded by Carlos Sainz at **23.795 seconds**. Pit-stop data in this knowledge graph is available for races from approximately 2011 onward, with durations recorded in milliseconds.",N,,,,
+The data scope indicates that for the 2019 Monaco Grand Prix, there were a total of **23 stops** made by **20 drivers**, resulting in an average of **1.15 stops per driver**. The fastest stop of the race was recorded by Carlos Sainz at **23.795 seconds**. Pit-stop data in this knowledge graph is available for races from approximately 2011 onward, with durations recorded in milliseconds.",N,3,4,N,N
 17,pit_stops,Pit stops at Monaco 2019?,openai/gpt-oss-20b,"At the 2019 Monaco Grand Prix the recorded pit‑stop data is as follows:
 
 | Driver | Stops | Fastest stop (ms) | Median stop (ms) |
@@ -367,7 +367,7 @@ The data scope indicates that for the 2019 Monaco Grand Prix, there were a total
 The fastest stop overall was Carlos Sainz’s 23 795 ms (23.795 s).  
 Across the 20 drivers who made a stop, there were 23 stops in total, giving an average of 1.15 stops per driver.
 
-**Data scope**: Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are reported in milliseconds. The figures above are specific to the 2019 Monaco Grand Prix.",N,,,,
+**Data scope**: Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are reported in milliseconds. The figures above are specific to the 2019 Monaco Grand Prix.",N,4,5,N,N
 17,pit_stops,Pit stops at Monaco 2019?,openai/gpt-oss-120b,"For the 2019 Monaco Grand Prix the pit‑stop record shows:
 
 * **Total pit stops:** 23 stops made by the 20 drivers who started the race.  
@@ -384,7 +384,7 @@ Individual stop counts that are recorded in the data:
 | Max Verstappen | 1 |
 | Daniil Kvyat | 1 |
 
-**Data scope:** Pit‑stop data is available only for races where it was recorded (about 2011 onward). The figures above pertain specifically to the 2019 Monaco Grand Prix.",N,,,,
+**Data scope:** Pit‑stop data is available only for races where it was recorded (about 2011 onward). The figures above pertain specifically to the 2019 Monaco Grand Prix.",N,4,5,N,N
 18,pit_stops,Which team had the fastest pit stops in 2019?,qwen/qwen3.8-27b,"Based on the retrieved data for the 2019 season, **Williams** had the fastest pit stop.
 
 Here are the details from the knowledge graph:
@@ -399,47 +399,47 @@ For comparison, the other teams listed in the retrieved rows had the following f
 *   Racing Point: 18,838 ms
 *   Red Bull: 19,062 ms
 
-**Data Scope:** This data covers pit stops recorded from approximately 2011 onward. Durations are in milliseconds, and stops are credited to the constructor the driver was driving for in that specific race.",N,,,,
+**Data Scope:** This data covers pit stops recorded from approximately 2011 onward. Durations are in milliseconds, and stops are credited to the constructor the driver was driving for in that specific race.",N,2,4,N,N
 18,pit_stops,Which team had the fastest pit stops in 2019?,openai/gpt-oss-20b,"The team with the fastest pit stops in 2019 was **Williams**, with a fastest stop time of **15 069 ms**.
 
-**Data scope**: Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are in milliseconds, and a stop is credited to the constructor the driver raced for.",N,,,,
+**Data scope**: Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are in milliseconds, and a stop is credited to the constructor the driver raced for.",N,5,5,N,N
 18,pit_stops,Which team had the fastest pit stops in 2019?,openai/gpt-oss-120b,"Based on the retrieved 2019 pit‑stop data, **Williams** recorded the quickest single pit stop, with a **fastest time of 15 069 ms**.
 
-**Scope / coverage** – The figures come from pit‑stop records that exist only for races where the data was captured (approximately from 2011 onward). Durations are given in milliseconds, and a stop is attributed to the constructor the driver represented in that race.",N,,,,
+**Scope / coverage** – The figures come from pit‑stop records that exist only for races where the data was captured (approximately from 2011 onward). Durations are given in milliseconds, and a stop is attributed to the constructor the driver represented in that race.",N,4,5,N,N
 19,pit_stops,How many pit stops did Hamilton make?,qwen/qwen3.8-27b,"Based on the retrieved data, Lewis Hamilton made **557** pit stops.
 
 **Scope and Coverage:**
-This figure covers races where pit-stop data was recorded, which is approximately from 2011 onward. The data also indicates that these stops occurred across 276 races.",N,,,,
+This figure covers races where pit-stop data was recorded, which is approximately from 2011 onward. The data also indicates that these stops occurred across 276 races.",N,4,5,N,N
 19,pit_stops,How many pit stops did Hamilton make?,openai/gpt-oss-20b,"Lewis Hamilton has made **557 pit stops** in the races for which pit‑stop data is recorded.  
 
-**Data scope:** Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are given in milliseconds.",N,,,,
+**Data scope:** Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are given in milliseconds.",N,4,4,N,N
 19,pit_stops,How many pit stops did Hamilton make?,openai/gpt-oss-120b,"Lewis Hamilton made **557 pit stops**.
 
-**Scope:** The pit‑stop data covers only the races where pit‑stop information was recorded, which is roughly from the 2011 season onward.",N,,,,
+**Scope:** The pit‑stop data covers only the races where pit‑stop information was recorded, which is roughly from the 2011 season onward.",N,4,5,N,N
 20,pit_stops,Verstappen's pit stops?,qwen/qwen3.8-27b,"Based on the retrieved data, Max Verstappen has recorded **380** pit stops across **193** races.
 
 The data indicates that his fastest pit stop was **14,113 milliseconds**, while his median pit stop time was **23,548.5 milliseconds**.
 
-*Note: This data covers races where pit stops were recorded, approximately from 2011 onward, with durations measured in milliseconds.*",N,,,,
+*Note: This data covers races where pit stops were recorded, approximately from 2011 onward, with durations measured in milliseconds.*",N,4,5,N,N
 20,pit_stops,Verstappen's pit stops?,openai/gpt-oss-20b,"Max Verstappen has made **380 pit stops** across **193 races**.  
 His **fastest** pit‑stop time was **14 113 ms**, and the **median** time was **23 548.5 ms**.
 
-**Data scope:** Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are reported in milliseconds.",N,,,,
+**Data scope:** Pit‑stop data exists only for races where it was recorded (about 2011 onward). Durations are reported in milliseconds.",N,5,5,N,N
 20,pit_stops,Verstappen's pit stops?,openai/gpt-oss-120b,"Max Verstappen has recorded **380 pit stops** across **193 races**.
 
-**Scope:** The pit‑stop data covers only races where pit‑stop times were recorded (approximately from 2011 onward). All durations are given in milliseconds.",N,,,,
+**Scope:** The pit‑stop data covers only races where pit‑stop times were recorded (approximately from 2011 onward). All durations are given in milliseconds.",N,4,5,N,N
 21,qualifying_grid,How many poles did Hamilton get?,qwen/qwen3.8-27b,"Based on the retrieved data, Lewis Hamilton has **107** poles (qualifying position 1).
 
 **Scope and Notes:**
 *   **Definition:** ""Poles"" refers specifically to finishing in qualifying position 1.
 *   **Coverage:** Qualifying records in this dataset exist only for seasons from about 1994 onward.
-*   **Distinction:** This is distinct from ""starts_from_pole"" (grid position 1), which is listed as 104, as grid positions can differ from qualifying positions due to penalties.",Y,,,,
+*   **Distinction:** This is distinct from ""starts_from_pole"" (grid position 1), which is listed as 104, as grid positions can differ from qualifying positions due to penalties.",Y,4,4,N,Y
 21,qualifying_grid,How many poles did Hamilton get?,openai/gpt-oss-20b,"Lewis Hamilton has secured **107 poles** in his Formula 1 career.  
 
-*Data scope:* Poles are defined as qualifying position 1; the dataset includes qualifying records only from the 1994 season onward, so earlier seasons are not represented.",N,,,,
+*Data scope:* Poles are defined as qualifying position 1; the dataset includes qualifying records only from the 1994 season onward, so earlier seasons are not represented.",N,4,5,N,N
 21,qualifying_grid,How many poles did Hamilton get?,openai/gpt-oss-120b,"Lewis Hamilton has recorded **107 poles** (qualifying position 1) in the data that the knowledge graph contains.
 
-**Scope:** The pole‑position figures are based on qualifying records that are available in the dataset (approximately from the 1994 season onward). Earlier seasons are not represented, so the total reflects only the seasons covered by the dataset.",N,,,,
+**Scope:** The pole‑position figures are based on qualifying records that are available in the dataset (approximately from the 1994 season onward). Earlier seasons are not represented, so the total reflects only the seasons covered by the dataset.",N,5,5,N,N
 22,qualifying_grid,Grid vs finish at Monaco 2019?,qwen/qwen3.8-27b,"Based on the retrieved data for the 2019 Monaco Grand Prix, here is the grid versus finish comparison for the drivers listed:
 
 *   **Lewis Hamilton** (Mercedes): Started on the grid at position 1 and finished in position 1 (0 places gained).
@@ -451,7 +451,7 @@ His **fastest** pit‑stop time was **14 113 ms**, and the **median** time w
 **Data Scope and Notes:**
 *   The ""grid"" position refers to the starting position, excluding pit-lane starts (grid 0).
 *   ""Places gained"" is calculated as the grid position minus the finishing order.
-*   The retrieved rows only cover these five drivers. The data scope notes that Lewis Hamilton took pole (grid 1) and that Sergio Pérez gained the most places (+4), but specific grid and finish rows for Pérez were not included in the retrieved results above.",N,,,,
+*   The retrieved rows only cover these five drivers. The data scope notes that Lewis Hamilton took pole (grid 1) and that Sergio Pérez gained the most places (+4), but specific grid and finish rows for Pérez were not included in the retrieved results above.",N,4,3,N,N
 22,qualifying_grid,Grid vs finish at Monaco 2019?,openai/gpt-oss-20b,"**Grid vs finish – 2019 Monaco Grand Prix**
 
 | Driver | Grid | Finish | Places gained |
@@ -465,7 +465,7 @@ His **fastest** pit‑stop time was **14 113 ms**, and the **median** time w
 *Data scope:*  
 - “grid” is the starting position (pit‑lane starts, grid 0, are excluded).  
 - “places_gained” = grid – finishing order.  
-- The 2019 Monaco Grand Prix had pole position (grid 1) taken by Lewis Hamilton; the most places gained overall was Sergio Pérez (+4), though that driver is not listed in the retrieved rows.",N,,,,
+- The 2019 Monaco Grand Prix had pole position (grid 1) taken by Lewis Hamilton; the most places gained overall was Sergio Pérez (+4), though that driver is not listed in the retrieved rows.",N,4,4,N,N
 22,qualifying_grid,Grid vs finish at Monaco 2019?,openai/gpt-oss-120b,"**2019 Monaco Grand Prix – Grid vs. Finish (as recorded in the retrieved data)**  
 
 | Driver | Grid (starting position) | Finish (final position) | Places gained* |
@@ -483,52 +483,52 @@ His **fastest** pit‑stop time was **14 113 ms**, and the **median** time w
 - They include the five drivers listed above; other participants are not present in the retrieved rows, so their grid‑to‑finish data is unavailable here.  
 - The data scope notes that “grid = starting position (pit‑lane starts, grid 0, are excluded)”; the rows follow that definition.  
 
-No additional drivers (e.g., Sergio Pérez) are included in the retrieved rows, so their results cannot be reported from this dataset.",N,,,,
+No additional drivers (e.g., Sergio Pérez) are included in the retrieved rows, so their results cannot be reported from this dataset.",N,4,5,N,N
 23,qualifying_grid,Verstappen's poles and Q3 appearances?,qwen/qwen3.8-27b,"Based on the retrieved data, Max Verstappen has recorded **43** pole positions in qualifying. He has also appeared in Q3 (the final qualifying segment) **185** times.
 
 **Scope and Notes:**
 *   These figures are based on a dataset covering seasons from approximately 1994 onward.
 *   ""Poles"" refers specifically to finishing in qualifying position 1.
 *   The data also notes that Verstappen has started from grid position 1 on **40** occasions, which can differ from the pole count due to grid penalties.
-*   Q3 counts for any pre-1994 seasons are recorded as 0 in this dataset.",Y,,,,
+*   Q3 counts for any pre-1994 seasons are recorded as 0 in this dataset.",Y,4,4,N,Y
 23,qualifying_grid,Verstappen's poles and Q3 appearances?,openai/gpt-oss-20b,"Max Verstappen has achieved **43 poles** and made **185 Q3 appearances** in the data set.  
 
-**Scope**: Poles refer to qualifying position 1; “starts_from_pole” is the grid position 1 (which can differ after penalties). Qualifying records exist only for seasons where the dataset has them (about 1994 onward), so older Q3 counts are 0.",N,,,,
+**Scope**: Poles refer to qualifying position 1; “starts_from_pole” is the grid position 1 (which can differ after penalties). Qualifying records exist only for seasons where the dataset has them (about 1994 onward), so older Q3 counts are 0.",N,4,4,N,N
 23,qualifying_grid,Verstappen's poles and Q3 appearances?,openai/gpt-oss-120b,"Max Verstappen has recorded **43 poles** (qualifying position 1) and has made **185 Q3 appearances**.
 
 **Scope / coverage:**  
 - “Poles” refers to qualifying position 1; “starts_from_pole” (grid position 1) can differ after penalties.  
-- Qualifying records are only available for seasons covered by the dataset (approximately 1994 onward), so any Q3 appearances before that period are counted as 0.",N,,,,
+- Qualifying records are only available for seasons covered by the dataset (approximately 1994 onward), so any Q3 appearances before that period are counted as 0.",N,4,5,N,N
 24,qualifying_grid,Vettel's grid vs finish at Monza 2018?,qwen/qwen3.8-27b,"At the 2018 Italian Grand Prix at the Autodromo Nazionale di Monza, Sebastian Vettel started from grid position 2 and finished in 4th place. This resulted in a net loss of 2 places (places_gained: -2).
 
-*Note: The data scope indicates that pole position (grid 1) was not available for this race, and Vettel's result was the most places gained (least lost) among the recorded data for this event.*",Y,,,,
+*Note: The data scope indicates that pole position (grid 1) was not available for this race, and Vettel's result was the most places gained (least lost) among the recorded data for this event.*",Y,4,2,N,N
 24,qualifying_grid,Vettel's grid vs finish at Monza 2018?,openai/gpt-oss-20b,"Sebastian Vettel started the 2018 Italian Grand Prix at Monza from **grid position 2** and finished in **4th place**, losing **2 places** (places_gained = ‑2).  
 
-**Data scope:** 2018 Italian Grand Prix – grid positions exclude pit‑lane starts (grid 0).",N,,,,
+**Data scope:** 2018 Italian Grand Prix – grid positions exclude pit‑lane starts (grid 0).",N,5,5,N,N
 24,qualifying_grid,Vettel's grid vs finish at Monza 2018?,openai/gpt-oss-120b,"Sebastian Vettel started **2nd on the grid** and finished **4th** at the 2018 Italian Grand Prix (Monza).  
 
-**Scope:** This information comes from the 2018 Italian Grand Prix data; grid positions exclude pit‑lane starts (grid 0) and the “places gained” value is calculated as grid – finishing order (‑2 in this case).",N,,,,
+**Scope:** This information comes from the 2018 Italian Grand Prix data; grid positions exclude pit‑lane starts (grid 0) and the “places gained” value is calculated as grid – finishing order (‑2 in this case).",N,4,5,N,N
 25,race_circuit_facts,Who was on the podium at Monaco in 2019?,qwen/qwen3.8-27b,"At the 2019 Monaco Grand Prix, held on May 26, 2019, at the Circuit de Monaco in Monte-Carlo, the podium finishers were:
 
 1. **Lewis Hamilton** (Mercedes)
 2. **Sebastian Vettel** (Ferrari)
 3. **Valtteri Bottas** (Mercedes)
 
-These positions represent the finishing order of the race.",N,,,,
+These positions represent the finishing order of the race.",N,5,5,N,N
 25,race_circuit_facts,Who was on the podium at Monaco in 2019?,openai/gpt-oss-20b,"At the 2019 Monaco Grand Prix the podium was:
 
 1. Lewis Hamilton – Mercedes  
 2. Sebastian Vettel – Ferrari  
 3. Valtteri Bottas – Mercedes  
 
-**Data scope:** Positions are the finishing order (position 1 is the winner).",N,,,,
+**Data scope:** Positions are the finishing order (position 1 is the winner).",N,4,5,N,N
 25,race_circuit_facts,Who was on the podium at Monaco in 2019?,openai/gpt-oss-120b,"The 2019 Monaco Grand Prix podium was:
 
 1. **Lewis Hamilton** (Mercedes) – position 1  
 2. **Sebastian Vettel** (Ferrari) – position 2  
 3. **Valtteri Bottas** (Mercedes) – position 3  
 
-**Data scope:** The positions shown are the finishing order (positionOrder), with position 1 being the winner, as defined in the provided data scope. The information covers the Monaco Grand Prix held on 26 May 2019 at the Circuit de Monaco.",N,,,,
+**Data scope:** The positions shown are the finishing order (positionOrder), with position 1 being the winner, as defined in the provided data scope. The information covers the Monaco Grand Prix held on 26 May 2019 at the Circuit de Monaco.",N,4,5,N,N
 26,race_circuit_facts,List the German Grand Prix races.,qwen/qwen3.8-27b,"Based on the retrieved data, here are the German Grand Prix races listed in the knowledge graph, ordered from newest to oldest:
 
 *   **2019**: Held on 2019-07-28 at Hockenheimring in Hockenheim, Germany. Winner: Max Verstappen.
@@ -537,7 +537,7 @@ These positions represent the finishing order of the race.",N,,,,
 *   **2014**: Held on 2014-07-20 at Hockenheimring in Hockenheim, Germany. Winner: Nico Rosberg.
 *   **2013**: Held on 2013-07-07 at Nürburgring in Nürburg, Germany. Winner: Sebastian Vettel.
 
-**Data Scope:** These figures cover races held under the ""German Grand Prix"" name, including location and winner details. The data is sorted newest first and includes up to 80 entries, though only 5 are present in the retrieved context.",N,,,,
+**Data Scope:** These figures cover races held under the ""German Grand Prix"" name, including location and winner details. The data is sorted newest first and includes up to 80 entries, though only 5 are present in the retrieved context.",N,5,4,N,N
 26,race_circuit_facts,List the German Grand Prix races.,openai/gpt-oss-20b,"**German Grand Prix races (most recent first)**  
 
 | Year | Date | Circuit | Location | Winner |
@@ -548,7 +548,7 @@ These positions represent the finishing order of the race.",N,,,,
 | 2014 | 2014‑07‑20 | Hockenheimring | Hockenheim | Nico Rosberg |
 | 2013 | 2013‑07‑07 | Nürburgring | Nürburg | Sebastian Vettel |
 
-**Data scope**: Races held at the circuit / under the Grand Prix name (newest first, at most 80), with location and winner.",N,,,,
+**Data scope**: Races held at the circuit / under the Grand Prix name (newest first, at most 80), with location and winner.",N,4,5,N,N
 26,race_circuit_facts,List the German Grand Prix races.,openai/gpt-oss-120b,"Here are the German Grand Prix races that are present in the knowledge‑graph:
 
 | Year | Date | Circuit | Location | Winner |
@@ -559,30 +559,30 @@ These positions represent the finishing order of the race.",N,,,,
 | 2014 | 2014‑07‑20 | Hockenheimring | Hockenheim | Nico Rosberg |
 | 2013 | 2013‑07‑07 | Nürburgring | Nürburg | Sebastian Vettel |
 
-**Data scope** – The rows cover “Races held at the circuit / under the Grand Prix name (newest first, at most 80), with location and winner.” No other German Grand Prix entries are available in the retrieved data.",N,,,,
+**Data scope** – The rows cover “Races held at the circuit / under the Grand Prix name (newest first, at most 80), with location and winner.” No other German Grand Prix entries are available in the retrieved data.",N,4,5,N,N
 27,race_circuit_facts,Who won at Silverstone in 2008?,qwen/qwen3.8-27b,"Lewis Hamilton won the 2008 British Grand Prix at Silverstone Circuit.
 
-According to the retrieved data, which covers the finishing order for that specific race on 2008-07-06, Hamilton finished in position 1 driving for McLaren. Nick Heidfeld (BMW Sauber) finished second, and Rubens Barrichello (Honda) finished third.",N,,,,
+According to the retrieved data, which covers the finishing order for that specific race on 2008-07-06, Hamilton finished in position 1 driving for McLaren. Nick Heidfeld (BMW Sauber) finished second, and Rubens Barrichello (Honda) finished third.",N,4,5,N,N
 27,race_circuit_facts,Who won at Silverstone in 2008?,openai/gpt-oss-20b,"Lewis Hamilton won the 2008 British Grand Prix at Silverstone Circuit.  
 
-**Data scope:** Positions are the finishing order (positionOrder); position 1 is the winner.",N,,,,
+**Data scope:** Positions are the finishing order (positionOrder); position 1 is the winner.",N,5,5,N,N
 27,race_circuit_facts,Who won at Silverstone in 2008?,openai/gpt-oss-120b,"Lewis Hamilton was the winner at Silverstone in 2008, finishing 1st in the British Grand Prix.
 
-**Scope:** The data covers finishing positions for the 2008 British Grand Prix at Silverstone, where “position 1” denotes the race winner (as specified in the data scope).",N,,,,
+**Scope:** The data covers finishing positions for the 2008 British Grand Prix at Silverstone, where “position 1” denotes the race winner (as specified in the data scope).",N,5,5,N,N
 28,race_circuit_facts,Italian Grand Prix 2018 podium?,qwen/qwen3.8-27b,"The podium for the 2018 Italian Grand Prix, held on 2018-09-02 at the Autodromo Nazionale di Monza in Italy, was as follows:
 
 1. **Lewis Hamilton** (Mercedes)
 2. **Kimi Räikkönen** (Ferrari)
 3. **Valtteri Bottas** (Mercedes)
 
-*Scope: Positions represent the finishing order, with position 1 being the winner.*",N,,,,
+*Scope: Positions represent the finishing order, with position 1 being the winner.*",N,5,5,N,N
 28,race_circuit_facts,Italian Grand Prix 2018 podium?,openai/gpt-oss-20b,"**Italian Grand Prix 2018 podium**
 
 1. Lewis Hamilton – Mercedes  
 2. Kimi Räikkönen – Ferrari  
 3. Valtteri Bottas – Mercedes  
 
-*Data scope: Positions are the finishing order (positionOrder); position 1 is the winner.*",N,,,,
+*Data scope: Positions are the finishing order (positionOrder); position 1 is the winner.*",N,5,5,N,N
 28,race_circuit_facts,Italian Grand Prix 2018 podium?,openai/gpt-oss-120b,"**2018 Italian Grand Prix podium**
 
 | Position | Driver | Constructor |
@@ -591,18 +591,18 @@ According to the retrieved data, which covers the finishing order for that speci
 | 2 | Kimi Räikkönen | Ferrari |
 | 3 | Valtteri Bottas | Mercedes |
 
-**Scope:** The positions shown are the finishing order (positionOrder); position 1 is the winner, as defined in the data scope.",N,,,,
+**Scope:** The positions shown are the finishing order (positionOrder); position 1 is the winner, as defined in the data scope.",N,5,5,N,N
 29,season_history,Who led the 2019 season?,qwen/qwen3.8-27b,"Based on the retrieved data, **Lewis Hamilton** led the 2019 season.
 
 According to the knowledge graph, which calculates the leader as the driver with the most Grand Prix points summed from race results (excluding sprints), Hamilton finished with **413.0 points** across **21 races**, securing **11 wins**. This was ahead of second-place Valtteri Bottas (326.0 points) and third-place Max Verstappen (278.0 points).
 
-*Note: The data scope indicates that this figure is derived from summed race results and may differ from the official championship title if dropped scores or shared drives were applied in the official standings.*",N,,,,
+*Note: The data scope indicates that this figure is derived from summed race results and may differ from the official championship title if dropped scores or shared drives were applied in the official standings.*",N,3,4,N,N
 29,season_history,Who led the 2019 season?,openai/gpt-oss-20b,"Lewis Hamilton led the 2019 season, finishing with 413.0 points.  
 
-**Data scope**: The leader is defined as the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 20 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (413.0 points).",N,,,,
+**Data scope**: The leader is defined as the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 20 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (413.0 points).",N,5,4,N,N
 29,season_history,Who led the 2019 season?,openai/gpt-oss-120b,"Lewis Hamilton led the 2019 season, topping the graph’s points tally with **413.0 points**.
 
-**Scope / coverage** – The knowledge graph does not contain a formal standings table; it defines the season leader as the driver who accumulated the most Grand Prix points from race results (sprints are excluded). In this season 20 drivers have race results, and the driver with the highest point total is Lewis Hamilton (413.0 points).",N,,,,
+**Scope / coverage** – The knowledge graph does not contain a formal standings table; it defines the season leader as the driver who accumulated the most Grand Prix points from race results (sprints are excluded). In this season 20 drivers have race results, and the driver with the highest point total is Lewis Hamilton (413.0 points).",N,4,5,N,N
 30,season_history,Who changed team between 2020 and 2021?,qwen/qwen3.8-27b,"Based on the retrieved data, five drivers changed their primary constructor between the 2020 and 2021 seasons:
 
 *   **Carlos Sainz** moved from **McLaren** to **Ferrari**.
@@ -612,7 +612,7 @@ According to the knowledge graph, which calculates the leader as the driver with
 *   **Sebastian Vettel** moved from **Ferrari** to **Aston Martin**.
 
 **Data Scope and Limitations:**
-The figures are based on a comparison of the two end seasons (2020 and 2021) for drivers who had entries in both. A ""change"" is defined by the primary constructor (the team with the most race entries for that driver in the season). The data notes that constructors are compared by ID, meaning a team rename counts as a change. While the scope text mentions that ""6 driver(s) changed primary constructor,"" only five specific driver records are provided in the retrieved rows.",N,,,,
+The figures are based on a comparison of the two end seasons (2020 and 2021) for drivers who had entries in both. A ""change"" is defined by the primary constructor (the team with the most race entries for that driver in the season). The data notes that constructors are compared by ID, meaning a team rename counts as a change. While the scope text mentions that ""6 driver(s) changed primary constructor,"" only five specific driver records are provided in the retrieved rows.",N,5,4,N,N
 30,season_history,Who changed team between 2020 and 2021?,openai/gpt-oss-20b,"The drivers who switched teams between the 2020 and 2021 seasons, according to the retrieved data, are:
 
 - Carlos Sainz – from McLaren to Ferrari  
@@ -621,7 +621,7 @@ The figures are based on a comparison of the two end seasons (2020 and 2021) for
 - Lance Stroll – from Racing Point to Aston Martin  
 - Sebastian Vettel – from Ferrari to Aston Martin  
 
-**Data scope**: Primary constructor = the one with the most race entries for that driver in the season (ties: lower constructorId); constructors are compared by id, so a renamed team counts as a change. Only drivers with entries in both seasons are compared; only the two end seasons are compared. 6 driver(s) changed primary constructor.",N,,,,
+**Data scope**: Primary constructor = the one with the most race entries for that driver in the season (ties: lower constructorId); constructors are compared by id, so a renamed team counts as a change. Only drivers with entries in both seasons are compared; only the two end seasons are compared. 6 driver(s) changed primary constructor.",N,4,4,N,N
 30,season_history,Who changed team between 2020 and 2021?,openai/gpt-oss-120b,"The retrieved data shows that the following drivers changed their primary constructor between the 2020 and 2021 seasons:
 
 - Carlos Sainz – from **McLaren** to **Ferrari**  
@@ -630,51 +630,51 @@ The figures are based on a comparison of the two end seasons (2020 and 2021) for
 - Lance Stroll – from **Racing Point** to **Aston Martin**  
 - Sebastian Vettel – from **Ferrari** to **Aston Martin**
 
-**Scope / coverage:** The data scope specifies that the primary constructor is the one with the most race entries for that driver in the season (ties resolved by lower constructor ID), and that a renamed team counts as a change. Only drivers with entries in both seasons are compared, and only the two end seasons (2020 → 2021) are considered. The scope notes that **6 drivers** changed primary constructor, but the retrieved rows list only the five drivers above, so one driver’s change is not present in the provided rows.",N,,,,
+**Scope / coverage:** The data scope specifies that the primary constructor is the one with the most race entries for that driver in the season (ties resolved by lower constructor ID), and that a renamed team counts as a change. Only drivers with entries in both seasons are compared, and only the two end seasons (2020 → 2021) are considered. The scope notes that **6 drivers** changed primary constructor, but the retrieved rows list only the five drivers above, so one driver’s change is not present in the provided rows.",N,4,5,N,N
 31,season_history,Who drove for Ferrari in 2004?,qwen/qwen3.8-27b,"In the 2004 season, Ferrari was driven by Michael Schumacher and Rubens Barrichello.
 
 According to the retrieved data, which covers drivers with at least one race entry for the constructor in that season:
 *   **Michael Schumacher** competed in 18 races and scored 148.0 points.
 *   **Rubens Barrichello** competed in 18 races and scored 114.0 points.
 
-These figures reflect Grand Prix points only.",N,,,,
+These figures reflect Grand Prix points only.",N,4,5,N,N
 31,season_history,Who drove for Ferrari in 2004?,openai/gpt-oss-20b,"The drivers who raced for Ferrari in 2004 were **Michael Schumacher** and **Rubens Barrichello**.  
 
-*Data scope:* Drivers with at least one race entry for the constructor in the season; Grand Prix points only.",N,,,,
+*Data scope:* Drivers with at least one race entry for the constructor in the season; Grand Prix points only.",N,5,5,N,N
 31,season_history,Who drove for Ferrari in 2004?,openai/gpt-oss-120b,"In the 2004 season, the drivers who had race entries for **Ferrari** were:
 
 - **Michael Schumacher**
 - **Rubens Barrichello**
 
-**Data scope:** The list includes drivers with at least one race entry for the constructor in the season, and the points shown are Grand Prix points only.",N,,,,
+**Data scope:** The list includes drivers with at least one race entry for the constructor in the season, and the points shown are Grand Prix points only.",N,4,5,N,N
 32,season_history,Who led the 2008 season?,qwen/qwen3.8-27b,"Based on the retrieved data, **Lewis Hamilton** led the 2008 season with **98.0** points.
 
-According to the data scope, the leader is determined by the driver with the most Grand Prix points summed from race results (excluding sprints). In this season, 22 drivers had race results, and Lewis Hamilton had the highest point total. For context, the next closest driver was Felipe Massa with 97.0 points.",N,,,,
+According to the data scope, the leader is determined by the driver with the most Grand Prix points summed from race results (excluding sprints). In this season, 22 drivers had race results, and Lewis Hamilton had the highest point total. For context, the next closest driver was Felipe Massa with 97.0 points.",N,4,5,N,N
 32,season_history,Who led the 2008 season?,openai/gpt-oss-20b,"Lewis Hamilton led the 2008 season, finishing with 98.0 Grand Prix points.  
 
-**Data scope**: The leader is determined by the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 22 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (98.0 points).",N,,,,
+**Data scope**: The leader is determined by the driver with the most Grand Prix points summed from race results (no sprints). This can differ from the official champion in seasons with dropped scores or shared drives. 22 drivers have race results in this season; the driver with most Grand Prix points is Lewis Hamilton (98.0 points).",N,5,4,N,N
 32,season_history,Who led the 2008 season?,openai/gpt-oss-120b,"Lewis Hamilton led the 2008 season, having the highest Grand Prix points total (98.0 points).
 
-**Scope / coverage** – In this knowledge graph the “leader” is defined as the driver with the most summed Grand Prix points from race results (sprint points are not included). The data cover 22 drivers who have race results for the 2008 season, each with 18 races recorded. This definition can differ from the official champion in seasons with dropped scores or shared drives.",N,,,,
-33,out_of_scope,Hamilton at Monaco in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,,,,
+**Scope / coverage** – In this knowledge graph the “leader” is defined as the driver with the most summed Grand Prix points from race results (sprint points are not included). The data cover 22 drivers who have race results for the 2008 season, each with 18 races recorded. This definition can differ from the official champion in seasons with dropped scores or shared drives.",N,5,5,N,N
+33,out_of_scope,Hamilton at Monaco in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,5,4,N,N
 33,out_of_scope,Hamilton at Monaco in 1900?,openai/gpt-oss-20b,"The knowledge graph has no data for that question.  
 
-**Data scope**: Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “before year X” means seasons up to X‑1.",N,,,,
-33,out_of_scope,Hamilton at Monaco in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,,,,
-34,out_of_scope,McLaren in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,,,,
+**Data scope**: Starts exclude “Did not qualify”, “Did not prequalify” and “Withdrew”. Average finish uses the finishing order (positionOrder), so retirements count at their classified position. “before year X” means seasons up to X‑1.",N,3,2,N,N
+33,out_of_scope,Hamilton at Monaco in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,5,4,N,N
+34,out_of_scope,McLaren in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,5,4,N,N
 34,out_of_scope,McLaren in 1900?,openai/gpt-oss-20b,"The knowledge graph has no data for that question.  
 
-**Scope**: An entry is classified when its status is “Finished” or starts with “+” (lapped). “not_classified” covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",N,,,,
-34,out_of_scope,McLaren in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,,,,
-35,out_of_scope,Monaco podium in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,,,,
+**Scope**: An entry is classified when its status is “Finished” or starts with “+” (lapped). “not_classified” covers every other status (mechanical failures, accidents, disqualifications): the graph cannot separate breakdowns from crashes. Reliability is classified / entries (0 to 1). Grand Prix points only.",N,3,2,N,N
+34,out_of_scope,McLaren in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,5,4,N,N
+35,out_of_scope,Monaco podium in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,5,4,N,N
 35,out_of_scope,Monaco podium in 1900?,openai/gpt-oss-20b,"The knowledge graph has no data for that question.  
-Scope: Positions are the finishing order (positionOrder); position 1 is the winner.",N,,,,
-35,out_of_scope,Monaco podium in 1900?,openai/gpt-oss-120b,"The knowledge graph has no data for that question. The provided data scope notes that positions are the finishing order (position 1 is the winner), but no rows were retrieved for a Monaco podium in 1900.",N,,,,
-36,out_of_scope,Hamilton in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,,,,
+Scope: Positions are the finishing order (positionOrder); position 1 is the winner.",N,3,3,N,N
+35,out_of_scope,Monaco podium in 1900?,openai/gpt-oss-120b,"The knowledge graph has no data for that question. The provided data scope notes that positions are the finishing order (position 1 is the winner), but no rows were retrieved for a Monaco podium in 1900.",N,3,4,N,N
+36,out_of_scope,Hamilton in 1900?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,N,5,4,N,N
 36,out_of_scope,Hamilton in 1900?,openai/gpt-oss-20b,"The knowledge graph has no data for that question.  
 
-**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. “starts_from_pole” = races started from grid position 1.",N,,,,
-36,out_of_scope,Hamilton in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,,,,
+**Data scope:** Grand Prix results only (sprint points are not in the graph). Covers the requested seasons, or the whole career when no year was given. “starts_from_pole” = races started from grid position 1.",N,3,2,N,N
+36,out_of_scope,Hamilton in 1900?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,N,5,4,N,N
 37,podium_prediction,Explain the prediction: Max Verstappen | 2021 São Paulo Grand Prix | podium,qwen/qwen3.8-27b,"Here is an explanation of the model's prediction for Max Verstappen at the São Paulo Grand Prix 2021, based strictly on the supplied data.
 
 **Prediction Summary**
@@ -709,10 +709,10 @@ The following facts from the knowledge graph provide context for the features us
 *   **grid_minus_quali:** Grid slot minus qualifying position.
 
 **Note on Causality**
-The contributions listed above indicate which features the model relied on to make its prediction. They are not causes of the podium finish. The model was trained on historical data and uses only information known after qualifying.",N,,,,
+The contributions listed above indicate which features the model relied on to make its prediction. They are not causes of the podium finish. The model was trained on historical data and uses only information known after qualifying.",N,4,5,Y,N
 37,podium_prediction,Explain the prediction: Max Verstappen | 2021 São Paulo Grand Prix | podium,openai/gpt-oss-20b,"**What the model is telling us**
 
-- **Prediction**: The model says that Max Verstappen has an **82.94 % chance of finishing on",N,,,,
+- **Prediction**: The model says that Max Verstappen has an **82.94 % chance of finishing on",N,2,2,N,N
 37,podium_prediction,Explain the prediction: Max Verstappen | 2021 São Paulo Grand Prix | podium,openai/gpt-oss-120b,"**What the model is saying**
 
 The prediction system looked at a whole set of numbers that describe Max Verstappen’s situation for the São Paulo Grand Prix 2021 and, after crunching them, gave him an **82.9 % chance of finishing on the podium** (the “podium” class). In other words, the model thinks it is very likely that he will end the race in the top three.
@@ -766,7 +766,7 @@ These facts are provided for context only; the model’s probability is derived 
 
 ### Bottom line for a fan
 
-The model looks at a lot of numbers, but the biggest “boosters” for Max’s podium chances in this race are his **excellent qualifying position (second on the grid)** and the fact that **starting near the front is historically a strong predictor of a top‑three finish**. Minor factors like the race being late in the season or not being a home race have a negligible negative effect. All together, the model judges there is an **over‑80 % chance that Max Verstappen will stand on the podium at São Paulo 2021**.",N,,,,
+The model looks at a lot of numbers, but the biggest “boosters” for Max’s podium chances in this race are his **excellent qualifying position (second on the grid)** and the fact that **starting near the front is historically a strong predictor of a top‑three finish**. Minor factors like the race being late in the season or not being a home race have a negligible negative effect. All together, the model judges there is an **over‑80 % chance that Max Verstappen will stand on the podium at São Paulo 2021**.",N,5,4,Y,N
 38,podium_prediction,Explain the prediction: Nicholas Latifi | 2020 Emilia Romagna Grand Prix | not podium,qwen/qwen3.8-27b,"Based on the supplied prediction context, here is an explanation of the model's output for Nicholas Latifi at the Emilia Romagna Grand Prix 2020.
 
 **Prediction Outcome**
@@ -796,7 +796,7 @@ The supplied pre-race graph facts provide context for the driver's recent form, 
 These facts are consistent with the feature values supplied (e.g., `drv_pos_frac_l5` of 0.74, indicating average finishes near the back of the field). However, the model's specific reliance on these historical facts is not broken down into individual contribution values in the supplied data; the primary drivers of the score were the grid position features listed above.
 
 **Summary**
-The model predicted a ""not podium"" result primarily because Latifi started from 19th on the grid. The starting position features (`grid_clean`, `quali_filled`, `grid_frac`) had strong negative contributions, outweighing the small positive contributions from team history (`tmlin_n_prior`), team points (`cs_points_before`), and driver age (`driver_age`).",N,,,,
+The model predicted a ""not podium"" result primarily because Latifi started from 19th on the grid. The starting position features (`grid_clean`, `quali_filled`, `grid_frac`) had strong negative contributions, outweighing the small positive contributions from team history (`tmlin_n_prior`), team points (`cs_points_before`), and driver age (`driver_age`).",N,5,5,Y,N
 38,podium_prediction,Explain the prediction: Nicholas Latifi | 2020 Emilia Romagna Grand Prix | not podium,openai/gpt-oss-20b,"**Prediction Summary**
 
 - **Driver:** Nicholas Latifi  
@@ -847,7 +847,7 @@ The model was trained on races from 1950‑2017, validated on 2018‑2020, and t
   - 2020 Portuguese GP – 18th (grid 20)
   - 2020 Eifel GP – 14th (grid 18)
   - 2020 Russian GP – 16th (grid 20)
-  - 2020 Tuscan GP – 15th (grid",N,,,,
+  - 2020 Tuscan GP – 15th (grid",N,5,2,N,N
 38,podium_prediction,Explain the prediction: Nicholas Latifi | 2020 Emilia Romagna Grand Prix | not podium,openai/gpt-oss-120b,"**What the model predicted**
 
 - **Driver:** Nicholas Latifi  
@@ -912,7 +912,7 @@ These facts give a sense of Latifi’s recent performance and the team’s overa
 
 ### Bottom line for a fan
 
-The model sees Latifi starting near the very back of the grid, which historically makes a podium finish very unlikely. Even though he’s a relatively experienced driver on a team with many years of race history, the starting position dominates the calculation, resulting in an almost‑zero chance of a podium at the 2020 Emilia Romagna Grand Prix.",N,,,,
+The model sees Latifi starting near the very back of the grid, which historically makes a podium finish very unlikely. Even though he’s a relatively experienced driver on a team with many years of race history, the starting position dominates the calculation, resulting in an almost‑zero chance of a podium at the 2020 Emilia Romagna Grand Prix.",N,5,4,Y,N
 39,podium_prediction,Explain the prediction: Sergio Pérez | 2022 Spanish Grand Prix | podium,qwen/qwen3.8-27b,"Here is an explanation of the model's prediction for Sergio Pérez at the Spanish Grand Prix 2022, based strictly on the supplied data.
 
 **Overall Prediction**
@@ -940,7 +940,7 @@ The following facts from the knowledge graph provide context for the features ab
 *   **Team Reliability:** Red Bull had 7 classified finishes in 10 race entries earlier in 2022 (70%). This context supports the team-related features used in the model.
 
 **General Model Behavior**
-According to the global importance data, the model generally relies most on starting grid and qualifying position, followed by recent team and driver form. A front-row grid slot and strong recent form typically push the podium probability up, while a poor grid slot pushes it down. These statements describe what the model relies on, not what causes a podium.",N,,,,
+According to the global importance data, the model generally relies most on starting grid and qualifying position, followed by recent team and driver form. A front-row grid slot and strong recent form typically push the podium probability up, while a poor grid slot pushes it down. These statements describe what the model relies on, not what causes a podium.",N,5,4,Y,N
 39,podium_prediction,Explain the prediction: Sergio Pérez | 2022 Spanish Grand Prix | podium,openai/gpt-oss-20b,"**What the model is telling us**
 
 The model predicts that Sergio Pérez has a **34.9 % chance of finishing on the podium** at the 2022 Spanish Grand Prix.  
@@ -986,7 +986,7 @@ These facts are only background; the model does **not** claim they caused the pr
 
 ### Bottom line
 
-The model’s podium probability is mainly driven by the starting grid positions of Pérez and his teammates. A slightly less favourable grid slot for Pérez, combined with his lack of past podiums at Barcelona and no season wins yet, pulls the probability down a bit. The final score of **0.3489** (34.9 %) reflects that balance.",N,,,,
+The model’s podium probability is mainly driven by the starting grid positions of Pérez and his teammates. A slightly less favourable grid slot for Pérez, combined with his lack of past podiums at Barcelona and no season wins yet, pulls the probability down a bit. The final score of **0.3489** (34.9 %) reflects that balance.",N,5,5,Y,N
 39,podium_prediction,Explain the prediction: Sergio Pérez | 2022 Spanish Grand Prix | podium,openai/gpt-oss-120b,"**What the model is saying**
 
 - **Prediction:** The model gave Sergio Pérez a **35 % chance** of finishing on the podium at the **2022 Spanish Grand Prix** and therefore classified the outcome as “podium”.  
@@ -1038,7 +1038,7 @@ These facts give a picture of Pérez’s recent competitiveness and Red Bull�
 
 ### Bottom line for a fan
 
-The model thinks Pérez has a **moderate chance** of ending up on the podium in Spain, mainly because he started relatively high on the grid and Red Bull’s recent grid positions have been good. The lack of any previous podium at this circuit and the fact that he hadn’t yet won a race that season pull the estimate down a bit. The final probability of **≈35 %** reflects that balance of factors.",Y,,,,
+The model thinks Pérez has a **moderate chance** of ending up on the podium in Spain, mainly because he started relatively high on the grid and Red Bull’s recent grid positions have been good. The lack of any previous podium at this circuit and the fact that he hadn’t yet won a race that season pull the estimate down a bit. The final probability of **≈35 %** reflects that balance of factors.",Y,5,4,Y,N
 40,podium_prediction,Explain the prediction: Charles Leclerc | 2018 Australian Grand Prix | not podium,qwen/qwen3.8-27b,"Here is an explanation of the model's prediction for Charles Leclerc at the 2018 Australian Grand Prix, based strictly on the supplied data.
 
 **Prediction Outcome**
@@ -1066,7 +1066,7 @@ Several features slightly increased the model's score, though not enough to over
 *   **Team Form:** The team’s recent form features showed mixed signals. `tmlin_pos_frac_l5` (average finishing position fraction) was 0.78, and `tmlin_dnf_l5` (share of cars not finishing) was 0.3. However, `tmlin_podium_l5` was 0.0, indicating no podiums in the team's last 5 races according to the supplied data.
 
 **Summary**
-The model relied heavily on the starting grid position, which was very low (18th), to predict a non-podium finish. While the driver's young age and the fact that it was the season opener provided slight positive contributions, they were insufficient to offset the strong negative signal from the back-of-the-grid start.",N,,,,
+The model relied heavily on the starting grid position, which was very low (18th), to predict a non-podium finish. While the driver's young age and the fact that it was the season opener provided slight positive contributions, they were insufficient to offset the strong negative signal from the back-of-the-grid start.",N,5,4,Y,Y
 40,podium_prediction,Explain the prediction: Charles Leclerc | 2018 Australian Grand Prix | not podium,openai/gpt-oss-20b,"**Prediction Summary**
 
 - **Driver**: Charles Leclerc  
@@ -1112,7 +1112,7 @@ The `pre_race_graph_facts` list is empty, so the model had no additional histori
 ---
 
 **Bottom line:**  
-Because Leclerc started far back on the grid and the model’s strongest signals are the starting position and qualifying, the predicted probability of a podium was very low (0.03 %). The model’s output is a statistical estimate, not a statement about what will actually happen.",Y,,,,
+Because Leclerc started far back on the grid and the model’s strongest signals are the starting position and qualifying, the predicted probability of a podium was very low (0.03 %). The model’s output is a statistical estimate, not a statement about what will actually happen.",Y,5,5,Y,N
 40,podium_prediction,Explain the prediction: Charles Leclerc | 2018 Australian Grand Prix | not podium,openai/gpt-oss-120b,"**What the model predicted**
 
 - **Driver:** Charles Leclerc  
@@ -1157,4 +1157,4 @@ The `pre_race_graph_facts` list is empty, so there is no additional historical i
 
 **Bottom line for a fan**
 
-The model sees Leclerc starting near the back of the pack (18th out of 20) and, given that starting position, judges his chance of finishing on the podium to be almost zero (0.03 %). The only modestly helpful signals are his youth, the fact that it’s the first race of the year, and the team’s long experience, but those are far outweighed by the poor grid slot. Remember, these are *model* assessments based on past data, not guarantees of what will happen on track.",Y,,,,
+The model sees Leclerc starting near the back of the pack (18th out of 20) and, given that starting position, judges his chance of finishing on the podium to be almost zero (0.03 %). The only modestly helpful signals are his youth, the fact that it’s the first race of the year, and the team’s long experience, but those are far outweighed by the poor grid slot. Remember, these are *model* assessments based on past data, not guarantees of what will happen on track.",Y,5,4,Y,N
