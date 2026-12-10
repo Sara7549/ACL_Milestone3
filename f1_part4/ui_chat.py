@@ -103,8 +103,16 @@ def chat_view(state: SessionState, be, models) -> None:
         st.info("Try: “How many points did Hamilton score in 2019?”, “Who won the 2019 German Grand Prix?”, "
                 "“Predict Norris at the 2024 Miami Grand Prix”.")
     render_history(state)
+    # msg = st.chat_input("Ask a Formula 1 question")
+    # if msg:
+    #     loader = show_loader("Retrieving from the knowledge graph...")
+    #     handle(msg, state, be, models)
+    #     loader.empty()
+    #     st.rerun()
     msg = st.chat_input("Ask a Formula 1 question")
     if msg:
+        with st.chat_message("user"):
+            st.write(msg)
         loader = show_loader("Retrieving from the knowledge graph...")
         handle(msg, state, be, models)
         loader.empty()
