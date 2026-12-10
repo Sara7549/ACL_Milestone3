@@ -32,7 +32,7 @@ python -m pytest -q f1_part4/tests                   # 59 offline tests (LLM cal
 python -m pytest tests                               # Part 1: 5 smoke tests on a tiny fake dataset
 ```
 
-Keys never go in the repo: `.env`, `config.txt` and `logs/turns.jsonl` are git-ignored.
+API keys never go in the repo: keep them in an environment variable or a git-ignored `.env` file. `config.txt` holds the local Neo4j connection settings.
 Without an API key every model call is reported as "API connection error" and the answer falls back to a direct reading of the retrieved rows.
 A sidebar warning lists any part that is still running as a placeholder (`demo_backend.py`).
 
@@ -45,7 +45,6 @@ A sidebar warning lists any part that is still running as a placeholder (`demo_b
 | `F1_LLM_MODELS`, `F1_PROMPT_IMPROVED`, `F1_FEW_SHOT` | Part 3 | Switch the models / prompt variant |
 | `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`, `F1_CONFIG` | Part 2 retrieval | Graph connection (or `config.txt`) |
 | `F1_MODEL_DIR` | Part 2 prediction | Folder with the saved model files |
-| `F1_PODIUM_MODEL` | Part 2 prediction | `RF` or `NN` (see the note in section 5) |
 
 ## 2. How the parts fit together
 
@@ -194,7 +193,7 @@ Keep library versions equal to `model_meta.json -> versions` (especially scikit-
 - NN: `shap.Explainer(algorithm="permutation")` on P(podium) with an Independent masker over the saved background (identical to M1 Part 8).
 - Each result checks SHAP additivity; an error above 0.02 is added to the notes.
 
-> **Check before you rely on `F1_PODIUM_MODEL`:** in `PodiumPredictor.__init__` the line `which = "RF"` overwrites the requested model, so the environment variable and the validation-best choice (`meta["best_by_val_pr_auc"]`) are currently ignored and RF is always used. Replace it with the intended lookup (environment variable, else the validation-best model if it is RF or NN, else RF) if you want `NN` or automatic selection.
+The app always serves the saved random forest.
 
 Smoke test on a real row of `feature_table.csv.gz`: `python prediction.py` (writes `smoke_shap.png`).
 
@@ -236,14 +235,14 @@ With `F1_FEW_SHOT=1` a style-only example sentence is added.
 
 ### Calls and error handling
 
-`call_groq()` posts to the Groq OpenAI-compatible endpoint with temperature 0.1, a 90 s timeout and `max_tokens` 500 for answers and 650 for explanations. Every failure (no key, non-200 response, timeout, bad JSON, empty answer) becomes the same result: `LLMResult.error = "API connection error"`. The UI then shows only that message plus the `direct_reading()` fallback (QA) or the probability and SHAP plot without text (prediction). Latency and input/output token counts are returned with every call and written to the turn log.
+`call_groq()` posts to the Groq OpenAI-compatible endpoint with temperature 0.1, a 90 s timeout and `max_tokens` 500 for answers and 1000 for explanations. Every failure (no key, non-200 response, timeout, bad JSON, empty answer) becomes the same result: `LLMResult.error = "API connection error"`. The UI then shows only that message plus the `direct_reading()` fallback (QA) or the probability and SHAP plot without text (prediction). Latency and input/output token counts are returned with every call and written to the turn log.
 
 ### Configuration
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `GROQ_API_KEY` | none | Required for live calls. Read from the environment, else from a git-ignored `.env` in the module folder or one level up. Never type it into code. |
-| `F1_LLM_MODELS` | `llama-3.3-70b-versatile`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b` | Comma-separated Groq model ids |
+| `F1_LLM_MODELS` | `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b` | Comma-separated Groq model ids |
 | `F1_PROMPT_IMPROVED` | `1` | `1` = improved task prompt, `0` = baseline |
 | `F1_FEW_SHOT` | `0` | `1` = add few-shot examples |
 
@@ -266,6 +265,16 @@ With `F1_FEW_SHOT=1` a style-only example sentence is added.
 - 30 raw inputs; the 5 derived features (`grid_frac`, `quali_filled`, `quali_missing`, `grid_minus_quali`, `grid_penalised`) are computed with the Milestone 1 rules so they can never be inconsistent. Ranges are justified from the CSVs (docstring of `feature_spec.py`).
 - Missing, non-numeric, non-integer, out-of-range or inconsistent values (for example podiums at a circuit greater than starts there) are refused with a message, and **no probability is returned**.
 - Chat prefill fills only the values named in the message; the rest are defaults shown in gray.
+
+### How the pre-race features are computed
+
+Chat prefill takes the numbers named in the message. All other fields are fixed defaults (shown in gray) that the user should check; they are not looked up for the chosen race. Five features are derived from the inputs with the Milestone 1 rules.
+
+## Graph schema and refused questions
+
+The Milestone 2 graph schema is unchanged: no label or relationship was added, renamed or removed.
+
+The assistant refuses questions unrelated to Formula 1, and Formula 1 questions the graph cannot answer, such as weather, tyres, salaries, personal lives and opinions ("who is the greatest"). A refusal shows no retrieval trace and leaves the entity cache untouched.
 
 ## 9. Logging (brief 3.b)
 
