@@ -372,7 +372,7 @@ WITH d, [x IN ps WHERE x.yr = $year_from][0] AS a, [x IN ps WHERE x.yr = $year_t
 WHERE a IS NOT NULL AND b IS NOT NULL AND a.c.constructorId <> b.c.constructorId
 RETURN d.forename + ' ' + d.surname AS driver, a.c.constructor_name AS from_constructor,
        b.c.constructor_name AS to_constructor
-ORDER BY driver
+ORDER BY driver LIMIT 60
 """, "Primary constructor = the one with the most race entries for that driver in the season (ties: lower "
      "constructorId); constructors are compared by id, so a renamed team counts as a change. Only drivers with entries "
      "in both seasons are compared; only the two end seasons are compared.", post=_post_changes)

@@ -30,7 +30,7 @@ if state.goto_view:
     state.goto_view = None
 
 with st.sidebar:
-    st.title("F1 assistant")
+    st.title("F1 Assistant")
     view = st.radio("View", ["Chat", "Prediction"], key="view", horizontal=True)
     _all = ["rule", "embedding"]
     approach = st.selectbox("Intent classifier", _all,
