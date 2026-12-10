@@ -1,0 +1,10 @@
+﻿config,model,calls,api_failure_rate,value_recall,all_values_rate,faithful_rate,oos_refusal_rate,expl_top_named,expl_values_quoted,expl_extra_features_per_answer,causal_rate_expl,causal_rate_qa,mean_latency_s,mean_input_tokens,mean_output_tokens
+baseline_zero,openai/gpt-oss-120b,43,0.023,1.0,1.0,0.786,1.0,1.0,1.0,2.333,0.5,0.031,2.701,771.19,398.143
+baseline_zero,openai/gpt-oss-20b,43,0.047,0.984,0.969,0.902,1.0,0.7,0.7,0.0,0.2,0.0,1.942,738.195,359.049
+baseline_zero,qwen/qwen3.8-27b,43,0.093,0.982,0.935,0.949,1.0,1.0,1.0,2.0,0.0,0.129,2.469,722.718,194.897
+improved_zero,openai/gpt-oss-120b,43,0.0,0.984,0.969,0.86,1.0,1.0,1.0,2.0,0.429,0.062,2.926,877.767,403.302
+improved_zero,openai/gpt-oss-20b,43,0.0,0.984,0.969,0.977,1.0,0.786,0.786,0.143,0.286,0.0,2.242,877.767,412.535
+improved_zero,qwen/qwen3.8-27b,43,0.023,0.984,0.969,0.952,1.0,1.0,1.0,1.5,0.0,0.094,2.249,872.762,214.333
+improved_few,openai/gpt-oss-120b,43,0.023,1.0,1.0,0.881,1.0,1.0,1.0,1.5,0.5,0.0,2.652,1044.619,388.762
+improved_few,openai/gpt-oss-20b,43,0.07,0.984,0.969,0.925,1.0,1.0,1.0,0.25,0.0,0.0,2.028,993.4,414.1
+improved_few,qwen/qwen3.8-27b,43,0.047,0.982,0.938,0.951,1.0,1.0,1.0,0.6,0.8,0.094,2.371,1069.878,189.415
